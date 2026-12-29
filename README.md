@@ -30,6 +30,18 @@ npm run dev        # http://localhost:3000
 | `art/` | Source drawings, colors, and the list of items |
 | `public/assets/` | Built-in pictures and `catalog.json` |
 
+## Branches
+
+| Branch | Environment | How changes get in |
+|---|---|---|
+| `dev` | Local | Commit and push here |
+| `staging` | Preprod | PR from `dev` on GitHub |
+| `main` | Prod | PR from `staging` on GitHub |
+
+PRs into `staging` and `main` run the type check, tests and build, and fail if they come from the wrong branch.
+Merge with a merge commit, not a squash, so the branches keep a shared history.
+Merging runs the Preprod or Prod workflow. These only check the code until a deploy job is added.
+
 ## Pictures from S3
 
 The game reads one `catalog.json`, which lists every item, color and scenery layer.

@@ -1,0 +1,47 @@
+name: Checks
+
+# Runs on every PR into staging or main. Preprod and Prod reuse it.
+on:
+  pull_request:
+    branches: [staging, main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  branch-flow:
+    name: Branch flow
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only dev goes to staging, and only staging goes to main
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          case "$BASE" in
+            staging) want=dev ;;
+            main) want=staging ;;
+          esac
+          if [ "$HEAD" != "$want" ]; then
+            echo "::error::PRs into $BASE must come from $want, not $HEAD."
+            exit 1
+          fi
+
+  test-and-build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Creates next-env.d.ts, which is not in git but the type check needs.
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
