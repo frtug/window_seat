@@ -1,0 +1,186 @@
+{
+  "palettes": {
+    "paint": {
+      "red": "#d92b20",
+      "blue": "#1f5fd0",
+      "yellow": "#ffcf1a",
+      "purple": "#8036b5"
+    },
+    "animal": {
+      "brown": "#8a4f27",
+      "white": "#ffffff",
+      "black": "#2b2b31"
+    }
+  },
+  "items": [
+    {
+      "id": "balloon",
+      "label": "{color} hot-air balloon",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "windmill",
+      "label": "windmill with {color} sails",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "cow",
+      "label": "{color} cow",
+      "lane": "near",
+      "palette": "animal"
+    },
+    {
+      "id": "bicycle",
+      "label": "{color} bicycle",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "car",
+      "label": "{color} car",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "tractor",
+      "label": "{color} tractor",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "truck",
+      "label": "{color} truck",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "dog",
+      "label": "{color} dog",
+      "lane": "near",
+      "palette": "animal"
+    },
+    {
+      "id": "kite",
+      "label": "{color} kite",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "plane",
+      "label": "{color} plane",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "tent",
+      "label": "{color} tent",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "parasol",
+      "label": "{color} parasol",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "postbox",
+      "label": "{color} postbox",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "house",
+      "label": "house with a {color} roof",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "sailboat",
+      "label": "boat with a {color} sail",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "scarecrow",
+      "label": "scarecrow in a {color} shirt",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "flag",
+      "label": "{color} flag",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "bench",
+      "label": "{color} bench",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "tower",
+      "label": "{color} water tower",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "sheep",
+      "label": "{color} sheep",
+      "lane": "near",
+      "palette": "animal"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "countryside",
+      "layers": [
+        {
+          "src": "scenes/countryside/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/hills.svg",
+          "width": 1400,
+          "speed": 0.06,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/trees.svg",
+          "width": 1400,
+          "speed": 0.16,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/field.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/track.svg",
+          "width": 1400,
+          "speed": 0,
+          "front": true
+        },
+        {
+          "src": "scenes/countryside/poles.svg",
+          "width": 1400,
+          "speed": 1.5,
+          "front": true
+        }
+      ]
+    }
+  ]
+}

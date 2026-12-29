@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "balloon",
+      "lane": "sky",
+      "width": 112,
+      "height": 148,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red hot-air balloon",
+          "src": "sprites/balloon-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue hot-air balloon",
+          "src": "sprites/balloon-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow hot-air balloon",
+          "src": "sprites/balloon-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple hot-air balloon",
+          "src": "sprites/balloon-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "windmill",
+      "lane": "mid",
+      "width": 172,
+      "height": 193,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Windmill with red sails",
+          "src": "sprites/windmill-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Windmill with blue sails",
+          "src": "sprites/windmill-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Windmill with yellow sails",
+          "src": "sprites/windmill-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Windmill with purple sails",
+          "src": "sprites/windmill-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "cow",
+      "lane": "near",
+      "width": 168,
+      "height": 106,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown cow",
+          "src": "sprites/cow-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White cow",
+          "src": "sprites/cow-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black cow",
+          "src": "sprites/cow-black.svg"
+        }
+      ]
+    },
+    {
+      "id": "bicycle",
+      "lane": "near",
+      "width": 144,
+      "height": 90,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red bicycle",
+          "src": "sprites/bicycle-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue bicycle",
+          "src": "sprites/bicycle-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow bicycle",
+          "src": "sprites/bicycle-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple bicycle",
+          "src": "sprites/bicycle-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "lane": "near",
+      "width": 162,
+      "height": 80,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red car",
+          "src": "sprites/car-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue car",
+          "src": "sprites/car-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow car",
+          "src": "sprites/car-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple car",
+          "src": "sprites/car-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "tractor",
+      "lane": "near",
+      "width": 148,
+      "height": 108,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red tractor",
+          "src": "sprites/tractor-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue tractor",
+          "src": "sprites/tractor-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow tractor",
+          "src": "sprites/tractor-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple tractor",
+          "src": "sprites/tractor-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "lane": "near",
+      "width": 190,
+      "height": 100,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red truck",
+          "src": "sprites/truck-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue truck",
+          "src": "sprites/truck-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow truck",
+          "src": "sprites/truck-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple truck",
+          "src": "sprites/truck-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "dog",
+      "lane": "near",
+      "width": 136,
+      "height": 74,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown dog",
+          "src": "sprites/dog-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White dog",
+          "src": "sprites/dog-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black dog",
+          "src": "sprites/dog-black.svg"
+        }
+      ]
+    },
+    {
+      "id": "kite",
+      "lane": "sky",
+      "width": 86,
+      "height": 146,
+      "baseline": 21,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red kite",
+          "src": "sprites/kite-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue kite",
+          "src": "sprites/kite-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow kite",
+          "src": "sprites/kite-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple kite",
+          "src": "sprites/kite-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "plane",
+      "lane": "sky",
+      "width": 178,
+      "height": 74,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red plane",
+          "src": "sprites/plane-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue plane",
+          "src": "sprites/plane-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow plane",
+          "src": "sprites/plane-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple plane",
+          "src": "sprites/plane-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "tent",
+      "lane": "near",
+      "width": 154,
+      "height": 100,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red tent",
+          "src": "sprites/tent-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue tent",
+          "src": "sprites/tent-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow tent",
+          "src": "sprites/tent-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple tent",
+          "src": "sprites/tent-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "parasol",
+      "lane": "near",
+      "width": 142,
+      "height": 116,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red parasol",
+          "src": "sprites/parasol-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue parasol",
+          "src": "sprites/parasol-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow parasol",
+          "src": "sprites/parasol-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple parasol",
+          "src": "sprites/parasol-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "postbox",
+      "lane": "near",
+      "width": 70,
+      "height": 102,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red postbox",
+          "src": "sprites/postbox-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue postbox",
+          "src": "sprites/postbox-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow postbox",
+          "src": "sprites/postbox-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple postbox",
+          "src": "sprites/postbox-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "house",
+      "lane": "mid",
+      "width": 166,
+      "height": 130,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "House with a red roof",
+          "src": "sprites/house-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "House with a blue roof",
+          "src": "sprites/house-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "House with a yellow roof",
+          "src": "sprites/house-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "House with a purple roof",
+          "src": "sprites/house-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "sailboat",
+      "lane": "mid",
+      "width": 250,
+      "height": 143,
+      "baseline": 20,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Boat with a red sail",
+          "src": "sprites/sailboat-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Boat with a blue sail",
+          "src": "sprites/sailboat-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Boat with a yellow sail",
+          "src": "sprites/sailboat-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Boat with a purple sail",
+          "src": "sprites/sailboat-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "scarecrow",
+      "lane": "near",
+      "width": 134,
+      "height": 136,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Scarecrow in a red shirt",
+          "src": "sprites/scarecrow-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Scarecrow in a blue shirt",
+          "src": "sprites/scarecrow-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Scarecrow in a yellow shirt",
+          "src": "sprites/scarecrow-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Scarecrow in a purple shirt",
+          "src": "sprites/scarecrow-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "flag",
+      "lane": "near",
+      "width": 134,
+      "height": 138,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red flag",
+          "src": "sprites/flag-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue flag",
+          "src": "sprites/flag-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow flag",
+          "src": "sprites/flag-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple flag",
+          "src": "sprites/flag-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "lane": "near",
+      "width": 150,
+      "height": 68,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red bench",
+          "src": "sprites/bench-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue bench",
+          "src": "sprites/bench-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow bench",
+          "src": "sprites/bench-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple bench",
+          "src": "sprites/bench-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "lane": "mid",
+      "width": 114,
+      "height": 162,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red water tower",
+          "src": "sprites/tower-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue water tower",
+          "src": "sprites/tower-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow water tower",
+          "src": "sprites/tower-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple water tower",
+          "src": "sprites/tower-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "sheep",
+      "lane": "near",
+      "width": 128,
+      "height": 76,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown sheep",
+          "src": "sprites/sheep-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White sheep",
+          "src": "sprites/sheep-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black sheep",
+          "src": "sprites/sheep-black.svg"
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "countryside",
+      "layers": [
+        {
+          "src": "scenes/countryside/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/hills.svg",
+          "width": 1400,
+          "speed": 0.06,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/trees.svg",
+          "width": 1400,
+          "speed": 0.16,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/field.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/countryside/track.svg",
+          "width": 1400,
+          "speed": 0,
+          "front": true
+        },
+        {
+          "src": "scenes/countryside/poles.svg",
+          "width": 1400,
+          "speed": 1.5,
+          "front": true
+        }
+      ]
+    }
+  ]
+}
