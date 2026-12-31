@@ -67,6 +67,20 @@ Merging runs the Preprod or Prod workflow. These only check the code until a dep
 70% right clears a level, earns a star and opens the next one. 85% earns two stars, and every answer right earns three. Set `NEXT_PUBLIC_UNLOCK_ALL=1` to open them all while testing.
 Each scene in the catalog lists the `items` that belong there, so a camel never turns up in Japan.
 
+## Online play
+
+Two to five players share one ride. A ride leaves when five seats are taken, or after a minute with at least two players.
+A player who is alone after a minute waits another one.
+
+The queue is a few functions in Postgres (`supabase/migrations`), so there is no separate queue service.
+To turn it on:
+
+1. Run `supabase/migrations/20261231120000_online_play.sql` in the SQL editor of a Supabase project.
+2. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` on the server, then deploy.
+
+Without these two, the online buttons stay hidden. Browsers never talk to Supabase: `src/app/api/online/route.ts` does, and it checks every answer and its time.
+The timetable, points and names are in `src/game/online.ts`.
+
 ## Design tools
 
 The game uses [Astryx](https://github.com/meta/astryx) for controls and [Hairline](https://github.com/lucasmarkes/hairline) for line figures.

@@ -14,7 +14,7 @@ import styles from "./Landing.module.css";
 const SAMPLE = readBadge("333232")!;
 
 /** The front door: choose how to play. */
-export function Landing({ preview }: { preview: Preview }) {
+export function Landing({ preview, hasOnline }: { preview: Preview; hasOnline: boolean }) {
   const progress = useProgress();
   const [playing, setPlaying] = useState(false);
   useEffect(() => setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches), []);
@@ -56,6 +56,12 @@ export function Landing({ preview }: { preview: Preview }) {
                   : "Six stages, from a bicycle to an airplane"}
             </span>
           </Link>
+          {hasOnline && (
+            <Link href="/online" className={styles.mode}>
+              <b>Play online</b>
+              <span>Two to five players on the same ride</span>
+            </Link>
+          )}
           <Link href="/how-to-play#practice" className={styles.mode}>
             <b>Practice</b>
             <span>Three questions while the view stands still</span>

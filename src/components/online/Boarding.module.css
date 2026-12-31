@@ -1,0 +1,36 @@
+.boarding { flex: 1; display: grid; grid-template-rows: auto minmax(220px, 1fr) auto; gap: var(--space-md); }
+.call { padding: var(--space-md) var(--space-lg); border-radius: 24px; background: var(--color-ink); color: var(--color-paper); text-align: center; animation: call 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.call h1 { font-size: clamp(28px, 5.4vw, 64px); color: var(--color-wall); }
+.call p { margin-top: var(--space-xs); font-size: 19px; font-weight: 700; }
+@keyframes call { from { transform: translateY(-120%); } }
+.leaving { text-align: center; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+
+.scene { container: scene / size; position: relative; align-self: center; width: 100%; height: 100%; max-height: max(260px, 105vw); overflow: hidden; border: 6px solid var(--color-ink); border-radius: 28px; background: linear-gradient(var(--color-sky) 0 62%, var(--color-ground) 62%); }
+.scene[data-shared="false"] { background: linear-gradient(var(--color-sky) 0 40%, var(--color-ground) 40%); }
+.road { position: absolute; inset: auto 0 0; height: 14%; background: repeating-linear-gradient(90deg, var(--color-paper) 0 40px, transparent 40px 90px) 0 45% / 100% 5px repeat-x, var(--color-ink); }
+.group { position: absolute; z-index: 1; left: 50%; bottom: 9%; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; justify-content: center; gap: 9cqh 1.5cqw; width: 96cqw; margin-left: -48cqw; animation: depart 1.2s cubic-bezier(0.6, 0, 0.9, 0.4) 7.6s forwards; }
+.vehicle { position: relative; }
+.scene[data-shared="true"] .vehicle { width: min(82cqw, 118cqh); }
+.scene[data-shared="false"] .vehicle { flex: 0 0 min(29cqw, 36cqh); }
+.vehicle img { display: block; width: 100%; animation: arrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+/* The wrapper moves sideways and the inner part up and down. Together they make a jump. */
+.rider { position: absolute; aspect-ratio: 60 / 64; margin: 0; translate: -50% -50%; --delay: calc(1.8s + var(--order) * 0.85s); animation: across 0.8s linear var(--delay) backwards; }
+.hop { animation: jump 0.8s linear var(--delay) backwards, settle 0.35s ease-out calc(var(--delay) + 0.8s); }
+@keyframes arrive { from { transform: translateX(-110cqw); } }
+@keyframes depart { to { transform: translateX(125cqw); } }
+@keyframes across { from { transform: translateX(-55cqw) scale(1.6); } }
+@keyframes jump {
+  0% { transform: translateY(16cqh); }
+  45% { transform: translateY(-38cqh); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+@keyframes settle { 40% { transform: scale(1.15, 0.82); } }
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .boarding { gap: var(--space-xs); grid-template-rows: auto minmax(160px, 1fr) auto; }
+  .call { padding: var(--space-xs) var(--space-md); border-radius: 16px; }
+  .call h1 { font-size: 24px; }
+  .call p, .leaving { font-size: 15px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .call, .group, .vehicle img, .rider, .hop { animation: none; } }

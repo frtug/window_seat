@@ -1,0 +1,108 @@
+import "server-only";
+import { createRound, newSeed, placeFor } from "@/game/engine";
+import { ANSWER_SECONDS, onlineLevel, onlinePoints, type OnlinePlayer, questionOpens, randomNames, randomVehicle } from "@/game/online";
+import type { Scene, Sighting, Variant, Vehicle } from "@/game/types";
+import { getCatalog } from "./catalog";
+import { explain } from "./explain";
+
+const URL_ = process.env.SUPABASE_URL?.replace(/\/$/, "");
+const KEY = process.env.SUPABASE_SECRET_KEY;
+
+/** Online play needs a Supabase project. Without one the rest of the game works as before. */
+export const ONLINE = Boolean(URL_ && KEY);
+
+/** A row from online_state() in the database. */
+interface Ride {
+  now: number;
+  closesAt: number;
+  startsAt: number | null;
+  vehicle: string;
+  seed: number;
+  me: number;
+  players: OnlinePlayer[];
+}
+
+export interface Truth {
+  passed: boolean;
+  text: string;
+}
+
+/** What the browser gets. The answers follow only when a question is closed. */
+export interface OnlineState {
+  now: number;
+  closesAt: number;
+  startsAt: number | null;
+  me: number;
+  players: OnlinePlayer[];
+  truths: Truth[];
+  round?: { vehicle: Vehicle; scene: Scene; sightings: Sighting[]; questions: Variant[] };
+}
+
+async function database<T>(name: string, values: Record<string, unknown>): Promise<T> {
+  if (!URL_ || !KEY) throw new Error("Online play is not set up");
+  const response = await fetch(`${URL_}/rest/v1/rpc/${name}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: KEY,
+      // Older service_role keys are tokens and must be sent as one. The newer sb_secret_ keys must not.
+      ...(KEY.startsWith("eyJ") && { Authorization: `Bearer ${KEY}` }),
+    },
+    body: JSON.stringify(values),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`${name} failed: ${response.status} ${await response.text()}`);
+  const text = await response.text();
+  return (text ? JSON.parse(text) : null) as T;
+}
+
+async function describe(ride: Ride | null, withRound: boolean): Promise<OnlineState | null> {
+  if (!ride) return null;
+  const { now, closesAt, startsAt, me, players } = ride;
+  const state: OnlineState = { now, closesAt, startsAt, me, players, truths: [] };
+  if (startsAt === null) return state;
+  const level = onlineLevel(ride.vehicle);
+  const catalog = await getCatalog();
+  const round = createRound(catalog, level, ride.seed);
+  const seconds = (now - startsAt) / 1000;
+  state.truths = round.questions
+    .filter((_, n) => seconds >= questionOpens(level, n) + ANSWER_SECONDS)
+    .map((question) => ({ passed: question.passed, text: explain(question) }));
+  if (withRound) {
+    const { scene } = placeFor(catalog, level);
+    state.round = { vehicle: level.vehicle, scene, sightings: round.sightings, questions: round.questions.map((q) => q.variant) };
+  }
+  return state;
+}
+
+const read = (player: string) => database<Ride | null>("online_state", { p_player: player });
+
+export const joinQueue = async (player: string) =>
+  describe(
+    await database<Ride>("online_join", { p_player: player, p_names: randomNames(5), p_vehicle: randomVehicle(), p_seed: newSeed() }),
+    true,
+  );
+
+export const getState = async (player: string, withRound: boolean) => describe(await read(player), withRound);
+
+export const leaveQueue = (player: string) => database<null>("online_leave", { p_player: player });
+
+/** Checks the answer and the time here, so a changed browser cannot give itself points. */
+export async function answerQuestion(player: string, index: number, value: boolean) {
+  const ride = await read(player);
+  if (!ride?.startsAt) return null;
+  const level = onlineLevel(ride.vehicle);
+  const ms = Math.round(ride.now - ride.startsAt - questionOpens(level, index) * 1000);
+  // The browser's clock may be a little ahead, and the answer needs time to travel.
+  if (ms < -500 || ms > ANSWER_SECONDS * 1000 + 700) return null;
+  const question = createRound(await getCatalog(), level, ride.seed).questions[index];
+  if (!question) return null;
+  const correct = value === question.passed;
+  const spent = Math.min(ANSWER_SECONDS * 1000, Math.max(0, ms));
+  const points = onlinePoints(correct, spent);
+  const saved = await database<boolean>("online_answer", {
+    p_player: player, p_question: index, p_correct: correct, p_points: points, p_ms: spent,
+  });
+  return saved ? { correct, points } : null;
+}

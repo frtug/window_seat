@@ -1,0 +1,10 @@
+.passenger { display: block; width: 100%; overflow: visible; }
+.body { fill: var(--player); stroke: var(--color-ink); stroke-width: 4; }
+.face { fill: var(--color-paper); }
+.eye { fill: var(--color-ink); }
+.smile { fill: none; stroke: var(--color-ink); stroke-width: 2.600; stroke-linecap: round; }
+.passenger[data-seat="0"] { --player: var(--player-1); }
+.passenger[data-seat="1"] { --player: var(--player-2); }
+.passenger[data-seat="2"] { --player: var(--player-3); }
+.passenger[data-seat="3"] { --player: var(--player-4); }
+.passenger[data-seat="4"] { --player: var(--player-5); }

@@ -32,21 +32,24 @@ interface Props {
   crossSeconds: number; // how long one item stays in view
   running: boolean;
   loopSeconds?: number; // set = start again after this long
+  clock?: () => number; // seconds into the ride, for rides shared with others. It never pauses.
   onFrame?: (seconds: number) => void;
   label: string;
   children?: ReactNode;
 }
 
-export function View({ vehicle, scene, sightings, crossSeconds, running, loopSeconds, onFrame, label, children }: Props) {
+export function View({ vehicle, scene, sightings, crossSeconds, running, loopSeconds, clock, onFrame, label, children }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const layers = useRef<(HTMLDivElement | null)[]>([]);
   const sprites = useRef<(HTMLImageElement | null)[]>([]);
   const time = useRef(0);
   const distance = useRef(0);
   const frame = useRef(onFrame);
+  const shared = useRef(clock);
 
   useEffect(() => {
     frame.current = onFrame;
+    shared.current = clock;
   });
 
   // Writes straight to the DOM: re-rendering React 60 times a second would stutter.
@@ -97,7 +100,7 @@ export function View({ vehicle, scene, sightings, crossSeconds, running, loopSec
     let last = performance.now();
     let request = requestAnimationFrame(function next(now) {
       // The cap pauses the ride while the tab is hidden, so nobody misses items.
-      draw(Math.min(0.05, Math.max(0, now - last) / 1000));
+      draw(shared.current ? Math.max(0, shared.current() - time.current) : Math.min(0.05, Math.max(0, now - last) / 1000));
       last = now;
       request = requestAnimationFrame(next);
       frame.current?.(time.current);
