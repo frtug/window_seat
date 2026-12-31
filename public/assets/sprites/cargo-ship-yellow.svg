@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-152 -104 304 120" width="304" height="120">
+<ellipse cy="0" rx="146" ry="15" fill="#3f9fd0"/>
+<path d="M-124 3H-94M88 6H120" stroke="#bfe6f4" stroke-width="4" stroke-linecap="round"/>
+<path d="M-134-32H138L116 6H-116Z" fill="#1b2130"/>
+<path d="M-122-2H122L116 6H-116Z" fill="#5d6675"/>
+<path d="M-124-32V-84H-88V-32Z" fill="#fff"/>
+<path d="M-118-76H-94V-66H-118Z" fill="#d8f1fa"/>
+<path d="M-78-34H-34V-54H-78ZM-30-34H14V-54H-30ZM18-34H62V-54H18ZM66-34H110V-54H66ZM-78-58H-34V-78H-78ZM-30-58H14V-78H-30ZM18-58H62V-78H18Z" fill="#ffcf1a"/>
+<path d="M-64-52V-36M-48-52V-36M-16-52V-36M0-52V-36M32-52V-36M48-52V-36M80-52V-36M96-52V-36M-64-76V-60M-48-76V-60M-16-76V-60M0-76V-60M32-76V-60M48-76V-60" fill="none" stroke="#0b1a3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -25,6 +25,7 @@ export interface SceneLayer {
 
 export interface Scene {
   id: string;
+  items?: string[]; // ids of the items that belong here; left out = every item
   layers: SceneLayer[];
 }
 
@@ -34,8 +35,14 @@ export interface Catalog {
   scenes: Scene[];
 }
 
+export type Vehicle = "bicycle" | "scooter" | "bus" | "train" | "bullet-train" | "airplane";
+
 export interface Level {
   id: number;
+  vehicle: Vehicle; // also the address: /ride/bicycle
+  name: string;
+  place: string;
+  kmh: number;
   scene: string;
   rideSeconds: number;
   crossSeconds: number; // how long one item stays in view

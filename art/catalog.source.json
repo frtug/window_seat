@@ -132,11 +132,294 @@
       "label": "{color} sheep",
       "lane": "near",
       "palette": "animal"
+    },
+    {
+      "id": "houseboat",
+      "label": "houseboat with a {color} roof",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "canoe",
+      "label": "{color} canoe",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "elephant",
+      "label": "elephant in a {color} blanket",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "coconut-cart",
+      "label": "coconut cart with a {color} roof",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "fishing-net",
+      "label": "{color} fishing net",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "sari",
+      "label": "{color} sari on a line",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "duck",
+      "label": "{color} duck",
+      "lane": "near",
+      "palette": "animal"
+    },
+    {
+      "id": "auto-rickshaw",
+      "label": "{color} auto-rickshaw",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "camel",
+      "label": "camel in a {color} blanket",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "chai-stall",
+      "label": "chai stall with a {color} awning",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "matka",
+      "label": "stack of {color} pots",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "haveli",
+      "label": "palace with {color} windows",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "puppet",
+      "label": "puppet in a {color} dress",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "dhol",
+      "label": "{color} drum",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "scooter",
+      "label": "{color} scooter",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "taxi",
+      "label": "taxi with a {color} roof",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "double-decker",
+      "label": "{color} double-decker bus",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "ice-cream-cart",
+      "label": "ice cream cart with a {color} parasol",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "trawler",
+      "label": "{color} fishing boat",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "lighthouse",
+      "label": "lighthouse with {color} stripes",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "cricketer",
+      "label": "cricketer in a {color} cap",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "lifebuoy",
+      "label": "{color} life ring",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "torii",
+      "label": "{color} shrine gate",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "pagoda",
+      "label": "pagoda with {color} roofs",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "vending-machine",
+      "label": "{color} drinks machine",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "carp-flag",
+      "label": "{color} carp streamer",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "paper-lantern",
+      "label": "{color} paper lantern",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "lucky-cat",
+      "label": "{color} lucky cat",
+      "lane": "near",
+      "palette": "animal"
+    },
+    {
+      "id": "ramen-stall",
+      "label": "noodle stall with {color} curtains",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "arched-bridge",
+      "label": "{color} arched bridge",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "castle",
+      "label": "castle with {color} roofs",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "helicopter",
+      "label": "{color} helicopter",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "parachute",
+      "label": "{color} parachute",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "blimp",
+      "label": "{color} airship",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "paraglider",
+      "label": "{color} paraglider",
+      "lane": "sky",
+      "palette": "paint"
+    },
+    {
+      "id": "seagull",
+      "label": "{color} seagull",
+      "lane": "sky",
+      "palette": "animal"
+    },
+    {
+      "id": "cruise-ship",
+      "label": "cruise ship with a {color} hull",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "island-hut",
+      "label": "island hut with a {color} roof",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "oil-rig",
+      "label": "{color} oil rig",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "seaplane",
+      "label": "{color} seaplane",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "submarine",
+      "label": "{color} submarine",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "jet-ski",
+      "label": "{color} jet ski",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "buoy",
+      "label": "{color} buoy",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "windsurfer",
+      "label": "windsurfer with a {color} sail",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "cargo-ship",
+      "label": "cargo ship with {color} containers",
+      "lane": "mid",
+      "palette": "paint"
     }
   ],
   "scenes": [
     {
+      "id": "backwaters",
+      "items": ["houseboat", "canoe", "elephant", "coconut-cart", "fishing-net", "sari", "duck", "bicycle", "cow", "dog", "kite", "bench", "parasol", "postbox"]
+    },
+    {
+      "id": "pink-city",
+      "items": ["auto-rickshaw", "camel", "chai-stall", "matka", "haveli", "puppet", "dhol", "scooter", "kite", "balloon", "cow", "bicycle", "postbox", "flag", "dog", "parasol"]
+    },
+    {
+      "id": "seafront",
+      "items": ["taxi", "double-decker", "ice-cream-cart", "trawler", "lighthouse", "cricketer", "lifebuoy", "seagull", "sailboat", "parasol", "kite", "bench", "dog", "scooter", "truck", "bicycle"]
+    },
+    {
       "id": "countryside",
+      "items": ["balloon", "windmill", "cow", "bicycle", "car", "tractor", "truck", "dog", "kite", "plane", "tent", "parasol", "postbox", "house", "sailboat", "scarecrow", "flag", "bench", "tower", "sheep"],
       "layers": [
         {
           "src": "scenes/countryside/sky.svg",
@@ -181,6 +464,14 @@
           "front": true
         }
       ]
+    },
+    {
+      "id": "fuji",
+      "items": ["torii", "pagoda", "vending-machine", "carp-flag", "paper-lantern", "lucky-cat", "ramen-stall", "arched-bridge", "castle", "bicycle", "postbox", "car", "truck", "bench", "tent", "kite", "balloon", "parasol", "dog"]
+    },
+    {
+      "id": "islands",
+      "items": ["helicopter", "parachute", "blimp", "paraglider", "seagull", "cruise-ship", "island-hut", "oil-rig", "seaplane", "submarine", "jet-ski", "buoy", "windsurfer", "cargo-ship", "balloon", "plane", "sailboat", "lighthouse", "trawler", "canoe"]
     }
   ]
 }
