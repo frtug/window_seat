@@ -1,0 +1,14 @@
+name: Preprod
+
+# staging is the preprod branch. No hosting is set up yet, so this only checks the code.
+# Add the deploy job here with "needs: checks".
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml

@@ -1,17 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@fontsource-variable/overpass";
 import "./globals.css";
+import { Providers } from "./providers";
+
+const description = "A memory game in six rides, from a bicycle to an airplane. Watch the view, then say what really passed.";
 
 export const metadata: Metadata = {
-  title: "Window seat",
-  description: "Watch the view from the train for 30 seconds. How much did you really notice?",
+  title: { default: "Window seat, a memory game", template: "%s | Window seat" },
+  description,
+  openGraph: { title: "Window seat", description, type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#f7bf1e" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

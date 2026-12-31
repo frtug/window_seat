@@ -1,6 +1,6 @@
 # Window seat
 
-A memory game. Watch the view from a train for 30 seconds, then mark what really passed.
+A memory game in six rides, from a bicycle to an airplane. Watch the view for 30 seconds, then say what really passed.
 
 ## Run it
 
@@ -16,7 +16,8 @@ npm run dev        # http://localhost:3000
 | `npm run build` then `npm start` | Production build |
 | `npm test` | Tests the game rules on 2,000 random rides |
 | `npm run typecheck` | Checks types |
-| `npm run assets` | Rebuilds `public/assets` from the drawings in `art/` |
+| `npm run assets` | Rebuilds `public/assets` from the drawings in `art/` and `scripts/build-scenes.mjs` |
+| `npm run theme` | Rebuilds the Astryx theme after a change to `src/theme/window-seat.ts` |
 
 ## Where things are
 
@@ -24,11 +25,51 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `src/game/` | Rules, levels and scoring. No React, so a server can run it too |
 | `src/game/levels.ts` | Add a level here |
-| `src/components/` | The train window, the chart, and the game that joins them |
+| `src/components/View.tsx` | The moving view, shared by the game and the landing page |
+| `src/components/Cabin.tsx` | What each vehicle's window looks like from inside |
+| `src/components/home/` | The landing page |
+| `src/app/ride/[vehicle]/` | The page of each level |
 | `src/lib/catalog.ts` | The only file that knows where pictures come from |
-| `src/lib/best-score.ts` | Best score, saved in the browser for now |
+| `src/lib/progress.ts` | Best scores and open levels, saved in the browser for now |
+| `src/app/tokens.css` | Every color, font and space |
 | `art/` | Source drawings, colors, and the list of items |
 | `public/assets/` | Built-in pictures and `catalog.json` |
+
+## Branches
+
+| Branch | Environment | How changes get in |
+|---|---|---|
+| `dev` | Local | Commit and push here |
+| `staging` | Preprod | PR from `dev` on GitHub |
+| `main` | Prod | PR from `staging` on GitHub |
+
+PRs into `staging` and `main` run the type check, tests and build, and fail if they come from the wrong branch.
+Merge with a merge commit, not a squash, so the branches keep a shared history.
+Merging runs the Preprod or Prod workflow. These only check the code until a deploy job is added.
+
+## Levels
+
+| Level | Seat | Place | In view |
+|---|---|---|---|
+| 1 | Bicycle | Kerala backwaters | 5 s |
+| 2 | Scooter | Jaipur | 4.3 s |
+| 3 | Bus | Mumbai seafront | 3.8 s |
+| 4 | Train | Farm country | 3.3 s |
+| 5 | Bullet train | Mount Fuji | 2.5 s |
+| 6 | Airplane | Islands | 2 s |
+
+70% right opens the next level. Set `NEXT_PUBLIC_UNLOCK_ALL=1` to open them all while testing.
+Each scene in the catalog lists the `items` that belong there, so a camel never turns up in Japan.
+
+## Design tools
+
+The game uses [Astryx](https://github.com/meta/astryx) for controls and [Hairline](https://github.com/lucasmarkes/hairline) for line figures.
+The design skills for coding agents are not in git. To install them:
+
+```bash
+npx skills add nutlope/hallmark
+npx skills add lucasmarkes/hairline
+```
 
 ## Pictures from S3
 
@@ -75,6 +116,7 @@ To use your own SVG or PNG, upload it and add an entry to `catalog.json`:
 - `lane`: `sky`, `mid` (far away) or `near`.
 - `width` and `height`: size in the window, which is always 500 units tall.
 - `baseline`: how much of the picture sits below the ground, usually 0.
+- Add its `id` to the `items` of every scene it belongs in.
 - Give each item at least two colors, so it can be used for color-swap fakes.
 
 For the built-in drawings, edit `art/` and run `npm run assets`. That overwrites `public/assets/catalog.json`.

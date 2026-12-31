@@ -1,0 +1,14 @@
+name: Prod
+
+# main is the prod branch. No hosting is set up yet, so this only checks the code.
+# Add the deploy job here with "needs: checks".
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml

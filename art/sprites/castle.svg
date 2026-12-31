@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-96 -172 192 175" width="192" height="175">
+<path d="M-86 0L-68-40H68L86 0Z" fill="#8d929d"/>
+<path d="M-58-40V-78H58V-40ZM-40-92V-118H40V-92ZM-24-130V-146H24V-130Z" fill="#fff"/>
+<path d="M-80-72Q-54-78-46-96H46Q54-78 80-72ZM-60-112Q-36-118-28-134H28Q36-118 60-112ZM-42-142L-16-166H16L42-142Z" fill="{{color}}"/>
+<path d="M-42-64H-28V-50H-42ZM-7-64H7V-50H-7ZM28-64H42V-50H28ZM-20-108H-8V-98H-20ZM8-108H20V-98H8Z" fill="#1b2130"/>
+</svg>

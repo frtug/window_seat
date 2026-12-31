@@ -1,0 +1,33 @@
+/* Every colour, font and space in the game comes from here. */
+:root {
+  --color-wall: oklch(83.5% 0.168 85);
+  --color-wall-deep: oklch(76% 0.157 79);
+  --color-paper: oklch(99.3% 0.006 90);
+  --color-ink: oklch(25% 0.03 266);
+  --color-ink-soft: oklch(41% 0.03 266);
+  --color-red: oklch(52.5% 0.196 28);
+  --color-green: oklch(45% 0.1 158);
+  --color-picture: oklch(92% 0.032 215);
+  --color-sky: oklch(81% 0.08 220);
+  --color-rule: oklch(25% 0.03 266 / 0.16);
+
+  /* Inside of each vehicle, seen around the glass */
+  --cabin-bus: oklch(56% 0.19 28);
+  --cabin-train: oklch(76% 0.157 79);
+  --cabin-bullet: oklch(93% 0.012 240);
+  --cabin-plane: oklch(89% 0.014 80);
+
+  --font-sign: "Overpass Variable", "Trebuchet MS", sans-serif;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 128px;
+
+  --page: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+}

@@ -1,0 +1,2 @@
+.main { min-height: 100dvh; max-width: var(--page); margin: auto; padding: var(--gutter); display: grid; align-content: center; justify-items: start; gap: var(--space-md); }
+.main h1 { font-size: clamp(44px, 9vw, 96px); }

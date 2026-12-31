@@ -1,0 +1,12 @@
+.hero { display: grid; gap: var(--space-md); }
+.window { height: clamp(280px, 48dvh, 520px); }
+.arriving { animation: arrive 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes arrive { from { transform: translateX(28px); opacity: 0.6; } }
+.sill { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); }
+.sill p { font-weight: 700; }
+.seats { max-width: 100%; overflow-x: auto; scrollbar-width: none; border-radius: 12px; }
+@media (max-width: 900px) {
+  .sill { grid-template-columns: minmax(0, 1fr) auto; }
+  .seats { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .arriving { animation: none; } }

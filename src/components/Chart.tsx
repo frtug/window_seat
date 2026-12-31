@@ -1,7 +1,11 @@
 "use client";
 
+import { Button } from "@astryxdesign/core/Button";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { useEffect, useRef, useState } from "react";
 import type { Level, Question, Score } from "@/game/types";
+import { passMark } from "@/game/engine";
+import { levelAfter } from "@/lib/progress";
 import { formatTime } from "@/lib/format-time";
 import styles from "./Chart.module.css";
 
@@ -31,6 +35,8 @@ export function Chart({ level, questions, result, onSubmit, onReplay }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
   const answered = answers.filter((a) => a !== undefined).length;
   const checked = result !== undefined;
+  const next = levelAfter(level);
+  const passed = result !== undefined && result.correct >= passMark(level);
 
   useEffect(() => {
     startedAt.current = performance.now();
@@ -56,7 +62,13 @@ export function Chart({ level, questions, result, onSubmit, onReplay }: Props) {
           <div>
             points{result.isBest && ", your best so far"}
             <br />
-            Chart finished in {result.seconds.toFixed(1)} seconds
+            Answered in {result.seconds.toFixed(1)} seconds
+            {next && !passed && (
+              <>
+                <br />
+                Get {passMark(level)} right to open the {next.name.toLowerCase()}
+              </>
+            )}
           </div>
         </div>
       ) : (
@@ -81,20 +93,18 @@ export function Chart({ level, questions, result, onSubmit, onReplay }: Props) {
                   </small>
                 )}
               </div>
-              <div className={styles.pick} role="group" aria-label={variant.label}>
-                {[true, false]
-                  .filter((value) => !checked || answers[n] === value)
-                  .map((value) => (
-                    <button
-                      key={String(value)}
-                      aria-pressed={answers[n] === value}
-                      disabled={checked}
-                      onClick={() => answer(n, value)}
-                    >
-                      {value ? "Yes" : "No"}
-                    </button>
-                  ))}
-              </div>
+              {checked ? (
+                <span className={styles.said}>You said {answers[n] ? "yes" : "no"}</span>
+              ) : (
+                <SegmentedControl
+                  label={variant.label}
+                  value={answers[n] === undefined ? "" : answers[n] ? "yes" : "no"}
+                  onChange={(value) => answer(n, value === "yes")}
+                >
+                  <SegmentedControlItem value="yes" label="Yes" />
+                  <SegmentedControlItem value="no" label="No" />
+                </SegmentedControl>
+              )}
             </li>
           );
         })}
@@ -103,17 +113,20 @@ export function Chart({ level, questions, result, onSubmit, onReplay }: Props) {
       <div className={styles.foot}>
         <span>{checked ? "Every ride is different" : `${answered} of ${questions.length} answered`}</span>
         {checked ? (
-          <button className="primary" onClick={onReplay}>
-            Ride again
-          </button>
+          <div className={styles.actions}>
+            <Button size="lg" variant={next && passed ? "secondary" : "primary"} label="Ride again" onClick={onReplay} />
+            {next && passed && (
+              <Button size="lg" variant="primary" label={`Take the ${next.name.toLowerCase()}`} href={`/ride/${next.vehicle}`} />
+            )}
+          </div>
         ) : (
-          <button
-            className="primary"
-            disabled={answered < questions.length}
+          <Button
+            size="lg"
+            variant="primary"
+            label="Check my answers"
+            isDisabled={answered < questions.length}
             onClick={() => onSubmit(answers, (performance.now() - startedAt.current) / 1000)}
-          >
-            Check my answers
-          </button>
+          />
         )}
       </div>
     </section>
