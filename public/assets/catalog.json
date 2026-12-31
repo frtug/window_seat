@@ -565,11 +565,1516 @@
           "src": "sprites/sheep-black.svg"
         }
       ]
+    },
+    {
+      "id": "houseboat",
+      "lane": "mid",
+      "width": 280,
+      "height": 130,
+      "baseline": 18,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Houseboat with a red roof",
+          "src": "sprites/houseboat-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Houseboat with a blue roof",
+          "src": "sprites/houseboat-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Houseboat with a yellow roof",
+          "src": "sprites/houseboat-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Houseboat with a purple roof",
+          "src": "sprites/houseboat-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "canoe",
+      "lane": "mid",
+      "width": 216,
+      "height": 100,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red canoe",
+          "src": "sprites/canoe-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue canoe",
+          "src": "sprites/canoe-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow canoe",
+          "src": "sprites/canoe-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple canoe",
+          "src": "sprites/canoe-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "elephant",
+      "lane": "near",
+      "width": 172,
+      "height": 125,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Elephant in a red blanket",
+          "src": "sprites/elephant-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Elephant in a blue blanket",
+          "src": "sprites/elephant-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Elephant in a yellow blanket",
+          "src": "sprites/elephant-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Elephant in a purple blanket",
+          "src": "sprites/elephant-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "coconut-cart",
+      "lane": "near",
+      "width": 172,
+      "height": 121,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Coconut cart with a red roof",
+          "src": "sprites/coconut-cart-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Coconut cart with a blue roof",
+          "src": "sprites/coconut-cart-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Coconut cart with a yellow roof",
+          "src": "sprites/coconut-cart-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Coconut cart with a purple roof",
+          "src": "sprites/coconut-cart-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "fishing-net",
+      "lane": "mid",
+      "width": 204,
+      "height": 160,
+      "baseline": 8,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red fishing net",
+          "src": "sprites/fishing-net-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue fishing net",
+          "src": "sprites/fishing-net-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow fishing net",
+          "src": "sprites/fishing-net-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple fishing net",
+          "src": "sprites/fishing-net-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "sari",
+      "lane": "near",
+      "width": 188,
+      "height": 117,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red sari on a line",
+          "src": "sprites/sari-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue sari on a line",
+          "src": "sprites/sari-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow sari on a line",
+          "src": "sprites/sari-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple sari on a line",
+          "src": "sprites/sari-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "duck",
+      "lane": "near",
+      "width": 104,
+      "height": 75,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown duck",
+          "src": "sprites/duck-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White duck",
+          "src": "sprites/duck-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black duck",
+          "src": "sprites/duck-black.svg"
+        }
+      ]
+    },
+    {
+      "id": "auto-rickshaw",
+      "lane": "near",
+      "width": 160,
+      "height": 107,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red auto-rickshaw",
+          "src": "sprites/auto-rickshaw-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue auto-rickshaw",
+          "src": "sprites/auto-rickshaw-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow auto-rickshaw",
+          "src": "sprites/auto-rickshaw-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple auto-rickshaw",
+          "src": "sprites/auto-rickshaw-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "camel",
+      "lane": "near",
+      "width": 176,
+      "height": 137,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Camel in a red blanket",
+          "src": "sprites/camel-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Camel in a blue blanket",
+          "src": "sprites/camel-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Camel in a yellow blanket",
+          "src": "sprites/camel-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Camel in a purple blanket",
+          "src": "sprites/camel-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "chai-stall",
+      "lane": "near",
+      "width": 156,
+      "height": 135,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Chai stall with a red awning",
+          "src": "sprites/chai-stall-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Chai stall with a blue awning",
+          "src": "sprites/chai-stall-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Chai stall with a yellow awning",
+          "src": "sprites/chai-stall-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Chai stall with a purple awning",
+          "src": "sprites/chai-stall-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "matka",
+      "lane": "near",
+      "width": 92,
+      "height": 125,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Stack of red pots",
+          "src": "sprites/matka-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Stack of blue pots",
+          "src": "sprites/matka-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Stack of yellow pots",
+          "src": "sprites/matka-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Stack of purple pots",
+          "src": "sprites/matka-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "haveli",
+      "lane": "mid",
+      "width": 180,
+      "height": 161,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Palace with red windows",
+          "src": "sprites/haveli-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Palace with blue windows",
+          "src": "sprites/haveli-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Palace with yellow windows",
+          "src": "sprites/haveli-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Palace with purple windows",
+          "src": "sprites/haveli-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "puppet",
+      "lane": "near",
+      "width": 92,
+      "height": 137,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Puppet in a red dress",
+          "src": "sprites/puppet-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Puppet in a blue dress",
+          "src": "sprites/puppet-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Puppet in a yellow dress",
+          "src": "sprites/puppet-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Puppet in a purple dress",
+          "src": "sprites/puppet-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "dhol",
+      "lane": "near",
+      "width": 128,
+      "height": 75,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red drum",
+          "src": "sprites/dhol-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue drum",
+          "src": "sprites/dhol-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow drum",
+          "src": "sprites/dhol-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple drum",
+          "src": "sprites/dhol-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "scooter",
+      "lane": "near",
+      "width": 144,
+      "height": 95,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red scooter",
+          "src": "sprites/scooter-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue scooter",
+          "src": "sprites/scooter-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow scooter",
+          "src": "sprites/scooter-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple scooter",
+          "src": "sprites/scooter-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "taxi",
+      "lane": "near",
+      "width": 164,
+      "height": 93,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Taxi with a red roof",
+          "src": "sprites/taxi-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Taxi with a blue roof",
+          "src": "sprites/taxi-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Taxi with a yellow roof",
+          "src": "sprites/taxi-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Taxi with a purple roof",
+          "src": "sprites/taxi-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "double-decker",
+      "lane": "near",
+      "width": 204,
+      "height": 149,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red double-decker bus",
+          "src": "sprites/double-decker-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue double-decker bus",
+          "src": "sprites/double-decker-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow double-decker bus",
+          "src": "sprites/double-decker-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple double-decker bus",
+          "src": "sprites/double-decker-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "ice-cream-cart",
+      "lane": "near",
+      "width": 152,
+      "height": 139,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Ice cream cart with a red parasol",
+          "src": "sprites/ice-cream-cart-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Ice cream cart with a blue parasol",
+          "src": "sprites/ice-cream-cart-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Ice cream cart with a yellow parasol",
+          "src": "sprites/ice-cream-cart-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Ice cream cart with a purple parasol",
+          "src": "sprites/ice-cream-cart-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "trawler",
+      "lane": "mid",
+      "width": 252,
+      "height": 138,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red fishing boat",
+          "src": "sprites/trawler-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue fishing boat",
+          "src": "sprites/trawler-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow fishing boat",
+          "src": "sprites/trawler-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple fishing boat",
+          "src": "sprites/trawler-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "lane": "mid",
+      "width": 116,
+      "height": 205,
+      "baseline": 9,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Lighthouse with red stripes",
+          "src": "sprites/lighthouse-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Lighthouse with blue stripes",
+          "src": "sprites/lighthouse-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Lighthouse with yellow stripes",
+          "src": "sprites/lighthouse-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Lighthouse with purple stripes",
+          "src": "sprites/lighthouse-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "cricketer",
+      "lane": "near",
+      "width": 124,
+      "height": 119,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Cricketer in a red cap",
+          "src": "sprites/cricketer-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Cricketer in a blue cap",
+          "src": "sprites/cricketer-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Cricketer in a yellow cap",
+          "src": "sprites/cricketer-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Cricketer in a purple cap",
+          "src": "sprites/cricketer-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "lifebuoy",
+      "lane": "near",
+      "width": 88,
+      "height": 115,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red life ring",
+          "src": "sprites/lifebuoy-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue life ring",
+          "src": "sprites/lifebuoy-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow life ring",
+          "src": "sprites/lifebuoy-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple life ring",
+          "src": "sprites/lifebuoy-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "torii",
+      "lane": "mid",
+      "width": 168,
+      "height": 131,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red shrine gate",
+          "src": "sprites/torii-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue shrine gate",
+          "src": "sprites/torii-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow shrine gate",
+          "src": "sprites/torii-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple shrine gate",
+          "src": "sprites/torii-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "pagoda",
+      "lane": "mid",
+      "width": 148,
+      "height": 187,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Pagoda with red roofs",
+          "src": "sprites/pagoda-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Pagoda with blue roofs",
+          "src": "sprites/pagoda-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Pagoda with yellow roofs",
+          "src": "sprites/pagoda-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Pagoda with purple roofs",
+          "src": "sprites/pagoda-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "vending-machine",
+      "lane": "near",
+      "width": 80,
+      "height": 121,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red drinks machine",
+          "src": "sprites/vending-machine-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue drinks machine",
+          "src": "sprites/vending-machine-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow drinks machine",
+          "src": "sprites/vending-machine-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple drinks machine",
+          "src": "sprites/vending-machine-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "carp-flag",
+      "lane": "near",
+      "width": 150,
+      "height": 171,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red carp streamer",
+          "src": "sprites/carp-flag-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue carp streamer",
+          "src": "sprites/carp-flag-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow carp streamer",
+          "src": "sprites/carp-flag-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple carp streamer",
+          "src": "sprites/carp-flag-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "paper-lantern",
+      "lane": "near",
+      "width": 80,
+      "height": 131,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red paper lantern",
+          "src": "sprites/paper-lantern-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue paper lantern",
+          "src": "sprites/paper-lantern-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow paper lantern",
+          "src": "sprites/paper-lantern-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple paper lantern",
+          "src": "sprites/paper-lantern-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "lucky-cat",
+      "lane": "near",
+      "width": 92,
+      "height": 111,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown lucky cat",
+          "src": "sprites/lucky-cat-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White lucky cat",
+          "src": "sprites/lucky-cat-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black lucky cat",
+          "src": "sprites/lucky-cat-black.svg"
+        }
+      ]
+    },
+    {
+      "id": "ramen-stall",
+      "lane": "near",
+      "width": 176,
+      "height": 133,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Noodle stall with red curtains",
+          "src": "sprites/ramen-stall-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Noodle stall with blue curtains",
+          "src": "sprites/ramen-stall-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Noodle stall with yellow curtains",
+          "src": "sprites/ramen-stall-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Noodle stall with purple curtains",
+          "src": "sprites/ramen-stall-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "arched-bridge",
+      "lane": "mid",
+      "width": 244,
+      "height": 100,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red arched bridge",
+          "src": "sprites/arched-bridge-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue arched bridge",
+          "src": "sprites/arched-bridge-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow arched bridge",
+          "src": "sprites/arched-bridge-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple arched bridge",
+          "src": "sprites/arched-bridge-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "castle",
+      "lane": "mid",
+      "width": 192,
+      "height": 175,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Castle with red roofs",
+          "src": "sprites/castle-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Castle with blue roofs",
+          "src": "sprites/castle-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Castle with yellow roofs",
+          "src": "sprites/castle-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Castle with purple roofs",
+          "src": "sprites/castle-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "helicopter",
+      "lane": "sky",
+      "width": 196,
+      "height": 95,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red helicopter",
+          "src": "sprites/helicopter-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue helicopter",
+          "src": "sprites/helicopter-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow helicopter",
+          "src": "sprites/helicopter-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple helicopter",
+          "src": "sprites/helicopter-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "parachute",
+      "lane": "sky",
+      "width": 132,
+      "height": 155,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red parachute",
+          "src": "sprites/parachute-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue parachute",
+          "src": "sprites/parachute-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow parachute",
+          "src": "sprites/parachute-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple parachute",
+          "src": "sprites/parachute-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "blimp",
+      "lane": "sky",
+      "width": 212,
+      "height": 95,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red airship",
+          "src": "sprites/blimp-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue airship",
+          "src": "sprites/blimp-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow airship",
+          "src": "sprites/blimp-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple airship",
+          "src": "sprites/blimp-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "paraglider",
+      "lane": "sky",
+      "width": 176,
+      "height": 129,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red paraglider",
+          "src": "sprites/paraglider-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue paraglider",
+          "src": "sprites/paraglider-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow paraglider",
+          "src": "sprites/paraglider-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple paraglider",
+          "src": "sprites/paraglider-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "seagull",
+      "lane": "sky",
+      "width": 132,
+      "height": 65,
+      "baseline": 3,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown seagull",
+          "src": "sprites/seagull-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White seagull",
+          "src": "sprites/seagull-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black seagull",
+          "src": "sprites/seagull-black.svg"
+        }
+      ]
+    },
+    {
+      "id": "cruise-ship",
+      "lane": "mid",
+      "width": 292,
+      "height": 128,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Cruise ship with a red hull",
+          "src": "sprites/cruise-ship-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Cruise ship with a blue hull",
+          "src": "sprites/cruise-ship-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Cruise ship with a yellow hull",
+          "src": "sprites/cruise-ship-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Cruise ship with a purple hull",
+          "src": "sprites/cruise-ship-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "island-hut",
+      "lane": "mid",
+      "width": 252,
+      "height": 138,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Island hut with a red roof",
+          "src": "sprites/island-hut-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Island hut with a blue roof",
+          "src": "sprites/island-hut-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Island hut with a yellow roof",
+          "src": "sprites/island-hut-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Island hut with a purple roof",
+          "src": "sprites/island-hut-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "oil-rig",
+      "lane": "mid",
+      "width": 232,
+      "height": 178,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red oil rig",
+          "src": "sprites/oil-rig-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue oil rig",
+          "src": "sprites/oil-rig-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow oil rig",
+          "src": "sprites/oil-rig-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple oil rig",
+          "src": "sprites/oil-rig-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "seaplane",
+      "lane": "near",
+      "width": 208,
+      "height": 112,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red seaplane",
+          "src": "sprites/seaplane-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue seaplane",
+          "src": "sprites/seaplane-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow seaplane",
+          "src": "sprites/seaplane-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple seaplane",
+          "src": "sprites/seaplane-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "submarine",
+      "lane": "near",
+      "width": 236,
+      "height": 110,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red submarine",
+          "src": "sprites/submarine-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue submarine",
+          "src": "sprites/submarine-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow submarine",
+          "src": "sprites/submarine-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple submarine",
+          "src": "sprites/submarine-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "jet-ski",
+      "lane": "near",
+      "width": 172,
+      "height": 108,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red jet ski",
+          "src": "sprites/jet-ski-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue jet ski",
+          "src": "sprites/jet-ski-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow jet ski",
+          "src": "sprites/jet-ski-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple jet ski",
+          "src": "sprites/jet-ski-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "buoy",
+      "lane": "near",
+      "width": 104,
+      "height": 116,
+      "baseline": 14,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red buoy",
+          "src": "sprites/buoy-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue buoy",
+          "src": "sprites/buoy-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow buoy",
+          "src": "sprites/buoy-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple buoy",
+          "src": "sprites/buoy-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "windsurfer",
+      "lane": "near",
+      "width": 156,
+      "height": 152,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Windsurfer with a red sail",
+          "src": "sprites/windsurfer-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Windsurfer with a blue sail",
+          "src": "sprites/windsurfer-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Windsurfer with a yellow sail",
+          "src": "sprites/windsurfer-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Windsurfer with a purple sail",
+          "src": "sprites/windsurfer-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "cargo-ship",
+      "lane": "mid",
+      "width": 304,
+      "height": 120,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Cargo ship with red containers",
+          "src": "sprites/cargo-ship-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Cargo ship with blue containers",
+          "src": "sprites/cargo-ship-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Cargo ship with yellow containers",
+          "src": "sprites/cargo-ship-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Cargo ship with purple containers",
+          "src": "sprites/cargo-ship-purple.svg"
+        }
+      ]
     }
   ],
   "scenes": [
     {
+      "id": "backwaters",
+      "items": [
+        "houseboat",
+        "canoe",
+        "elephant",
+        "coconut-cart",
+        "fishing-net",
+        "sari",
+        "duck",
+        "bicycle",
+        "cow",
+        "dog",
+        "kite",
+        "bench",
+        "parasol",
+        "postbox"
+      ],
+      "layers": [
+        {
+          "src": "scenes/backwaters/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/backwaters/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/backwaters/hills.svg",
+          "width": 1400,
+          "speed": 0.06,
+          "front": false
+        },
+        {
+          "src": "scenes/backwaters/palms.svg",
+          "width": 1400,
+          "speed": 0.18,
+          "front": false
+        },
+        {
+          "src": "scenes/backwaters/water.svg",
+          "width": 1400,
+          "speed": 0.45,
+          "front": false
+        },
+        {
+          "src": "scenes/backwaters/bank.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/backwaters/path.svg",
+          "width": 1400,
+          "speed": 1.2,
+          "front": true
+        }
+      ]
+    },
+    {
+      "id": "pink-city",
+      "items": [
+        "auto-rickshaw",
+        "camel",
+        "chai-stall",
+        "matka",
+        "haveli",
+        "puppet",
+        "dhol",
+        "scooter",
+        "kite",
+        "balloon",
+        "cow",
+        "bicycle",
+        "postbox",
+        "flag",
+        "dog",
+        "parasol"
+      ],
+      "layers": [
+        {
+          "src": "scenes/pink-city/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/pink-city/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/pink-city/fort.svg",
+          "width": 1400,
+          "speed": 0.06,
+          "front": false
+        },
+        {
+          "src": "scenes/pink-city/bazaar.svg",
+          "width": 1400,
+          "speed": 0.3,
+          "front": false
+        },
+        {
+          "src": "scenes/pink-city/street.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/pink-city/road.svg",
+          "width": 1400,
+          "speed": 1.2,
+          "front": true
+        },
+        {
+          "src": "scenes/pink-city/bunting.svg",
+          "width": 1400,
+          "speed": 1.4,
+          "front": true
+        }
+      ]
+    },
+    {
+      "id": "seafront",
+      "items": [
+        "taxi",
+        "double-decker",
+        "ice-cream-cart",
+        "trawler",
+        "lighthouse",
+        "cricketer",
+        "lifebuoy",
+        "seagull",
+        "sailboat",
+        "parasol",
+        "kite",
+        "bench",
+        "dog",
+        "scooter",
+        "truck",
+        "bicycle"
+      ],
+      "layers": [
+        {
+          "src": "scenes/seafront/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/seafront/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/seafront/skyline.svg",
+          "width": 1400,
+          "speed": 0.08,
+          "front": false
+        },
+        {
+          "src": "scenes/seafront/sea.svg",
+          "width": 1400,
+          "speed": 0.3,
+          "front": false
+        },
+        {
+          "src": "scenes/seafront/promenade.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/seafront/road.svg",
+          "width": 1400,
+          "speed": 1.2,
+          "front": true
+        },
+        {
+          "src": "scenes/seafront/lamps.svg",
+          "width": 1400,
+          "speed": 1.5,
+          "front": true
+        }
+      ]
+    },
+    {
       "id": "countryside",
+      "items": [
+        "balloon",
+        "windmill",
+        "cow",
+        "bicycle",
+        "car",
+        "tractor",
+        "truck",
+        "dog",
+        "kite",
+        "plane",
+        "tent",
+        "parasol",
+        "postbox",
+        "house",
+        "sailboat",
+        "scarecrow",
+        "flag",
+        "bench",
+        "tower",
+        "sheep"
+      ],
       "layers": [
         {
           "src": "scenes/countryside/sky.svg",
@@ -611,6 +2116,143 @@
           "src": "scenes/countryside/poles.svg",
           "width": 1400,
           "speed": 1.5,
+          "front": true
+        }
+      ]
+    },
+    {
+      "id": "fuji",
+      "items": [
+        "torii",
+        "pagoda",
+        "vending-machine",
+        "carp-flag",
+        "paper-lantern",
+        "lucky-cat",
+        "ramen-stall",
+        "arched-bridge",
+        "castle",
+        "bicycle",
+        "postbox",
+        "car",
+        "truck",
+        "bench",
+        "tent",
+        "kite",
+        "balloon",
+        "parasol",
+        "dog"
+      ],
+      "layers": [
+        {
+          "src": "scenes/fuji/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/fuji/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/fuji/mountain.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/fuji/town.svg",
+          "width": 1400,
+          "speed": 0.1,
+          "front": false
+        },
+        {
+          "src": "scenes/fuji/blossom.svg",
+          "width": 1400,
+          "speed": 0.28,
+          "front": false
+        },
+        {
+          "src": "scenes/fuji/fields.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/fuji/viaduct.svg",
+          "width": 1400,
+          "speed": 0,
+          "front": true
+        },
+        {
+          "src": "scenes/fuji/masts.svg",
+          "width": 1400,
+          "speed": 1.6,
+          "front": true
+        }
+      ]
+    },
+    {
+      "id": "islands",
+      "items": [
+        "helicopter",
+        "parachute",
+        "blimp",
+        "paraglider",
+        "seagull",
+        "cruise-ship",
+        "island-hut",
+        "oil-rig",
+        "seaplane",
+        "submarine",
+        "jet-ski",
+        "buoy",
+        "windsurfer",
+        "cargo-ship",
+        "balloon",
+        "plane",
+        "sailboat",
+        "lighthouse",
+        "trawler",
+        "canoe"
+      ],
+      "layers": [
+        {
+          "src": "scenes/islands/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/islands/high.svg",
+          "width": 1400,
+          "speed": 0.03,
+          "front": false
+        },
+        {
+          "src": "scenes/islands/horizon.svg",
+          "width": 1400,
+          "speed": 0.05,
+          "front": false
+        },
+        {
+          "src": "scenes/islands/sea.svg",
+          "width": 1400,
+          "speed": 0.3,
+          "front": false
+        },
+        {
+          "src": "scenes/islands/reef.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/islands/wisps.svg",
+          "width": 1400,
+          "speed": 1.7,
           "front": true
         }
       ]

@@ -2,6 +2,7 @@
 //   public/assets/sprites/<item>-<color>.svg  and  public/assets/catalog.json
 // Run with: npm run assets
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { buildScenes } from "./build-scenes.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -10,7 +11,12 @@ const write = (path, text) => writeFile(new URL(path, root), text);
 const { palettes, items, scenes } = JSON.parse(await read("art/catalog.source.json"));
 await mkdir(new URL("public/assets/sprites/", root), { recursive: true });
 
-const catalog = { version: 1, items: [], scenes };
+const drawn = await buildScenes();
+const catalog = {
+  version: 1,
+  items: [],
+  scenes: scenes.map((scene) => ({ ...scene, layers: scene.layers ?? drawn[scene.id] })),
+};
 
 for (const { id, label, lane, palette } of items) {
   const art = await read(`art/sprites/${id}.svg`);

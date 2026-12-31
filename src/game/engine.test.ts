@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { createRound, scoreRound } from "./engine.ts";
+import { createRound, passMark, placeFor, scoreRound } from "./engine.ts";
 import { LEVELS } from "./levels.ts";
 import type { Catalog } from "./types.ts";
 
 const catalog: Catalog = JSON.parse(readFileSync("public/assets/catalog.json", "utf8"));
 
 for (const level of LEVELS) {
+  test(`level ${level.id}: only shows things that belong in ${level.scene}`, () => {
+    const { scene, items } = placeFor(catalog, level);
+    assert.equal(items.length, scene.items?.length, "an item in the scene is missing from the catalog");
+  });
+
   test(`level ${level.id}: 2000 rides are all fair`, () => {
     for (let seed = 0; seed < 2000; seed++) {
       const { sightings, questions } = createRound(catalog, level, seed);
@@ -23,16 +28,26 @@ for (const level of LEVELS) {
   });
 }
 
+test("every level is faster than the one before", () => {
+  LEVELS.slice(1).forEach((level, n) => {
+    const before = LEVELS[n]!;
+    assert.ok(level.kmh > before.kmh && level.crossSeconds < before.crossSeconds);
+    assert.ok(level.itemCount >= before.itemCount);
+  });
+});
+
 test("the same seed gives the same ride", () => {
   assert.deepEqual(createRound(catalog, LEVELS[0], 42), createRound(catalog, LEVELS[0], 42));
 });
 
 test("scoring", () => {
-  const { questions } = createRound(catalog, LEVELS[0], 7);
+  const train = LEVELS.find((l) => l.vehicle === "train")!;
+  const { questions } = createRound(catalog, train, 7);
   const right = questions.map((q) => q.passed);
-  assert.deepEqual(scoreRound(questions, right, LEVELS[0]), { correct: 10, perfect: true, points: 150 });
-  assert.equal(scoreRound(questions, [!right[0], ...right.slice(1)], LEVELS[0]).points, 85);
-  assert.equal(scoreRound(questions, [], LEVELS[0]).points, -50);
+  assert.deepEqual(scoreRound(questions, right, train), { correct: 10, perfect: true, points: 150 });
+  assert.equal(scoreRound(questions, [!right[0], ...right.slice(1)], train).points, 85);
+  assert.equal(scoreRound(questions, [], train).points, -50);
+  assert.equal(passMark(train), 7);
 });
 
 test("a catalog that is too small gives a clear error", () => {

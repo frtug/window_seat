@@ -1,0 +1,16 @@
+.practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: end; }
+.practice h2 + p { margin-top: var(--space-md); }
+.window { height: 320px; margin-top: var(--space-lg); }
+.questions { list-style: none; margin: 0; padding: 0; border-bottom: 5px solid var(--color-ink); }
+.questions li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; padding: var(--space-md) 0; border-top: 5px solid var(--color-ink); }
+.questions img { width: 112px; height: 96px; padding: var(--space-xs); object-fit: contain; background: var(--color-picture); border-radius: 16px; }
+.questions h3 { font-size: 22px; }
+.questions p { font-weight: 600; margin-top: var(--space-2xs); line-height: 1.35; }
+.questions .right { color: var(--color-green); }
+.questions .wrong { color: var(--color-red); }
+@media (max-width: 960px) { .practice { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+@media (max-width: 520px) {
+  .questions li { grid-template-columns: 76px minmax(0, 1fr); }
+  .questions img { width: 76px; height: 68px; }
+  .questions li > :last-child { grid-column: 2; justify-self: start; }
+}

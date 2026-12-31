@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-66 -62 132 65" width="132" height="65">
+<path d="M-10-34Q-34-66-62-52Q-36-46-18-22ZM8-34Q34-66 62-52Q36-46 18-22Z" fill="{{color}}"/>
+<path d="M-34-16Q-12-36 16-34Q32-42 40-30L52-26L40-22Q20-4-8-10Z" fill="{{color}}"/>
+<path d="M40-31L54-26L40-22Z" fill="#e88a1a"/>
+<circle cx="34" cy="-31" r="2.6" fill="{{eye}}"/>
+<path d="M-62-52Q-50-58-42-54L-46-48ZM62-52Q50-58 42-54L46-48Z" fill="#1b2130"/>
+</svg>

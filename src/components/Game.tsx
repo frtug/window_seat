@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { createRound, newSeed, scoreRound } from "@/game/engine";
+import { Button } from "@astryxdesign/core/Button";
+import Link from "next/link";
+import { useState } from "react";
+import { createRound, newSeed, passMark, placeFor, scoreRound } from "@/game/engine";
 import type { Catalog, Level, Round } from "@/game/types";
-import { loadBest, saveBest } from "@/lib/best-score";
 import { preload } from "@/lib/preload";
+import { isOpen, levelBefore, saveScore, useProgress } from "@/lib/progress";
 import { Chart, type Result } from "./Chart";
 import styles from "./Game.module.css";
 import { Ride } from "./Ride";
@@ -17,19 +19,17 @@ type Phase =
 
 export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
   const [phase, setPhase] = useState<Phase>({ name: "ready" });
-  const [best, setBest] = useState<number | null>(null);
-
-  useEffect(() => setBest(loadBest(level.id)), [level.id]);
-
-  const scene = catalog.scenes.find((s) => s.id === level.scene);
-  if (!scene) throw new Error(`The catalog has no scene called "${level.scene}"`);
+  const progress = useProgress();
+  const best = progress[level.vehicle];
+  const before = levelBefore(level);
+  const { scene, items } = placeFor(catalog, level);
 
   async function start() {
     setPhase({ name: "loading", percent: 0 });
     window.scrollTo(0, 0);
     try {
       const round = createRound(catalog, level, newSeed());
-      const pictures = [...scene!.layers, ...[...round.sightings, ...round.questions].map((s) => s.variant)];
+      const pictures = [...scene.layers, ...[...round.sightings, ...round.questions].map((s) => s.variant)];
       await preload(
         pictures.map((p) => p.src),
         (done, total) => setPhase({ name: "loading", percent: Math.round((done / total) * 100) }),
@@ -43,11 +43,7 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
 
   function finish(round: Round, answers: (boolean | undefined)[], seconds: number) {
     const score = scoreRound(round.questions, answers, level);
-    const isBest = best === null || score.points > best;
-    if (isBest) {
-      setBest(score.points);
-      saveBest(level.id, score.points);
-    }
+    const isBest = saveScore(level, score);
     setPhase({ name: "chart", round, result: { ...score, seconds, isBest } });
     window.scrollTo(0, 0);
   }
@@ -55,12 +51,12 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <h1>Window seat</h1>
-        <p>
-          Level {level.id}
-          <br />
-          {best === null ? "No best score yet" : `Best score ${best}`}
-        </p>
+        <Link href="/" className={styles.home}>Window seat</Link>
+        <div>
+          <h1>{level.name}</h1>
+          <p>{level.place}</p>
+        </div>
+        <p className={styles.best}>{best ? `Best score ${best.points}` : "No score yet"}</p>
       </header>
 
       {phase.name === "chart" ? (
@@ -74,10 +70,10 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
         />
       ) : (
         <Ride
-          key={phase.name === "ride" ? phase.round.seed : "station"}
+          key={phase.name === "ride" ? phase.round.seed : "waiting"}
           level={level}
           scene={scene}
-          previewItems={catalog.items}
+          items={items}
           sightings={phase.name === "ride" ? phase.round.sightings : undefined}
           onArrive={() => {
             if (phase.name !== "ride") return;
@@ -85,23 +81,34 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
             window.scrollTo(0, 0);
           }}
         >
-          {phase.name !== "ride" && (
-            <div className={styles.card}>
-              <h2>Watch closely for {level.rideSeconds} seconds</h2>
-              <p>
-                {level.itemCount} things will pass your window. Remember what they are and what colour they are.
-                Trees and poles don&apos;t count.
-              </p>
-              {phase.name === "ready" && phase.error && (
-                <p role="alert" className={styles.error}>
-                  {phase.error}
+          {phase.name !== "ride" &&
+            (before && !isOpen(level, progress) ? (
+              <div className={styles.card}>
+                <h2>This seat isn&apos;t open yet</h2>
+                <p>
+                  Get {passMark(before)} of {before.questionCount} right on the {before.name.toLowerCase()} first.
                 </p>
-              )}
-              <button className="primary" onClick={start} disabled={phase.name === "loading"}>
-                {phase.name === "loading" ? `Loading ${phase.percent}%` : phase.error ? "Try again" : "Start the ride"}
-              </button>
-            </div>
-          )}
+                <Button variant="primary" size="lg" label={`Ride the ${before.name.toLowerCase()}`} href={`/ride/${before.vehicle}`} />
+              </div>
+            ) : (
+              <div className={styles.card}>
+                <h2>Watch closely for {level.rideSeconds} seconds</h2>
+                <p>
+                  {level.itemCount} things will pass. Remember what they are and what colour they are. The scenery
+                  itself doesn&apos;t count.
+                </p>
+                {phase.name === "ready" && phase.error && (
+                  <p role="alert" className={styles.error}>{phase.error}</p>
+                )}
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={start}
+                  isDisabled={phase.name === "loading"}
+                  label={phase.name === "loading" ? `Loading ${phase.percent}%` : phase.error ? "Try again" : "Start the ride"}
+                />
+              </div>
+            ))}
         </Ride>
       )}
     </main>

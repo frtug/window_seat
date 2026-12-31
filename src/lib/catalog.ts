@@ -1,6 +1,8 @@
 import "server-only";
 import { z } from "zod";
 import localCatalog from "../../public/assets/catalog.json";
+import { createRound } from "@/game/engine";
+import { LEVELS } from "@/game/levels";
 import type { Catalog } from "@/game/types";
 
 /** How long a catalog from S3 or an API is reused before it is fetched again. */
@@ -24,6 +26,7 @@ const catalogSchema = z.object({
   scenes: z.array(
     z.object({
       id: z.string().min(1),
+      items: z.array(z.string().min(1)).optional(),
       layers: z.array(
         z.object({
           src: z.string().min(1),
@@ -62,6 +65,8 @@ async function fetchCatalog(url: string): Promise<Catalog> {
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const catalog = catalogSchema.parse(await response.json());
+  // Throws if a level has no scenery or too few items, so the built-in pictures are used instead.
+  for (const level of LEVELS) createRound(catalog, level, 1);
   return withBase(catalog, process.env.ASSET_BASE_URL || new URL(".", url).href);
 }
 
