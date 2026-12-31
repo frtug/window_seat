@@ -14,7 +14,7 @@ import { View } from "../View";
 import styles from "./Dashboard.module.css";
 
 /** The campaign: pick a stage, see your stars, play. */
-export function Dashboard({ previews }: { previews: Preview[] }) {
+export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnline: boolean }) {
   const progress = useProgress();
   const [chosen, setChosen] = useState<Vehicle>();
   const [playing, setPlaying] = useState(false);
@@ -39,7 +39,7 @@ export function Dashboard({ previews }: { previews: Preview[] }) {
           <div><dt>Points</dt><dd>{points}</dd></div>
         </dl>
         <nav className={styles.links} aria-label="Game">
-          <Link href="/how-to-play">How to play</Link>
+          {hasOnline ? <Link href="/online">Play online</Link> : <Link href="/how-to-play">How to play</Link>}
           <SoundButton />
         </nav>
       </header>
