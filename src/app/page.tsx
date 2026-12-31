@@ -1,9 +1,16 @@
-import { Dashboard } from "@/components/dashboard/Dashboard";
+import { Footer } from "@/components/home/Footer";
+import { Landing } from "@/components/home/Landing";
 import { getCatalog } from "@/lib/catalog";
 import { previewsOf } from "@/lib/previews";
 
 export const revalidate = 300;
 
 export default async function Home() {
-  return <Dashboard previews={previewsOf(await getCatalog())} />;
+  const previews = previewsOf(await getCatalog());
+  return (
+    <>
+      <Landing preview={previews.find((p) => p.level.vehicle === "bullet-train") ?? previews[0]!} />
+      <Footer />
+    </>
+  );
 }

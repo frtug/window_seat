@@ -57,7 +57,7 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <Link href="/" className={styles.home}>All stages</Link>
+        <Link href="/campaign" className={styles.home}>All stages</Link>
         <div>
           <h1>Stage {level.id}: {level.name}</h1>
           <p>{level.place}</p>

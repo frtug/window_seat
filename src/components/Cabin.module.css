@@ -18,7 +18,7 @@
 @container window (min-width: 620px) {
   .bus .cell:nth-child(2), .bullet-train .cell:nth-child(2), .airplane .cell:nth-child(2) { display: block; }
 }
-@container window (min-width: 1000px) {
+@container window (min-width: 700px) {
   .airplane .cell:nth-child(3) { display: block; }
 }
 /* Thin strips on the ride list */

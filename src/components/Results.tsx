@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { passMark, starsFor } from "@/game/engine";
 import type { Level, Question, Score } from "@/game/types";
 import { explain } from "@/lib/explain";
-import { levelAfter } from "@/lib/progress";
+import { badgeOf, levelAfter, useProgress } from "@/lib/progress";
 import styles from "./Results.module.css";
 import { Stars } from "./Stars";
 
@@ -27,6 +27,7 @@ export function Results({ level, questions, result, onReplay }: Props) {
   const next = levelAfter(level);
   const stars = starsFor(level, result.correct);
   const cleared = stars > 0;
+  const badge = badgeOf(useProgress());
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
 
@@ -46,8 +47,9 @@ export function Results({ level, questions, result, onReplay }: Props) {
         </p>
         <div className={styles.actions}>
           {cleared && next && <Button size="lg" variant="primary" label={`Stage ${next.id}: ${next.name}`} href={`/ride/${next.vehicle}`} />}
-          <Button size="lg" variant={cleared && next ? "secondary" : "primary"} label="Ride again" onClick={onReplay} />
-          <Button size="lg" variant="secondary" label="All stages" href="/" />
+          {cleared && badge && <Button size="lg" variant={next ? "secondary" : "primary"} label="Get my badge" href={`/badge/${badge.code}`} />}
+          <Button size="lg" variant={cleared && (next || badge) ? "secondary" : "primary"} label="Ride again" onClick={onReplay} />
+          <Button size="lg" variant="secondary" label="All stages" href="/campaign" />
         </div>
       </div>
 

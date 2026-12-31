@@ -3,6 +3,7 @@ import { Slow } from "@lucasmarkes/hairline/react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/home/Home.module.css";
+import { Footer } from "@/components/home/Footer";
 import { Practice } from "@/components/home/Practice";
 import { LEVELS } from "@/game/levels";
 import { getCatalog } from "@/lib/catalog";
@@ -19,14 +20,14 @@ export default async function HowToPlay() {
     <>
       <header className={styles.nav}>
         <Link href="/" className={styles.wordmark}>Window seat</Link>
-        <Button variant="primary" label="All stages" href="/" />
+        <Button variant="primary" label="Campaign" href="/campaign" />
       </header>
       <main>
         <section className={`${styles.section} ${styles.intro}`}>
           <h1>Watch, remember, answer</h1>
           <p>Things pass your window for 30 seconds. Then we ask about them, one by one. Clear a stage to open a faster one.</p>
         </section>
-        <section className={styles.paper}>
+        <section id="practice" className={styles.paper}>
           <div className={styles.section}>
             <Practice preview={previews[1] ?? previews[0]!} />
           </div>
@@ -45,15 +46,7 @@ export default async function HowToPlay() {
           <Slow className={styles.belt} />
         </section>
       </main>
-      <footer className={styles.footer}>
-        <div>
-          <p className={styles.sign}>Window seat</p>
-          <p>
-            Scores stay in this browser. Built with <a href="https://github.com/lucasmarkes/hairline">Hairline</a> and{" "}
-            <a href="https://github.com/meta/astryx">Astryx</a>.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
