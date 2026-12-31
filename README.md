@@ -27,10 +27,13 @@ npm run dev        # http://localhost:3000
 | `src/game/levels.ts` | Add a level here |
 | `src/components/View.tsx` | The moving view, shared by the game and the dashboard |
 | `src/components/Cabin.tsx` | What each vehicle's window looks like from inside |
-| `src/components/dashboard/` | The first screen: stages, stars and play |
+| `src/components/dashboard/` | The campaign: stages, stars and play |
+| `src/components/badge/` | The badge for clearing all six levels, and its share buttons |
+| `src/game/badge.ts` | Reads a badge from its link, such as `/badge/332123` |
+| `src/lib/share-image.tsx` | The picture shown when a link is shared |
 | `src/components/Quiz.tsx` | The questions, one at a time |
 | `src/lib/sound.ts` | Sound effects, made in the browser |
-| `src/components/home/` | The how to play page |
+| `src/components/home/` | The landing page and the how to play page |
 | `src/app/ride/[vehicle]/` | The page of each level |
 | `src/lib/catalog.ts` | The only file that knows where pictures come from |
 | `src/lib/progress.ts` | Best scores and open levels, saved in the browser for now |

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { readBadge } from "./badge.ts";
 import { createRound, passMark, placeFor, scoreRound, starsFor } from "./engine.ts";
 import { LEVELS } from "./levels.ts";
 import type { Catalog } from "./types.ts";
@@ -43,6 +44,12 @@ test("stars", () => {
     assert.equal(starsFor(level, passMark(level)), 1);
     assert.equal(starsFor(level, passMark(level) - 1), 0);
   }
+});
+
+test("a badge needs every stage cleared", () => {
+  assert.equal(readBadge("333333")?.title, "Perfect memory");
+  assert.equal(readBadge("111111")?.total, 6);
+  for (const code of ["", "33333", "3333333", "033333", "333334", "abcdef", "33333\n"]) assert.equal(readBadge(code), undefined);
 });
 
 test("the same seed gives the same ride", () => {

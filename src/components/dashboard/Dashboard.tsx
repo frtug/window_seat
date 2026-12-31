@@ -6,22 +6,14 @@ import { useEffect, useState } from "react";
 import { passMark } from "@/game/engine";
 import type { Vehicle } from "@/game/types";
 import type { Preview } from "@/lib/previews";
-import { currentLevel, isOpen, levelBefore, starsOf, useProgress } from "@/lib/progress";
+import { badgeOf, currentLevel, isOpen, levelBefore, starsOf, useProgress } from "@/lib/progress";
+import { VEHICLE_ART } from "@/lib/vehicle-art";
 import { SoundButton } from "../SoundButton";
 import { Stars } from "../Stars";
 import { View } from "../View";
 import styles from "./Dashboard.module.css";
 
-const ART: Record<Vehicle, string> = {
-  bicycle: "/assets/sprites/bicycle-red.svg",
-  scooter: "/assets/sprites/scooter-yellow.svg",
-  bus: "/assets/sprites/double-decker-red.svg",
-  train: "/assets/vehicles/train.svg",
-  "bullet-train": "/assets/vehicles/bullet-train.svg",
-  airplane: "/assets/sprites/plane-blue.svg",
-};
-
-/** The first screen: pick a stage, see your stars, play. */
+/** The campaign: pick a stage, see your stars, play. */
 export function Dashboard({ previews }: { previews: Preview[] }) {
   const progress = useProgress();
   const [chosen, setChosen] = useState<Vehicle>();
@@ -34,15 +26,16 @@ export function Dashboard({ previews }: { previews: Preview[] }) {
   const open = isOpen(level, progress);
   const before = levelBefore(level);
   const best = progress[level.vehicle];
+  const badge = badgeOf(progress);
   const stars = previews.reduce((sum, p) => sum + starsOf(p.level, progress), 0);
   const points = Object.values(progress).reduce((sum, saved) => sum + saved.points, 0);
 
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1>Window seat</h1>
+        <h1><Link href="/">Window seat</Link></h1>
         <dl className={styles.totals}>
-          <div><dt>Stars</dt><dd>{stars} of {previews.length * 3}</dd></div>
+          <div><dt>Stars</dt><dd>{stars}/{previews.length * 3}</dd></div>
           <div><dt>Points</dt><dd>{points}</dd></div>
         </dl>
         <nav className={styles.links} aria-label="Game">
@@ -52,6 +45,12 @@ export function Dashboard({ previews }: { previews: Preview[] }) {
       </header>
 
       <main className={styles.main}>
+        {badge && (
+          <p className={styles.badge}>
+            <span>You cleared every stage. Your badge: {badge.title}.</span>
+            <Button variant="primary" label="Share my badge" href={`/badge/${badge.code}`} />
+          </p>
+        )}
         <section className={styles.stage} aria-label="Chosen stage">
           <div className={styles.window}>
             <View
@@ -73,7 +72,7 @@ export function Dashboard({ previews }: { previews: Preview[] }) {
             <Stars count={starsOf(level, progress)} size={44} />
             <dl className={styles.facts}>
               <div><dt>Speed</dt><dd>{level.kmh} km/h</dd></div>
-              <div><dt>Things to spot</dt><dd>{level.itemCount}</dd></div>
+              <div><dt>To spot</dt><dd>{level.itemCount}</dd></div>
               <div><dt>Best score</dt><dd>{best?.points ?? "None"}</dd></div>
             </dl>
             <p>
@@ -103,7 +102,7 @@ export function Dashboard({ previews }: { previews: Preview[] }) {
                   aria-pressed={p.level === level}
                   onClick={() => setChosen(p.level.vehicle)}
                 >
-                  <img src={ART[p.level.vehicle]} alt="" />
+                  <img src={VEHICLE_ART[p.level.vehicle]} alt="" />
                   <span className={styles.name}>{p.level.id}. {p.level.name}</span>
                   {unlocked ? (
                     <Stars count={starsOf(p.level, progress)} size={20} />

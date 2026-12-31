@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { passMark, starsFor } from "@/game/engine";
+import { type Badge, readBadge } from "@/game/badge";
 import { LEVELS } from "@/game/levels";
 import type { Level, Score, Vehicle } from "@/game/types";
 
@@ -79,6 +80,9 @@ export function isOpen(level: Level, saved: Progress): boolean {
 }
 
 export const starsOf = (level: Level, saved: Progress) => starsFor(level, saved[level.vehicle]?.correct ?? 0);
+
+/** The player's badge, once every stage is cleared. */
+export const badgeOf = (saved: Progress): Badge | undefined => readBadge(LEVELS.map((level) => starsOf(level, saved)).join(""));
 
 /** Where the player should go next: the first open stage they have not cleared, else the last one. */
 export const currentLevel = (saved: Progress) =>
