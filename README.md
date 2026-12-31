@@ -25,9 +25,15 @@ npm run dev        # http://localhost:3000
 |---|---|
 | `src/game/` | Rules, levels and scoring. No React, so a server can run it too |
 | `src/game/levels.ts` | Add a level here |
-| `src/components/View.tsx` | The moving view, shared by the game and the landing page |
+| `src/components/View.tsx` | The moving view, shared by the game and the dashboard |
 | `src/components/Cabin.tsx` | What each vehicle's window looks like from inside |
-| `src/components/home/` | The landing page |
+| `src/components/dashboard/` | The campaign: stages, stars and play |
+| `src/components/badge/` | The badge for clearing all six levels, and its share buttons |
+| `src/game/badge.ts` | Reads a badge from its link, such as `/badge/332123` |
+| `src/lib/share-image.tsx` | The picture shown when a link is shared |
+| `src/components/Quiz.tsx` | The questions, one at a time |
+| `src/lib/sound.ts` | Sound effects, made in the browser |
+| `src/components/home/` | The landing page and the how to play page |
 | `src/app/ride/[vehicle]/` | The page of each level |
 | `src/lib/catalog.ts` | The only file that knows where pictures come from |
 | `src/lib/progress.ts` | Best scores and open levels, saved in the browser for now |
@@ -58,7 +64,7 @@ Merging runs the Preprod or Prod workflow. These only check the code until a dep
 | 5 | Bullet train | Mount Fuji | 2.5 s |
 | 6 | Airplane | Islands | 2 s |
 
-70% right opens the next level. Set `NEXT_PUBLIC_UNLOCK_ALL=1` to open them all while testing.
+70% right clears a level, earns a star and opens the next one. 85% earns two stars, and every answer right earns three. Set `NEXT_PUBLIC_UNLOCK_ALL=1` to open them all while testing.
 Each scene in the catalog lists the `items` that belong there, so a camel never turns up in Japan.
 
 ## Design tools

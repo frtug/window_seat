@@ -28,6 +28,7 @@
   --space-2xl: 64px;
   --space-3xl: 128px;
 
-  --page: 1240px;
+  /* Grows on monitors wider than a laptop */
+  --page: max(1240px, min(82vw, 1840px));
   --gutter: clamp(16px, 4vw, 40px);
 }

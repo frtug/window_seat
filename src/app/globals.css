@@ -23,3 +23,7 @@ h1, h2, h3 { font-family: var(--font-sign); font-weight: 900; line-height: 1.04;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Bigger text on big monitors */
+@media (min-width: 1700px) and (min-height: 900px) { body { font-size: 19px; } }
+@media (min-width: 2200px) and (min-height: 1100px) { body { font-size: 23px; } }

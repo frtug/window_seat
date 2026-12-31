@@ -6,16 +6,21 @@ import { useState } from "react";
 import { createRound, newSeed, passMark, placeFor, scoreRound } from "@/game/engine";
 import type { Catalog, Level, Round } from "@/game/types";
 import { preload } from "@/lib/preload";
-import { isOpen, levelBefore, saveScore, useProgress } from "@/lib/progress";
-import { Chart, type Result } from "./Chart";
+import { isOpen, levelBefore, saveScore, starsOf, useProgress } from "@/lib/progress";
+import { play } from "@/lib/sound";
 import styles from "./Game.module.css";
+import { Quiz } from "./Quiz";
+import { type Result, Results } from "./Results";
 import { Ride } from "./Ride";
+import { SoundButton } from "./SoundButton";
+import { Stars } from "./Stars";
 
 type Phase =
   | { name: "ready"; error?: string }
   | { name: "loading"; percent: number }
   | { name: "ride"; round: Round }
-  | { name: "chart"; round: Round; result?: Result };
+  | { name: "quiz"; round: Round }
+  | { name: "results"; round: Round; result: Result };
 
 export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
   const [phase, setPhase] = useState<Phase>({ name: "ready" });
@@ -41,33 +46,39 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
     }
   }
 
-  function finish(round: Round, answers: (boolean | undefined)[], seconds: number) {
+  function finish(round: Round, answers: boolean[], seconds: number) {
     const score = scoreRound(round.questions, answers, level);
     const isBest = saveScore(level, score);
-    setPhase({ name: "chart", round, result: { ...score, seconds, isBest } });
+    play(score.correct >= passMark(level) ? "clear" : "failed");
+    setPhase({ name: "results", round, result: { ...score, answers, seconds, isBest } });
     window.scrollTo(0, 0);
   }
 
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <Link href="/" className={styles.home}>Window seat</Link>
+        <Link href="/campaign" className={styles.home}>All stages</Link>
         <div>
-          <h1>{level.name}</h1>
+          <h1>Stage {level.id}: {level.name}</h1>
           <p>{level.place}</p>
         </div>
-        <p className={styles.best}>{best ? `Best score ${best.points}` : "No score yet"}</p>
+        <div className={styles.status}>
+          <span className={styles.best}>
+            <Stars count={starsOf(level, progress)} size={20} />
+            {best ? `Best ${best.points}` : "No score yet"}
+          </span>
+          <SoundButton />
+        </div>
       </header>
 
-      {phase.name === "chart" ? (
-        <Chart
-          key={phase.round.seed}
+      {phase.name === "quiz" ? (
+        <Quiz
           level={level}
           questions={phase.round.questions}
-          result={phase.result}
-          onSubmit={(answers, seconds) => finish(phase.round, answers, seconds)}
-          onReplay={start}
+          onDone={(answers, seconds) => finish(phase.round, answers, seconds)}
         />
+      ) : phase.name === "results" ? (
+        <Results level={level} questions={phase.round.questions} result={phase.result} onReplay={start} />
       ) : (
         <Ride
           key={phase.name === "ride" ? phase.round.seed : "waiting"}
@@ -77,25 +88,25 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
           sightings={phase.name === "ride" ? phase.round.sightings : undefined}
           onArrive={() => {
             if (phase.name !== "ride") return;
-            setPhase({ name: "chart", round: phase.round });
+            setPhase({ name: "quiz", round: phase.round });
             window.scrollTo(0, 0);
           }}
         >
           {phase.name !== "ride" &&
             (before && !isOpen(level, progress) ? (
               <div className={styles.card}>
-                <h2>This seat isn&apos;t open yet</h2>
+                <h2>This stage is locked</h2>
                 <p>
-                  Get {passMark(before)} of {before.questionCount} right on the {before.name.toLowerCase()} first.
+                  Get {passMark(before)} of {before.questionCount} right in stage {before.id} first.
                 </p>
-                <Button variant="primary" size="lg" label={`Ride the ${before.name.toLowerCase()}`} href={`/ride/${before.vehicle}`} />
+                <Button variant="primary" size="lg" label={`Go to stage ${before.id}`} href={`/ride/${before.vehicle}`} />
               </div>
             ) : (
               <div className={styles.card}>
-                <h2>Watch closely for {level.rideSeconds} seconds</h2>
+                <h2>Watch for {level.rideSeconds} seconds</h2>
                 <p>
                   {level.itemCount} things will pass. Remember what they are and what colour they are. The scenery
-                  itself doesn&apos;t count.
+                  itself doesn&apos;t count. Get {passMark(level)} of {level.questionCount} right to clear the stage.
                 </p>
                 {phase.name === "ready" && phase.error && (
                   <p role="alert" className={styles.error}>{phase.error}</p>

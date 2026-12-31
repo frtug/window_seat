@@ -2,7 +2,7 @@
 
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { useMemo, useState } from "react";
-import type { Preview } from "@/app/page";
+import type { Preview } from "@/lib/previews";
 import type { Sighting } from "@/game/types";
 import { View } from "../View";
 import styles from "./Practice.module.css";

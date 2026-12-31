@@ -1,0 +1,36 @@
+.quiz { flex: 1; width: 100%; max-width: 620px; margin-inline: auto; display: flex; flex-direction: column; justify-content: center; gap: var(--space-md); }
+.quiz h2 { font-size: clamp(32px, 6vw, 48px); text-align: center; outline: 0; }
+.top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); font-weight: 700; }
+.points { font-size: 26px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: right; }
+.card { background: var(--color-paper); border: 6px solid var(--color-ink); border-radius: 28px; padding: var(--space-lg); display: grid; justify-items: center; gap: var(--space-md); animation: deal 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes deal { from { transform: translateX(48px); opacity: 0; } }
+.card img { box-sizing: border-box; background: var(--color-picture); border-radius: 16px; padding: var(--space-sm); width: 100%; height: clamp(150px, 28dvh, 240px); object-fit: contain; }
+.card .name { font-size: clamp(22px, 4vw, 30px); font-weight: 900; line-height: 1.1; text-align: center; }
+.right { background: var(--color-green); color: var(--color-paper); }
+.wrong { background: var(--color-red); color: var(--color-paper); }
+.feedback { min-height: 1.5em; text-align: center; font-weight: 700; font-size: 19px; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.keys { text-align: center; font-size: 15px; font-weight: 600; }
+@media (hover: none) { .keys { display: none; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+@media (min-width: 1700px) and (min-height: 900px) { .quiz { max-width: 760px; } .card img { height: 320px; } }
+/* Short screens: picture on the left, answers on the right */
+@media (max-height: 520px) and (orientation: landscape) {
+  .quiz { max-width: 900px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; gap: var(--space-xs) var(--space-lg); }
+  .top { grid-column: 1 / -1; }
+  .card { grid-column: 1; grid-row: 2 / span 3; padding: var(--space-sm); gap: var(--space-xs); border-width: 5px; }
+  .card img { height: 130px; }
+  .card .name { font-size: 20px; }
+  .quiz h2 { font-size: 30px; align-self: end; }
+  .feedback { font-size: 16px; min-height: 3em; }
+  .keys { display: none; }
+}
+/* Small phones: Yes and No always stay on the screen */
+@media (max-width: 599px) and (max-height: 740px) {
+  .quiz { gap: var(--space-xs); }
+  .quiz h2 { font-size: 28px; }
+  .card { padding: var(--space-sm); gap: var(--space-xs); border-radius: 22px; }
+  .card img { height: clamp(90px, 21dvh, 160px); }
+  .card .name { font-size: 20px; min-height: 2.2em; display: grid; place-content: center; }
+  .feedback { font-size: 16px; line-height: 1.35; min-height: 2.7em; }
+}
