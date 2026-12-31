@@ -39,6 +39,13 @@ export function placeFor(catalog: Catalog, level: Level): { scene: Scene; items:
 /** Right answers needed to open the next level: 70%. */
 export const passMark = (level: Level) => Math.ceil(level.questionCount * 0.7);
 
+/** 1 star clears the stage, 2 stars need 85%, 3 stars need every answer right. */
+export function starsFor(level: Level, correct: number): 0 | 1 | 2 | 3 {
+  if (correct >= level.questionCount) return 3;
+  if (correct >= Math.ceil(level.questionCount * 0.85)) return 2;
+  return correct >= passMark(level) ? 1 : 0;
+}
+
 export function createRound(catalog: Catalog, level: Level, seed: number): Round {
   const random = seededRandom(seed);
   const [min, max] = level.realAnswers;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { createRound, passMark, placeFor, scoreRound } from "./engine.ts";
+import { createRound, passMark, placeFor, scoreRound, starsFor } from "./engine.ts";
 import { LEVELS } from "./levels.ts";
 import type { Catalog } from "./types.ts";
 
@@ -34,6 +34,15 @@ test("every level is faster than the one before", () => {
     assert.ok(level.kmh > before.kmh && level.crossSeconds < before.crossSeconds);
     assert.ok(level.itemCount >= before.itemCount);
   });
+});
+
+test("stars", () => {
+  for (const level of LEVELS) {
+    assert.equal(starsFor(level, level.questionCount), 3);
+    assert.equal(starsFor(level, level.questionCount - 1), 2);
+    assert.equal(starsFor(level, passMark(level)), 1);
+    assert.equal(starsFor(level, passMark(level) - 1), 0);
+  }
 });
 
 test("the same seed gives the same ride", () => {

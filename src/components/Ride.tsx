@@ -4,6 +4,7 @@ import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Item, Lane, Level, Scene, Sighting } from "@/game/types";
 import { formatTime } from "@/lib/format-time";
+import { play } from "@/lib/sound";
 import styles from "./Ride.module.css";
 import { View } from "./View";
 
@@ -38,7 +39,9 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
   const moving = leaving && count === 0;
 
   useEffect(() => {
-    if (!leaving || count === 0) return;
+    if (!leaving) return;
+    play(count === 0 ? "go" : "tick");
+    if (count === 0) return;
     const timer = setTimeout(() => setCount(count - 1), COUNTDOWN_STEP_MS);
     return () => clearTimeout(timer);
   }, [leaving, count]);
