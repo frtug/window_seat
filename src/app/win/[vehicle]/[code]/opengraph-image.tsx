@@ -4,7 +4,7 @@ import { shareImage } from "@/lib/share-image";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "A cleared stage in Window seat, with its stars and points";
+export const alt = "A cleared stage in Window Seat, with its stars and points";
 
 export default async function Image({ params }: { params: Promise<{ vehicle: string; code: string }> }) {
   const { vehicle, code } = await params;

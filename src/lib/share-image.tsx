@@ -9,58 +9,71 @@ import { VEHICLE_ART } from "./vehicle-art";
 const size = { width: 1200, height: 630 };
 
 // The image renderer does not read our CSS, so these repeat tokens.css.
-const YELLOW = "#fbbf16";
-const INK = "#1b2130";
-const PAPER = "#fffdf7";
-const PICTURE = "#cfeaf2";
+const CABIN = "#0a1c18";
+const IVORY = "#f6efdf";
+const PICTURE = "#d4e9e8";
+const AMBER = "#ffb13d";
+const BRASS = "#c9a35c";
 const STAR = "M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700L12 17.400l-6 3.400 1.400-6.700-5-4.600 6.700-.8Z";
-
-const font = (weight: 700 | 900) =>
-  readFile(join(process.cwd(), `art/fonts/overpass-${weight}.ttf`));
 
 /** The picture shown when a link to the game is shared in a chat or on social media. */
 export async function shareImage(title: string, line: string, { levels, stars }: { levels: Level[]; stars?: number[] } = { levels: LEVELS }) {
-  // One ride fills the picture, seven share a row.
-  const [box, drawing] = levels.length === 1 ? [{ width: 380, height: 200 }, { width: 320, height: 160 }] : [{ width: 136, height: 116 }, { width: 112, height: 84 }];
-  const [bold, black, ...art] = await Promise.all([
-    font(700),
-    font(900),
-    ...levels.map((level) => readFile(join(process.cwd(), "public", VEHICLE_ART[level.vehicle]), "base64")),
+  // One ride stands large at the side, seven share a row.
+  const single = levels.length === 1;
+  const drawing = single ? { width: 320, height: 160 } : { width: 104, height: 64 };
+  const [display, body, dusk, ...vehicles] = await Promise.all([
+    readFile(join(process.cwd(), "art/fonts/bricolage-grotesque-800.ttf")),
+    readFile(join(process.cwd(), "art/fonts/instrument-sans-600.ttf")),
+    readFile(join(process.cwd(), "art/dusk.svg")),
+    ...levels.map((level) => readFile(join(process.cwd(), "public", VEHICLE_ART[level.vehicle]))),
   ]);
+  const src = (svg: Buffer) => `data:image/svg+xml;base64,${svg.toString("base64")}`;
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", padding: 28, background: YELLOW, fontFamily: "Overpass" }}>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "44px 52px", borderRadius: 40, background: INK, color: PAPER }}>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 100, fontWeight: 900, lineHeight: 1, letterSpacing: -3, color: YELLOW }}>{title}</div>
-          <div style={{ marginTop: 16, fontSize: 36, fontWeight: 700 }}>{line}</div>
-        </div>
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
-          {levels.map((level, n) => (
-            <div key={level.id} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <div style={{ ...box, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 20, background: PICTURE }}>
-                <img src={`data:image/svg+xml;base64,${art[n]}`} {...drawing} style={{ objectFit: "contain" }} alt="" />
-              </div>
-              {stars && (
-                <div style={{ display: "flex", marginTop: 14 }}>
-                  {[1, 2, 3].map((star) => (
-                    <svg key={star} width="40" height="40" viewBox="0 0 24 24">
-                      <path d={STAR} fill={star <= (stars[n] ?? 0) ? YELLOW : "none"} stroke={YELLOW} strokeWidth="1.8" />
-                    </svg>
-                  ))}
+    <div style={{ width: "100%", height: "100%", display: "flex", padding: 20, background: CABIN, color: IVORY, fontFamily: "Instrument Sans" }}>
+      <div style={{ flex: 1, display: "flex", position: "relative", overflow: "hidden", borderRadius: 64, border: `3px solid ${BRASS}` }}>
+        <img src={src(dusk)} width={1154} height={606} style={{ position: "absolute", top: -8, left: 0, width: 1154, height: 606 }} alt="" />
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "46px 56px 38px" }}>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontFamily: "Bricolage Grotesque", fontSize: title.length > 18 ? 92 : 124, lineHeight: 0.95, letterSpacing: -4 }}>{title}</div>
+            <div style={{ marginTop: 18, fontSize: 36 }}>{line}</div>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+            {levels.map((level, n) => (
+              <div key={level.id} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                <div style={{ display: "flex", padding: single ? "18px 28px" : "12px 14px", borderRadius: single ? 36 : 24, background: PICTURE }}>
+                  <img src={src(vehicles[n]!)} {...drawing} style={{ objectFit: "contain" }} alt="" />
                 </div>
-              )}
-            </div>
-          ))}
+                {stars && !single && <Stars count={stars[n] ?? 0} size={34} />}
+              </div>
+            ))}
+            {single && (
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+                {stars && <Stars count={stars[0] ?? 0} size={72} />}
+                <div style={{ marginTop: 14, fontSize: 32 }}>Window Seat, a memory game</div>
+              </div>
+            )}
+          </div>
         </div>
-        <div style={{ display: "flex", fontSize: 32, fontWeight: 900 }}>{stars ? "Window seat, a memory game" : "Play free in your browser"}</div>
       </div>
     </div>,
     {
       ...size,
       fonts: [
-        { name: "Overpass", data: Uint8Array.from(bold).buffer, weight: 700, style: "normal" },
-        { name: "Overpass", data: Uint8Array.from(black).buffer, weight: 900, style: "normal" },
+        { name: "Instrument Sans", data: Uint8Array.from(body).buffer, weight: 600, style: "normal" },
+        { name: "Bricolage Grotesque", data: Uint8Array.from(display).buffer, weight: 800, style: "normal" },
       ],
     },
+  );
+}
+
+function Stars({ count, size: side }: { count: number; size: number }) {
+  return (
+    <div style={{ display: "flex", marginTop: 10 }}>
+      {[1, 2, 3].map((star) => (
+        <svg key={star} width={side} height={side} viewBox="0 0 24 24">
+          <path d={STAR} fill={star <= count ? AMBER : "none"} stroke={AMBER} strokeWidth="1.5" />
+        </svg>
+      ))}
+    </div>
   );
 }

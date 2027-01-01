@@ -152,21 +152,21 @@
     --text-display-3-size: var(--font-size-3xl);
     --text-display-3-weight: var(--font-weight-normal);
     --text-display-3-leading: 1.2571;
-    --font-family-body: "Overpass Variable", "Trebuchet MS", sans-serif;
-    --font-family-heading: "Overpass Variable", "Trebuchet MS", sans-serif;
-    --color-accent: #c9241c;
-    --color-on-accent: #fffdf7;
-    --color-text-primary: #1b2130;
-    --color-text-secondary: #4b5263;
-    --color-background-surface: #fffdf7;
-    --color-border-control: #1b2130;
-    --radius-element: 10px;
+    --font-family-body: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+    --font-family-heading: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif;
+    --color-accent: #ffb13d;
+    --color-on-accent: #0c1a16;
+    --color-text-primary: #f6efdf;
+    --color-text-secondary: #c3c6b4;
+    --color-background-surface: #1d302a;
+    --color-border-control: #f6efdf;
+    --radius-element: 999px;
     --size-element-md: 44px;
-    --size-element-lg: 56px;
-    --color-on-info-muted: light-dark(#0F5ECC, #075AC7);
-    --color-on-success-muted: light-dark(#0A7420, #00701B);
-    --color-on-warning-muted: light-dark(#876509, #7E6412);
-    --color-on-error-muted: light-dark(#BF042D, #BC0930);
+    --size-element-lg: 54px;
+    --color-on-info-muted: light-dark(#72A8FB, #7DAEF9);
+    --color-on-success-muted: light-dark(#55BD5D, #5BC263);
+    --color-on-warning-muted: light-dark(#E9AF08, #F2C00B);
+    --color-on-error-muted: light-dark(#F77173, #F98284);
   }
 
   :scope {
@@ -282,44 +282,44 @@
   }
 
   .astryx-button {
-    font-weight: 800;
+    font-weight: 650;
   }
 
   .astryx-button[data-size="lg"] {
-    font-size: 19px;
-    padding-inline: 24px;
+    font-size: 18px;
+    padding-inline: 26px;
   }
 
   .astryx-button[data-variant="secondary"] {
     background-color: transparent;
-    border: 3px solid var(--color-ink);
-    color: var(--color-ink);
+    border: 1px solid currentColor;
+    color: inherit;
   }
 
   .astryx-progress-bar-track {
-    height: 12px;
-    background-color: var(--color-rule);
+    height: 4px;
+    background-color: var(--color-well);
   }
 
   .astryx-progress-bar-fill {
-    height: 12px;
+    height: 4px;
   }
 
   .astryx-segmented-control {
-    background-color: var(--color-ink);
-    border-radius: 12px;
-    --_segmented-control-radius: 12px;
+    background-color: var(--color-board);
+    border-radius: 999px;
+    --_segmented-control-radius: 999px;
   }
 
   .astryx-segmented-control-item {
-    color: var(--color-paper);
-    font-weight: 700;
-    border-radius: 9px;
+    color: var(--color-ivory);
+    font-weight: 600;
+    border-radius: 999px;
   }
 
   .astryx-segmented-control-item[data-selected="selected"] {
-    color: var(--color-ink);
-    background-color: var(--color-paper);
+    color: var(--color-board);
+    background-color: var(--color-ivory);
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
@@ -381,10 +381,10 @@
 @layer astryx-theme {
 @scope ([data-astryx-theme="window-seat"]) to ([data-astryx-theme]) {
   [data-astryx-media="dark"], [data-astryx-media="light"] {
-    --color-on-info-muted: light-dark(#0F5ECC, #075AC7);
-    --color-on-success-muted: light-dark(#0A7420, #00701B);
-    --color-on-warning-muted: light-dark(#876509, #7E6412);
-    --color-on-error-muted: light-dark(#BF042D, #BC0930);
+    --color-on-info-muted: light-dark(#72A8FB, #7DAEF9);
+    --color-on-success-muted: light-dark(#55BD5D, #5BC263);
+    --color-on-warning-muted: light-dark(#E9AF08, #F2C00B);
+    --color-on-error-muted: light-dark(#F77173, #F98284);
   }
 
   [data-astryx-media="dark"] {

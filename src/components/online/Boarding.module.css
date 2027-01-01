@@ -1,14 +1,14 @@
 .boarding { flex: 1; display: grid; grid-template-rows: auto minmax(220px, 1fr) auto; gap: var(--space-md); }
-.call { padding: var(--space-md) var(--space-lg); border-radius: 24px; background: var(--color-ink); color: var(--color-paper); text-align: center; animation: call 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-.call h1 { font-size: clamp(28px, 5.4vw, 64px); color: var(--color-wall); }
-.call p { margin-top: var(--space-xs); font-size: 19px; font-weight: 700; }
+.call { padding: var(--space-md) var(--space-lg); border-radius: 24px; background: var(--color-board); color: var(--color-ivory); text-align: center; animation: call 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.call h1 { font-size: clamp(28px, 5.4vw, 64px); color: var(--color-amber); }
+.call p { margin-top: var(--space-xs); font-size: 19px; color: var(--color-ivory-soft); }
 @keyframes call { from { transform: translateY(-120%); } }
-.leaving { text-align: center; font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+.leaving { text-align: center; font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
 
-.scene { container: scene / size; position: relative; align-self: center; width: 100%; height: 100%; max-height: max(260px, 105vw); overflow: hidden; border: 6px solid var(--color-ink); border-radius: 28px; background: linear-gradient(var(--color-sky) 0 62%, var(--color-ground) 62%); }
-.scene[data-shared="false"] { background: linear-gradient(var(--color-sky) 0 40%, var(--color-ground) 40%); }
-.road { position: absolute; inset: auto 0 0; height: 14%; background: repeating-linear-gradient(90deg, var(--color-paper) 0 40px, transparent 40px 90px) 0 45% / 100% 5px repeat-x, var(--color-ink); }
-.scene[data-vehicle="ship"] { background: linear-gradient(var(--color-sky) 0 62%, var(--color-sea) 62%); }
+.scene { container: scene / size; position: relative; align-self: center; width: 100%; height: 100%; max-height: max(260px, 105vw); overflow: hidden; border-radius: clamp(24px, 3vw, 44px); background: linear-gradient(#2b5a78 0, #c99a86 46%, #fbd09a 62%, var(--color-ground) 62%, oklch(42% 0.08 140)); }
+.scene[data-shared="false"] { background: linear-gradient(#2b5a78 0, #c99a86 30%, #fbd09a 40%, var(--color-ground) 40%, oklch(42% 0.08 140)); }
+.road { position: absolute; inset: auto 0 0; height: 14%; background: repeating-linear-gradient(90deg, var(--color-ivory-soft) 0 40px, transparent 40px 90px) 0 45% / 100% 4px repeat-x, oklch(30% 0.015 250); }
+.scene[data-vehicle="ship"] { background: linear-gradient(#2b5a78 0, #c99a86 46%, #fbd09a 62%, var(--color-sea) 62%, oklch(34% 0.07 240)); }
 .scene[data-vehicle="ship"] .road { background: var(--color-sea); }
 .group { position: absolute; z-index: 1; left: 50%; bottom: 9%; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; justify-content: center; gap: 9cqh 1.5cqw; width: 96cqw; margin-left: -48cqw; animation: depart 1.2s cubic-bezier(0.6, 0, 0.9, 0.4) 7.6s forwards; }
 .vehicle { position: relative; }

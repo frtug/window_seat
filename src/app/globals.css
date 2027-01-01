@@ -1,24 +1,24 @@
-/* Hallmark · genre: playful · custom: road-sign yellow, Overpass and ink, kept from the first version · hero: the game itself, running · job: play */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, the ride list competed with the hero; ride names now carry each row */
 @import "@astryxdesign/core/reset.css";
 @import "@astryxdesign/core/astryx.css";
 @import "../theme/built/window-seat.css";
 @import "./tokens.css";
 
-html { scroll-behavior: smooth; overflow-x: clip; color-scheme: light; }
+html { scroll-behavior: smooth; overflow-x: clip; color-scheme: dark; }
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--color-wall);
-  color: var(--color-ink);
-  font: 500 17px/1.5 var(--font-sign);
+  background: var(--color-cabin);
+  color: var(--color-ivory);
+  font: 450 17px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 h1, h2, h3, p { margin: 0; color: inherit; }
 p { font: inherit; }
-h1, h2, h3 { font-family: var(--font-sign); font-weight: 900; line-height: 1.04; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-:focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; }
-::selection { background: var(--color-ink); color: var(--color-paper); }
+h1, h2, h3 { font-family: var(--font-display); font-stretch: 78%; font-weight: 700; line-height: 1; letter-spacing: -0.015em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+button:focus:not(:focus-visible) { outline: 0; }
+:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+::selection { background: var(--color-amber); color: var(--color-board); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

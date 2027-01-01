@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
-<path d="M0 8Q350 64 700 8" fill="none" stroke="#1b2130" stroke-width="3"/><path d="M57 18.1h26l-13 26Z" fill="#fff6e6"/>
-<path d="M127 25.9h26l-13 26Z" fill="#c9241c"/>
-<path d="M197 31.5h26l-13 26Z" fill="#12663f"/>
-<path d="M267 34.9h26l-13 26Z" fill="#fff6e6"/>
-<path d="M337 36.0h26l-13 26Z" fill="#c9241c"/>
-<path d="M407 34.9h26l-13 26Z" fill="#12663f"/>
-<path d="M476.99999999999994 31.5h26l-13 26Z" fill="#fff6e6"/>
-<path d="M547 25.9h26l-13 26Z" fill="#c9241c"/>
-<path d="M617 18.1h26l-13 26Z" fill="#12663f"/>
-<path d="M700 8Q1050 64 1400 8" fill="none" stroke="#1b2130" stroke-width="3"/><path d="M757 18.1h26l-13 26Z" fill="#fff6e6"/>
-<path d="M827 25.9h26l-13 26Z" fill="#c9241c"/>
-<path d="M897 31.5h26l-13 26Z" fill="#12663f"/>
-<path d="M967 34.9h26l-13 26Z" fill="#fff6e6"/>
-<path d="M1037 36.0h26l-13 26Z" fill="#c9241c"/>
-<path d="M1107 34.9h26l-13 26Z" fill="#12663f"/>
-<path d="M1177 31.5h26l-13 26Z" fill="#fff6e6"/>
-<path d="M1247 25.9h26l-13 26Z" fill="#c9241c"/>
-<path d="M1317 18.1h26l-13 26Z" fill="#12663f"/>
+<path d="M0 8Q350 64 700 8" fill="none" stroke="#5a3a36" stroke-width="2"/><path d="M57 18.1h26l-13 28Z" fill="#fff3e2"/>
+<path d="M127 25.9h26l-13 28Z" fill="#b93a32"/>
+<path d="M197 31.5h26l-13 28Z" fill="#1f6b57"/>
+<path d="M267 34.9h26l-13 28Z" fill="#fff3e2"/>
+<path d="M337 36.0h26l-13 28Z" fill="#b93a32"/>
+<path d="M407 34.9h26l-13 28Z" fill="#1f6b57"/>
+<path d="M476.99999999999994 31.5h26l-13 28Z" fill="#fff3e2"/>
+<path d="M547 25.9h26l-13 28Z" fill="#b93a32"/>
+<path d="M617 18.1h26l-13 28Z" fill="#1f6b57"/>
+<path d="M700 8Q1050 64 1400 8" fill="none" stroke="#5a3a36" stroke-width="2"/><path d="M757 18.1h26l-13 28Z" fill="#fff3e2"/>
+<path d="M827 25.9h26l-13 28Z" fill="#b93a32"/>
+<path d="M897 31.5h26l-13 28Z" fill="#1f6b57"/>
+<path d="M967 34.9h26l-13 28Z" fill="#fff3e2"/>
+<path d="M1037 36.0h26l-13 28Z" fill="#b93a32"/>
+<path d="M1107 34.9h26l-13 28Z" fill="#1f6b57"/>
+<path d="M1177 31.5h26l-13 28Z" fill="#fff3e2"/>
+<path d="M1247 25.9h26l-13 28Z" fill="#b93a32"/>
+<path d="M1317 18.1h26l-13 28Z" fill="#1f6b57"/>
 </svg>

@@ -16,12 +16,12 @@ const getBadge = async ({ params }: Props) => readBadge((await params).stars) ??
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const badge = await getBadge(props);
   const title = `${badge.title}: ${badge.total} of ${badge.stars.length * 3} stars`;
-  const description = "I cleared every ride in Window seat. Can you beat that?";
+  const description = "I cleared every ride in Window Seat. Can you beat that?";
   return {
     title,
     description,
     robots: { index: false },
-    openGraph: { title, description, type: "website", siteName: "Window seat", url: `/badge/${badge.code}` },
+    openGraph: { title, description, type: "website", siteName: "Window Seat", url: `/badge/${badge.code}` },
   };
 }
 
@@ -29,7 +29,7 @@ export default async function BadgePage(props: Props) {
   const badge = await getBadge(props);
   return (
     <div className={styles.page}>
-      <Link href="/" className={styles.home}>Window seat</Link>
+      <Link href="/" className={styles.home}>Window Seat</Link>
       <main className={styles.main}>
         <BadgeCard badge={badge} />
         <BadgeText badge={badge} />

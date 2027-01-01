@@ -1,6 +1,6 @@
 .stars { display: inline-flex; gap: var(--space-2xs); }
-.stars path { stroke: var(--star-line, var(--color-ink)); stroke-width: 1.8; stroke-linejoin: round; }
-.won path { fill: var(--star, var(--color-wall)); }
+.stars path { stroke: var(--star-line, var(--color-ivory)); stroke-width: 1.5; stroke-linejoin: round; }
+.won path { fill: var(--star, var(--color-amber)); stroke: var(--star-line, var(--color-amber)); }
 .empty path { fill: transparent; opacity: 0.45; }
 .landing .won { animation: land 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 .landing .won:nth-child(1) { animation-delay: 0.1s; }

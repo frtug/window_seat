@@ -7,12 +7,12 @@ import { ONLINE } from "@/lib/online-server";
 type Props = PageProps<"/online/[lobby]">;
 
 const title = "You're invited to a ride";
-const description = "Join my private lobby in Window seat. Same view, same questions, best memory wins.";
+const description = "Join my private lobby in Window Seat. Same view, same questions, best memory wins.";
 export const metadata: Metadata = {
   title,
   description,
   robots: { index: false },
-  openGraph: { title, description, type: "website", siteName: "Window seat" },
+  openGraph: { title, description, type: "website", siteName: "Window Seat" },
 };
 
 /** Opening the page does not take a seat yet: chat apps open links too, to show a preview. */

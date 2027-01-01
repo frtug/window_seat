@@ -1,21 +1,22 @@
 .ride { display: flex; flex-direction: column; gap: var(--space-md); flex: 1; }
 .frame { flex: 1; min-height: 300px; max-height: max(640px, 78dvh); display: grid; }
 .count {
-  font-size: 150px;
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-size: clamp(150px, 34cqh, 300px);
   font-variant-numeric: tabular-nums;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
-  color: var(--color-paper);
-  -webkit-text-stroke: 12px var(--color-ink);
-  paint-order: stroke fill;
+  color: var(--color-ivory);
+  text-shadow: 0 6px 50px oklch(15% 0.02 172 / 0.75), 0 2px 8px oklch(15% 0.02 172 / 0.5);
   animation: count 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes count { from { transform: scale(1.5); opacity: 0; } }
-.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); font-weight: 700; }
-.clock { font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); font-weight: 550; }
+.clock { font-family: var(--font-display); font-stretch: 78%; font-size: 30px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .count { animation: none; } }
 @media (max-height: 520px) and (orientation: landscape) {
   .ride { gap: var(--space-2xs); }
   .frame { min-height: 210px; }
-  .count { font-size: 110px; }
+  .count { font-size: 120px; }
 }

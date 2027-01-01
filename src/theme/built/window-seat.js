@@ -71,17 +71,17 @@ export const windowSeatTheme = {
     "--text-display-3-size": "var(--font-size-3xl)",
     "--text-display-3-weight": "var(--font-weight-normal)",
     "--text-display-3-leading": "1.2571",
-    "--font-family-body": "\"Overpass Variable\", \"Trebuchet MS\", sans-serif",
-    "--font-family-heading": "\"Overpass Variable\", \"Trebuchet MS\", sans-serif",
-    "--color-accent": "#c9241c",
-    "--color-on-accent": "#fffdf7",
-    "--color-text-primary": "#1b2130",
-    "--color-text-secondary": "#4b5263",
-    "--color-background-surface": "#fffdf7",
-    "--color-border-control": "#1b2130",
-    "--radius-element": "10px",
+    "--font-family-body": "\"Instrument Sans Variable\", \"Helvetica Neue\", Arial, sans-serif",
+    "--font-family-heading": "\"Bricolage Grotesque Variable\", \"Arial Narrow\", sans-serif",
+    "--color-accent": "#ffb13d",
+    "--color-on-accent": "#0c1a16",
+    "--color-text-primary": "#f6efdf",
+    "--color-text-secondary": "#c3c6b4",
+    "--color-background-surface": "#1d302a",
+    "--color-border-control": "#f6efdf",
+    "--radius-element": "999px",
     "--size-element-md": "44px",
-    "--size-element-lg": "56px"
+    "--size-element-lg": "54px"
   },
   components: {
     "heading": {
@@ -181,44 +181,44 @@ export const windowSeatTheme = {
     },
     "button": {
       "base": {
-        "fontWeight": "800"
+        "fontWeight": "650"
       },
       "size:lg": {
-        "fontSize": "19px",
-        "paddingInline": "24px"
+        "fontSize": "18px",
+        "paddingInline": "26px"
       },
       "variant:secondary": {
         "backgroundColor": "transparent",
-        "border": "3px solid var(--color-ink)",
-        "color": "var(--color-ink)"
+        "border": "1px solid currentColor",
+        "color": "inherit"
       }
     },
     "progress-bar-track": {
       "base": {
-        "height": "12px",
-        "backgroundColor": "var(--color-rule)"
+        "height": "4px",
+        "backgroundColor": "var(--color-well)"
       }
     },
     "progress-bar-fill": {
       "base": {
-        "height": "12px"
+        "height": "4px"
       }
     },
     "segmented-control": {
       "base": {
-        "backgroundColor": "var(--color-ink)",
-        "borderRadius": "12px"
+        "backgroundColor": "var(--color-board)",
+        "borderRadius": "999px"
       }
     },
     "segmented-control-item": {
       "base": {
-        "color": "var(--color-paper)",
-        "fontWeight": "700",
-        "borderRadius": "9px"
+        "color": "var(--color-ivory)",
+        "fontWeight": "600",
+        "borderRadius": "999px"
       },
       "selected": {
-        "color": "var(--color-ink)",
-        "backgroundColor": "var(--color-paper)"
+        "color": "var(--color-board)",
+        "backgroundColor": "var(--color-ivory)"
       }
     }
   },
@@ -255,12 +255,12 @@ export const windowSeatTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "Overpass Variable",
-        "fallbacks": "\"Trebuchet MS\", sans-serif"
+        "family": "Instrument Sans Variable",
+        "fallbacks": "\"Helvetica Neue\", Arial, sans-serif"
       },
       "heading": {
-        "family": "Overpass Variable",
-        "fallbacks": "\"Trebuchet MS\", sans-serif"
+        "family": "Bricolage Grotesque Variable",
+        "fallbacks": "\"Arial Narrow\", sans-serif"
       }
     }
   },

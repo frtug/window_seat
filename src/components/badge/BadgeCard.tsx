@@ -3,9 +3,14 @@ import { VEHICLE_ART } from "@/lib/vehicle-art";
 import { Stars } from "../Stars";
 import styles from "./Badge.module.css";
 
+/** A boarding pass with every ride on it. */
 export function BadgeCard({ badge }: { badge: Badge }) {
   return (
     <figure className={styles.badge}>
+      <div className={styles.top}>
+        <span>Window Seat</span>
+        <span>Boarding pass</span>
+      </div>
       <figcaption>
         <b>{badge.title}</b>
         <span>{badgeLine(badge)}</span>
@@ -18,7 +23,10 @@ export function BadgeCard({ badge }: { badge: Badge }) {
           </li>
         ))}
       </ul>
-      <p>Window seat</p>
+      <div className={styles.stub}>
+        <span>Seat 1A, by the window</span>
+        <i aria-hidden="true" />
+      </div>
     </figure>
   );
 }

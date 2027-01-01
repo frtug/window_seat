@@ -1,0 +1,32 @@
+# Window Seat
+
+> Window Seat is a free memory and observation game for the web browser. The player looks out of the window of a moving vehicle for 30 seconds, then answers yes-or-no questions about which things really passed, and in which colour. No download, no account.
+
+- Play: https://memory.cabon.in
+- Price: free
+- Platform: any modern web browser on phone, tablet or computer
+- Players: 1, or 2 to 5 online
+- Made by: Cabon (https://cabon.in)
+
+## How it works
+
+1. Watch the view for 30 seconds. Between 8 and 16 things pass the window.
+2. Answer 8 to 12 questions. Each shows one thing in one colour and asks: did it pass? Some questions show the right thing in the wrong colour.
+3. About 70% right clears the stage and earns one star. Every answer right earns three stars.
+4. Clearing a stage opens the next, faster ride. Clearing all seven earns a badge with its own link.
+
+## The seven rides
+
+1. Bicycle, Kerala backwaters, 18 km/h: https://memory.cabon.in/ride/bicycle
+2. Scooter, Jaipur, 45 km/h: https://memory.cabon.in/ride/scooter
+3. Ship, fjords of Norway, 50 km/h: https://memory.cabon.in/ride/ship
+4. Bus, Mumbai seafront, 60 km/h: https://memory.cabon.in/ride/bus
+5. Train, farm country, 110 km/h: https://memory.cabon.in/ride/train
+6. Bullet train, Mount Fuji, 320 km/h: https://memory.cabon.in/ride/bullet-train
+7. Airplane, over the islands, 850 km/h: https://memory.cabon.in/ride/airplane
+
+## Ways to play
+
+- [Campaign](https://memory.cabon.in/campaign): seven stages with stars and a badge
+- [Play online](https://memory.cabon.in/online): 2 to 5 players share one ride, in a public match or a private lobby by link
+- [How to play and practice](https://memory.cabon.in/how-to-play): the rules, the points and three practice questions

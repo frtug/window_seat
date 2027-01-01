@@ -20,7 +20,7 @@ export function useShare(url: string, text: string) {
   async function share() {
     if (!canShare) return copy();
     try {
-      await navigator.share({ title: "Window seat", text, url });
+      await navigator.share({ title: "Window Seat", text, url });
     } catch (error) {
       // Closing the share sheet is not a problem.
       if (!(error instanceof DOMException && error.name === "AbortError")) await copy();

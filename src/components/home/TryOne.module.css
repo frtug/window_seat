@@ -1,0 +1,9 @@
+.try { height: clamp(380px, 62svh, 640px); }
+.card { width: min(86vw, 420px); padding: var(--space-lg); display: grid; justify-items: center; gap: var(--space-sm); text-align: center; background: var(--color-panel); border-radius: 28px; box-shadow: 0 24px 60px oklch(15% 0.02 172 / 0.5); animation: up 0.5s var(--ease); }
+.card img { width: 100%; height: clamp(84px, 16svh, 140px); object-fit: contain; padding: var(--space-sm); background: var(--color-picture); border-radius: 18px; }
+.ask { font: 700 clamp(24px, 3vw, 32px) / 1.05 var(--font-display); font-stretch: 78%; outline: 0; text-wrap: balance; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-2xs); }
+.buttons > * { min-width: 112px; }
+@keyframes up { from { transform: translateY(24px); opacity: 0; } }
+@media (max-height: 520px) and (orientation: landscape) { .try { height: 88svh; } .card { padding: var(--space-sm); } .card img { height: 70px; } }
+@media (prefers-reduced-motion: reduce) { .card { animation: none; } }

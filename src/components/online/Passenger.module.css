@@ -1,8 +1,8 @@
 .passenger { display: block; width: 100%; overflow: visible; }
-.body { fill: var(--player); stroke: var(--color-ink); stroke-width: 4; }
-.face { fill: var(--color-paper); }
-.eye { fill: var(--color-ink); }
-.smile { fill: none; stroke: var(--color-ink); stroke-width: 2.600; stroke-linecap: round; }
+.body { fill: var(--player); stroke: none; }
+.face { fill: var(--color-ivory); }
+.eye { fill: var(--color-board); }
+.smile { fill: none; stroke: var(--color-board); stroke-width: 2.200; stroke-linecap: round; }
 .passenger[data-seat="0"] { --player: var(--player-1); }
 .passenger[data-seat="1"] { --player: var(--player-2); }
 .passenger[data-seat="2"] { --player: var(--player-3); }
