@@ -12,7 +12,7 @@
   animation: count 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes count { from { transform: scale(1.5); opacity: 0; } }
-.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); font-weight: 550; }
+.line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-md); font-weight: 550; }
 .clock { font-family: var(--font-display); font-stretch: 78%; font-size: 30px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .count { animation: none; } }
 @media (max-height: 520px) and (orientation: landscape) {

@@ -34,6 +34,7 @@ npm run dev        # http://localhost:3000
 | `src/game/win.ts` | Reads a shared win from its link, such as `/win/ship/8-1` |
 | `src/components/Quiz.tsx` | The questions, one at a time |
 | `src/lib/sound.ts` | Sound effects, made in the browser |
+| `src/lib/ride-recordings.ts` | The background and the horn of each vehicle, also made in the browser. `BED_LEVEL` and `HORN_PEAK` set how loud they are |
 | `src/components/home/` | The landing page and the how to play page |
 | `src/app/[lang]/` | Every page. `[lang]` is the language |
 | `src/app/[lang]/ride/[vehicle]/` | The page of each level |

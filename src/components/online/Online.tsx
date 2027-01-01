@@ -10,7 +10,10 @@ import { useText } from "@/i18n/TextProvider";
 import { formatTime } from "@/lib/format-time";
 import { useOnlineRecord } from "@/lib/online-record";
 import { preload } from "@/lib/preload";
+import { soundHorn, useRideSound } from "@/lib/ride-sound";
 import ride from "../Ride.module.css";
+import { HornButton } from "../HornButton";
+import { LEAVING_VOLUME } from "../Ride";
 import { LanguagePicker } from "../LanguagePicker";
 import { SoundButton } from "../SoundButton";
 import { View } from "../View";
@@ -34,6 +37,13 @@ export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
     const pictures = [...round.scene.layers, ...round.sightings.map((s) => s.variant), ...round.questions];
     preload(pictures.map((p) => p.src), () => {}).catch(console.error);
   }, [round]);
+
+  const riding = phase?.name === "ride";
+  const vehicle = level?.vehicle;
+  useRideSound(vehicle, riding || phase?.name === "boarding");
+  useEffect(() => {
+    if (riding && vehicle) void soundHorn(vehicle, LEAVING_VOLUME);
+  }, [riding, vehicle]);
 
   useEffect(() => {
     // The braces matter: new browsers return a promise here, which React would take for a clean-up function.
@@ -106,6 +116,7 @@ export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
             <span>{rideName(level)}</span>
             <ProgressBar label={t.rideProgress} isLabelHidden value={Math.floor(phase.time)} max={level.rideSeconds} />
             <span className={ride.clock}>{formatTime(phase.left)}</span>
+            <HornButton vehicle={level.vehicle} />
           </div>
         </section>
       ) : phase.name === "over" ? (
