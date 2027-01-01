@@ -12,6 +12,7 @@ import { Passenger } from "./Passenger";
 const SEATS: Record<Vehicle, { width: number; spots: [x: number, y: number][] }> = {
   bicycle: { width: 34, spots: [[35, 0]] },
   scooter: { width: 34, spots: [[28, 12]] },
+  ship: { width: 10, spots: [[24, 47], [37, 47], [50, 47], [63, 47], [75, 47]] },
   bus: { width: 13, spots: [[19, 23], [41, 23], [62, 23], [83, 23], [41, 59]] },
   train: { width: 9, spots: [[15.5, 37], [24, 37], [37.5, 37], [46, 37], [64, 37]] },
   "bullet-train": { width: 9.5, spots: [[15.5, 41], [31, 41], [45.5, 41], [58, 38], [68, 43]] },
@@ -34,7 +35,7 @@ export function Boarding({ level, players, left }: { level: Level; players: Onli
         <h1>Let&apos;s go to the window seat!</h1>
         <p>You got the {level.name.toLowerCase()}. The view: {level.place}.</p>
       </div>
-      <div className={styles.scene} data-shared={shared}>
+      <div className={styles.scene} data-shared={shared} data-vehicle={level.vehicle}>
         <div className={styles.group}>
           {vehicles.map((riders, v) => (
             <div key={v} className={styles.vehicle}>

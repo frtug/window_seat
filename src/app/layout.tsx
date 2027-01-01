@@ -6,7 +6,7 @@ import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { Providers } from "./providers";
 
-const description = "A memory game in six rides, from a bicycle to an airplane. Watch the view, then say what really passed.";
+const description = "A memory game in seven rides, from a bicycle to an airplane. Watch the view, then say what really passed.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

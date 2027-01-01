@@ -35,7 +35,7 @@ export interface Catalog {
   scenes: Scene[];
 }
 
-export type Vehicle = "bicycle" | "scooter" | "bus" | "train" | "bullet-train" | "airplane";
+export type Vehicle = "bicycle" | "scooter" | "ship" | "bus" | "train" | "bullet-train" | "airplane";
 
 export interface Level {
   id: number;

@@ -2,14 +2,16 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { type CSSProperties, useEffect, useRef } from "react";
+import { bingoFor } from "@/game/bingo";
 import { QUESTIONS, ranked } from "@/game/online";
+import type { Vehicle } from "@/game/types";
 import { saveMatch } from "@/lib/online-record";
 import type { OnlineState } from "@/lib/online-server";
 import { play } from "@/lib/sound";
 import styles from "./Online.module.css";
 import { Passenger } from "./Passenger";
 
-export function Podium({ state, isFinal, onAgain }: { state: OnlineState; isFinal: boolean; onAgain: () => void }) {
+export function Podium({ state, vehicle, isFinal, onAgain }: { state: OnlineState; vehicle: Vehicle; isFinal: boolean; onAgain: () => void }) {
   const players = ranked(state.players);
   const winner = players[0];
   const won = winner?.seat === state.me;
@@ -27,7 +29,11 @@ export function Podium({ state, isFinal, onAgain }: { state: OnlineState; isFina
   if (!isFinal) return <p className={styles.counting} role="status">Counting the points</p>;
   return (
     <section className={styles.podium}>
-      <h1>{won ? "You win!" : `${winner?.name} wins`}</h1>
+      {/* The start time is the same for everyone, so all players see the same call. */}
+      <div>
+        <h1>{bingoFor(vehicle, state.startsAt ?? 0)}</h1>
+        <p className={styles.winner}>{won ? "You win!" : `${winner?.name} wins`}</p>
+      </div>
       <ol>
         {players.map((player, place) => (
           <li

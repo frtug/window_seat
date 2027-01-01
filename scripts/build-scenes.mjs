@@ -90,6 +90,21 @@ const places = {
     road: { front: true, art: band(462, 38, "#4a5160") + band(462, 5, "#ffcf1a") + dashes("#eef0f4") },
     lamps: { front: true, speed: 1.5, art: repeat([330, 1030], (x) => `<path d="M${x} 500V34q0-22 24-22h44" fill="none" stroke="#39404f" stroke-width="10"/><path d="M${x + 54} 8h44v12h-44Z" fill="#ffe9a3"/>`) },
   },
+  fjord: {
+    sky: sky("#8fc6de", "#f7ead6", "#fff3c4"),
+    clouds: clouds("#ffffff"),
+    peaks: repeat([[-20, 330, 118], [250, 430, 70], [620, 360, 104], [900, 420, 58], [1210, 190, 128]], ([x, w, top]) => {
+      const mid = x + w / 2;
+      const cap = (300 - top) * 0.3;
+      const half = (w / 2) * 0.3;
+      return `<path d="M${x} 300L${mid} ${top}L${x + w} 300Z" fill="#7d97ae"/>` +
+        `<path d="M${mid} ${top}L${mid + half} ${top + cap}L${mid + half * 0.4} ${top + cap * 0.72}L${mid} ${top + cap * 1.2}L${mid - half * 0.4} ${top + cap * 0.75}L${mid - half} ${top + cap}Z" fill="#fff"/>`;
+    }),
+    forest: ridge(262, 9, "#4d7f6b", [2, 5]) + repeat([[60, 1], [130, 0.8], [330, 1.1], [390, 0.8], [640, 0.9], [710, 1.1], [980, 1], [1040, 0.75], [1300, 1]], ([x, s]) => at(x, 284, s, `<path d="M0-72L24-30H13L32 0H-32L-13-30H-24Z" fill="#35644f"/>`)),
+    sea: gradient(280, 220, "#4fa3bd", "#1d5f86") + ripples(300, "#9fd3de"),
+    swell: { speed: 0.8, art: ripples(372, "#7fbfd2") + ripples(430, "#69aec6") },
+    rail: { front: true, speed: 0, art: band(470, 9, "#fffdf7") + band(490, 10, "#fffdf7") + repeat(Array.from({ length: 10 }, (_, n) => n * 140 + 66), (x) => `<rect x="${x}" y="470" width="8" height="30" fill="#fffdf7"/>`) },
+  },
   fuji: {
     sky: sky("#8cc4e8", "#fdeef0", null),
     clouds: clouds("#ffffff"),
@@ -113,7 +128,7 @@ const places = {
   },
 };
 
-const SPEEDS = { sky: 0, clouds: 0.02, hills: 0.06, fort: 0.06, skyline: 0.08, horizon: 0.05, town: 0.1, palms: 0.18, bazaar: 0.3, blossom: 0.28, water: 0.45, sea: 0.3, bank: 0.8, street: 0.8, promenade: 0.8, fields: 0.8, path: 1.2, road: 1.2, bunting: 1.4 };
+const SPEEDS = { sky: 0, clouds: 0.02, hills: 0.06, fort: 0.06, skyline: 0.08, horizon: 0.05, peaks: 0.05, forest: 0.14, town: 0.1, palms: 0.18, bazaar: 0.3, blossom: 0.28, water: 0.45, sea: 0.3, bank: 0.8, street: 0.8, promenade: 0.8, fields: 0.8, path: 1.2, road: 1.2, bunting: 1.4 };
 
 /** Draws the files and returns the layer lists for the catalog. */
 export async function buildScenes() {

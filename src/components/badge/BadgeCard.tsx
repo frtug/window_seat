@@ -1,5 +1,4 @@
-import type { Badge } from "@/game/badge";
-import { LEVELS } from "@/game/levels";
+import { type Badge, badgeLine } from "@/game/badge";
 import { VEHICLE_ART } from "@/lib/vehicle-art";
 import { Stars } from "../Stars";
 import styles from "./Badge.module.css";
@@ -9,10 +8,10 @@ export function BadgeCard({ badge }: { badge: Badge }) {
     <figure className={styles.badge}>
       <figcaption>
         <b>{badge.title}</b>
-        <span>All six stages cleared, {badge.total} of {LEVELS.length * 3} stars</span>
+        <span>{badgeLine(badge)}</span>
       </figcaption>
       <ul>
-        {LEVELS.map((level, n) => (
+        {badge.levels.map((level, n) => (
           <li key={level.id}>
             <img src={VEHICLE_ART[level.vehicle]} alt={level.name} />
             <Stars count={badge.stars[n] ?? 0} size={18} />

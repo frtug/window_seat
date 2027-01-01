@@ -28,7 +28,7 @@
 .links button { min-width: max-content; }
 
 /* The stops sit on one line, like a transit map. */
-.route { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
+.route { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-sm); }
 .route::before { content: ""; position: absolute; inset: calc(50% - 5px) var(--space-lg) auto; height: 10px; background: var(--color-ink); }
 .stop { position: relative; width: 100%; height: 100%; padding: var(--space-sm) var(--space-xs); display: grid; justify-items: center; align-content: center; gap: var(--space-2xs); background: var(--color-paper); color: inherit; border: 5px solid var(--color-ink); border-radius: 22px; font: inherit; cursor: pointer; transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
 .stop img { width: 92px; height: 56px; object-fit: contain; }
@@ -74,7 +74,7 @@
   .panel > :nth-child(n + 3) { grid-column: 1 / -1; }
   .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--space-xs); padding-top: var(--space-xs); border-top: 2px solid var(--color-rule); }
   .facts div { display: block; padding: 0; border: 0; }
-  .route { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+  .route { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
   .route::before { display: none; }
 }
 /* Tall tablets have room to spare */
@@ -101,8 +101,13 @@
   .panel > p { line-height: 1.35; }
   .facts dt { font-size: 14px; line-height: 1.3; }
   .facts dd { font-size: 18px; }
-  .stop img { width: 72px; height: 44px; }
-  .stop .name { font-size: 15px; }
+  .route { gap: var(--space-xs); }
+  .stop { padding: var(--space-xs) 2px; border-width: 4px; border-radius: 16px; align-content: start; }
+  .stop img { width: 56px; height: 36px; }
+  .stop .name { font-size: 13px; }
+  .stop [role="img"] svg { width: 16px; height: 16px; }
+  .lock { gap: 2px; font-size: 12px; }
+  .lock svg { width: 12px; height: 14px; }
 }
 @media (max-width: 420px) { .header { column-gap: var(--space-xs); } .totals { gap: var(--space-sm); } .totals div { gap: var(--space-2xs); } .totals dt, .links a { font-size: 15px; } .totals dd { font-size: 19px; } }
 @media (max-width: 360px) { .panel h2 { font-size: 21px; } .panel > [role="img"] svg { width: 20px; height: 20px; } .totals { gap: var(--space-xs); } .totals dt { font-size: 14px; } .totals dd { font-size: 17px; } .links a { font-size: 14px; } }
@@ -116,7 +121,7 @@
   .panel h2 { font-size: 23px; }
   .panel > [role="img"] svg { width: 22px; height: 22px; }
   .panel > p { font-size: 15px; line-height: 1.3; }
-  .route { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xs); }
+  .route { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xs); }
   .stop img { width: 64px; height: 36px; }
   .stop .name { font-size: 14px; }
 }

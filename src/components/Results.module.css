@@ -1,6 +1,8 @@
 .results { background: var(--color-paper); border: 5px solid var(--color-ink); border-radius: 24px; padding: clamp(16px, 3vw, 32px); display: grid; gap: var(--space-xl); }
 .summary { display: grid; justify-items: center; gap: var(--space-sm); text-align: center; }
 .summary h2 { font-size: clamp(36px, 6vw, 60px); outline: 0; }
+.cleared { font-size: 20px; font-weight: 800; }
+.summary [role="status"]:empty { display: none; }
 .points { font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-sm); }
 .rows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 var(--space-xl); }

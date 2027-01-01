@@ -19,8 +19,8 @@ import { Passenger } from "./Passenger";
 import { Podium } from "./Podium";
 import { useOnline } from "./use-online";
 
-export function Online({ isOpen }: { isOpen: boolean }) {
-  const { match, now, serverNow, joining, error, join, leave, answer } = useOnline();
+export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
+  const { match, now, serverNow, joining, error, join, joinLobby, start, leave, answer } = useOnline();
   const record = useOnlineRecord();
   const { state, round, level, phase } = match ?? {};
 
@@ -48,15 +48,31 @@ export function Online({ isOpen }: { isOpen: boolean }) {
           <div className={styles.crowd} aria-hidden="true">
             {[0, 1, 2, 3, 4].map((seat) => <Passenger key={seat} seat={seat} className={styles.idle} />)}
           </div>
-          <h1>Ride with others</h1>
+          <h1>{lobby ? "You're invited to a ride" : "Ride with others"}</h1>
           <p>Two to five players watch the same view. Then everyone gets the same questions at once. Right and fast wins.</p>
           {record.played > 0 && (
             <p className={styles.record}>
               {record.wins} {record.wins === 1 ? "win" : "wins"} in {record.played} {record.played === 1 ? "ride" : "rides"}, {record.points} points
             </p>
           )}
-          {isOpen ? (
-            <Button size="lg" variant="primary" label={joining ? "Joining" : "Join the queue"} isDisabled={joining} onClick={join} />
+          {isOpen && lobby ? (
+            <>
+              <Button size="lg" variant="primary" label={joining ? "Joining" : "Join the lobby"} isDisabled={joining} onClick={() => joinLobby(lobby)} />
+              <Link href="/online" className={styles.other}>Play a public match instead</Link>
+            </>
+          ) : isOpen ? (
+            <div className={styles.ways}>
+              <section>
+                <h2>Public match</h2>
+                <p>Ride with whoever is waiting. Leaves within a minute or so.</p>
+                <Button size="lg" variant="primary" label="Join the queue" isDisabled={joining} onClick={join} />
+              </section>
+              <section>
+                <h2>Private lobby</h2>
+                <p>Only people with your link can join. You say when to go.</p>
+                <Button size="lg" variant="secondary" label="Create a lobby" isDisabled={joining} onClick={() => joinLobby()} />
+              </section>
+            </div>
           ) : (
             <>
               <p><b>Online play isn&apos;t open yet.</b> The campaign is.</p>
@@ -65,7 +81,7 @@ export function Online({ isOpen }: { isOpen: boolean }) {
           )}
         </section>
       ) : !phase || !round || !level ? (
-        state.startsAt ? <p className={styles.counting} role="status">Getting on board</p> : <Lobby state={state} now={now} onLeave={leave} />
+        state.startsAt ? <p className={styles.counting} role="status">Getting on board</p> : <Lobby state={state} now={now} onStart={start} onLeave={leave} />
       ) : phase.name === "boarding" ? (
         <Boarding level={level} players={state.players} left={phase.left} />
       ) : phase.name === "ride" ? (
@@ -88,7 +104,7 @@ export function Online({ isOpen }: { isOpen: boolean }) {
           </div>
         </section>
       ) : phase.name === "over" ? (
-        <Podium state={state} isFinal={state.truths.length >= round.questions.length} onAgain={join} />
+        <Podium state={state} vehicle={level.vehicle} isFinal={state.truths.length >= round.questions.length} onAgain={() => (state.code ? joinLobby(state.code) : join())} />
       ) : (
         <OnlineQuiz phase={phase} questions={round.questions} state={state} onAnswer={answer} />
       )}

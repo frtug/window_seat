@@ -47,7 +47,11 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
       <main className={styles.main}>
         {badge && (
           <p className={styles.badge}>
-            <span>You cleared every stage. Your badge: {badge.title}.</span>
+            <span>
+              {badge.levels.length === previews.length
+                ? `You cleared every stage. Your badge: ${badge.title}.`
+                : `Your badge: ${badge.title}. Stage ${current.id}, the ${current.name.toLowerCase()}, is new. Clear it for the full one.`}
+            </span>
             <Button variant="primary" label="Share my badge" href={`/badge/${badge.code}`} />
           </p>
         )}

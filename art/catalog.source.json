@@ -402,6 +402,36 @@
       "label": "cargo ship with {color} containers",
       "lane": "mid",
       "palette": "paint"
+    },
+    {
+      "id": "kayak",
+      "label": "{color} kayak",
+      "lane": "near",
+      "palette": "paint"
+    },
+    {
+      "id": "seal",
+      "label": "{color} seal",
+      "lane": "near",
+      "palette": "animal"
+    },
+    {
+      "id": "viking-ship",
+      "label": "Viking ship with a {color} sail",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "fishing-cabin",
+      "label": "{color} fishing cabin",
+      "lane": "mid",
+      "palette": "paint"
+    },
+    {
+      "id": "message-bottle",
+      "label": "message in a {color} bottle",
+      "lane": "near",
+      "palette": "paint"
     }
   ],
   "scenes": [
@@ -412,6 +442,10 @@
     {
       "id": "pink-city",
       "items": ["auto-rickshaw", "camel", "chai-stall", "matka", "haveli", "puppet", "dhol", "scooter", "kite", "balloon", "cow", "bicycle", "postbox", "flag", "dog", "parasol"]
+    },
+    {
+      "id": "fjord",
+      "items": ["viking-ship", "fishing-cabin", "seal", "kayak", "message-bottle", "lighthouse", "sailboat", "trawler", "cargo-ship", "seagull", "helicopter", "balloon", "kite", "buoy", "jet-ski", "windsurfer", "seaplane", "submarine", "canoe"]
     },
     {
       "id": "seafront",

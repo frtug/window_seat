@@ -1,6 +1,7 @@
 import "server-only";
+import { randomInt } from "node:crypto";
 import { createRound, newSeed, placeFor } from "@/game/engine";
-import { ANSWER_SECONDS, onlineLevel, onlinePoints, type OnlinePlayer, questionOpens, randomNames, randomVehicle } from "@/game/online";
+import { ANSWER_SECONDS, lobbyCode, onlineLevel, onlinePoints, type OnlinePlayer, questionOpens, randomNames, randomVehicle } from "@/game/online";
 import type { Scene, Sighting, Variant, Vehicle } from "@/game/types";
 import { getCatalog } from "./catalog";
 import { explain } from "./explain";
@@ -18,6 +19,8 @@ interface Ride {
   startsAt: number | null;
   vehicle: string;
   seed: number;
+  code?: string | null; // these two are missing until the lobby migration has run
+  host?: number;
   me: number;
   players: OnlinePlayer[];
 }
@@ -32,11 +35,16 @@ export interface OnlineState {
   now: number;
   closesAt: number;
   startsAt: number | null;
+  code: string | null; // set in a private lobby
+  host: number; // the seat that may start a private ride
   me: number;
   players: OnlinePlayer[];
   truths: Truth[];
   round?: { vehicle: Vehicle; scene: Scene; sightings: Sighting[]; questions: Variant[] };
 }
+
+/** The database does not know this function yet: a migration has not run. */
+export class NotReady extends Error {}
 
 async function database<T>(name: string, values: Record<string, unknown>): Promise<T> {
   if (!URL_ || !KEY) throw new Error("Online play is not set up");
@@ -52,6 +60,7 @@ async function database<T>(name: string, values: Record<string, unknown>): Promi
     cache: "no-store",
     signal: AbortSignal.timeout(8000),
   });
+  if (response.status === 404) throw new NotReady(`${name} is missing. Run the scripts in supabase/migrations.`);
   if (!response.ok) throw new Error(`${name} failed: ${response.status} ${await response.text()}`);
   const text = await response.text();
   return (text ? JSON.parse(text) : null) as T;
@@ -59,8 +68,8 @@ async function database<T>(name: string, values: Record<string, unknown>): Promi
 
 async function describe(ride: Ride | null, withRound: boolean): Promise<OnlineState | null> {
   if (!ride) return null;
-  const { now, closesAt, startsAt, me, players } = ride;
-  const state: OnlineState = { now, closesAt, startsAt, me, players, truths: [] };
+  const { now, closesAt, startsAt, code = null, host = 0, me, players } = ride;
+  const state: OnlineState = { now, closesAt, startsAt, code, host, me, players, truths: [] };
   if (startsAt === null) return state;
   const level = onlineLevel(ride.vehicle);
   const catalog = await getCatalog();
@@ -83,6 +92,18 @@ export const joinQueue = async (player: string) =>
     await database<Ride>("online_join", { p_player: player, p_names: randomNames(5), p_vehicle: randomVehicle(), p_seed: newSeed() }),
     true,
   );
+
+/** Without a code this opens a new private lobby. */
+export const joinLobby = async (player: string, code = lobbyCode(randomInt)) =>
+  describe(
+    await database<Ride>("online_lobby", {
+      p_player: player, p_names: randomNames(5), p_vehicle: randomVehicle(), p_seed: newSeed(), p_code: code,
+    }),
+    true,
+  );
+
+/** Only works for the host, and only with two or more players. Otherwise nothing changes. */
+export const startLobby = async (player: string) => describe(await database<Ride | null>("online_start", { p_player: player }), true);
 
 export const getState = async (player: string, withRound: boolean) => describe(await read(player), withRound);
 

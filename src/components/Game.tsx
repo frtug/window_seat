@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { createRound, newSeed, passMark, placeFor, scoreRound } from "@/game/engine";
 import type { Catalog, Level, Round } from "@/game/types";
+import { makeWin } from "@/game/win";
+import { nextBingoTurn } from "@/lib/bingo-turn";
 import { preload } from "@/lib/preload";
 import { isOpen, levelBefore, saveScore, starsOf, useProgress } from "@/lib/progress";
 import { play } from "@/lib/sound";
@@ -49,8 +51,9 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
   function finish(round: Round, answers: boolean[], seconds: number) {
     const score = scoreRound(round.questions, answers, level);
     const isBest = saveScore(level, score);
-    play(score.correct >= passMark(level) ? "clear" : "failed");
-    setPhase({ name: "results", round, result: { ...score, answers, seconds, isBest } });
+    const win = score.correct >= passMark(level) ? makeWin(level, score.correct, nextBingoTurn()) : undefined;
+    play(win ? "clear" : "failed");
+    setPhase({ name: "results", round, result: { ...score, answers, seconds, isBest, win } });
     window.scrollTo(0, 0);
   }
 

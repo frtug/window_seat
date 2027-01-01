@@ -3,7 +3,7 @@
 import { Button } from "@astryxdesign/core/Button";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { readBadge } from "@/game/badge";
+import { badgeLine, readBadge } from "@/game/badge";
 import { LEVELS } from "@/game/levels";
 import type { Preview } from "@/lib/previews";
 import { badgeOf, currentLevel, starsOf, useProgress } from "@/lib/progress";
@@ -11,7 +11,7 @@ import { BadgeCard } from "../badge/BadgeCard";
 import { View } from "../View";
 import styles from "./Landing.module.css";
 
-const SAMPLE = readBadge("333232")!;
+const SAMPLE = readBadge("3332332")!;
 
 /** The front door: choose how to play. */
 export function Landing({ preview, hasOnline }: { preview: Preview; hasOnline: boolean }) {
@@ -29,7 +29,7 @@ export function Landing({ preview, hasOnline }: { preview: Preview; hasOnline: b
         <p className={styles.wordmark}>Window seat</p>
         <div className={styles.pitch}>
           <h1>Look out the window. Remember it.</h1>
-          <p>A memory game in six rides, each faster than the last.</p>
+          <p>A memory game in seven rides, each faster than the last.</p>
         </div>
         <div className={styles.window}>
           <View
@@ -49,17 +49,19 @@ export function Landing({ preview, hasOnline }: { preview: Preview; hasOnline: b
           <Link href="/campaign" className={`${styles.mode} ${styles.campaign}`}>
             <b>{stars > 0 && !badge ? "Continue campaign" : "Campaign"}</b>
             <span>
-              {badge
-                ? `All six stages cleared, ${badge.total} of ${LEVELS.length * 3} stars`
-                : stars > 0
-                  ? `Next is stage ${currentLevel(progress).id}, the ${currentLevel(progress).name.toLowerCase()}`
-                  : "Six stages, from a bicycle to an airplane"}
+              {badge && badge.levels.length < LEVELS.length
+                ? `New: stage ${currentLevel(progress).id}, the ${currentLevel(progress).name.toLowerCase()}`
+                : badge
+                  ? badgeLine(badge)
+                  : stars > 0
+                    ? `Next is stage ${currentLevel(progress).id}, the ${currentLevel(progress).name.toLowerCase()}`
+                    : "Seven stages, from a bicycle to an airplane"}
             </span>
           </Link>
           {hasOnline && (
             <Link href="/online" className={styles.mode}>
               <b>Play online</b>
-              <span>Two to five players on the same ride</span>
+              <span>A public match or your own private lobby</span>
             </Link>
           )}
           <Link href="/how-to-play#practice" className={styles.mode}>
@@ -72,7 +74,7 @@ export function Landing({ preview, hasOnline }: { preview: Preview; hasOnline: b
       <section className={styles.paper}>
         <div className={styles.reward}>
           <div>
-            <h2>{badge ? "Your badge is ready" : "Clear all six, get the badge"}</h2>
+            <h2>{badge ? "Your badge is ready" : "Clear all seven, get the badge"}</h2>
             <p>
               {badge
                 ? "Send it to someone who thinks they notice everything."
