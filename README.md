@@ -1,6 +1,6 @@
 # Window seat
 
-A memory game in six rides, from a bicycle to an airplane. Watch the view for 30 seconds, then say what really passed.
+A memory game in seven rides, from a bicycle to an airplane. Watch the view for 30 seconds, then say what really passed.
 
 ## Run it
 
@@ -28,9 +28,11 @@ npm run dev        # http://localhost:3000
 | `src/components/View.tsx` | The moving view, shared by the game and the dashboard |
 | `src/components/Cabin.tsx` | What each vehicle's window looks like from inside |
 | `src/components/dashboard/` | The campaign: stages, stars and play |
-| `src/components/badge/` | The badge for clearing all six levels, and its share buttons |
+| `src/components/badge/` | The badge for clearing every level, and its share buttons |
 | `src/game/badge.ts` | Reads a badge from its link, such as `/badge/332123` |
 | `src/lib/share-image.tsx` | The picture shown when a link is shared |
+| `src/game/bingo.ts` | What the game shouts when somebody wins, for each vehicle |
+| `src/game/win.ts` | Reads a shared win from its link, such as `/win/ship/8-1` |
 | `src/components/Quiz.tsx` | The questions, one at a time |
 | `src/lib/sound.ts` | Sound effects, made in the browser |
 | `src/components/home/` | The landing page and the how to play page |
@@ -59,12 +61,14 @@ Merging runs the Preprod or Prod workflow. These only check the code until a dep
 |---|---|---|---|
 | 1 | Bicycle | Kerala backwaters | 5 s |
 | 2 | Scooter | Jaipur | 4.3 s |
-| 3 | Bus | Mumbai seafront | 3.8 s |
-| 4 | Train | Farm country | 3.3 s |
-| 5 | Bullet train | Mount Fuji | 2.5 s |
-| 6 | Airplane | Islands | 2 s |
+| 3 | Ship | Fjords of Norway | 4 s |
+| 4 | Bus | Mumbai seafront | 3.8 s |
+| 5 | Train | Farm country | 3.3 s |
+| 6 | Bullet train | Mount Fuji | 2.5 s |
+| 7 | Airplane | Islands | 2 s |
 
 70% right clears a level, earns a star and opens the next one. 85% earns two stars, and every answer right earns three. Set `NEXT_PUBLIC_UNLOCK_ALL=1` to open them all while testing.
+The ship came later than the rest. Stages that were already open stay open, and six-star badge links still work.
 Each scene in the catalog lists the `items` that belong there, so a camel never turns up in Japan.
 
 ## Online play
@@ -72,10 +76,13 @@ Each scene in the catalog lists the `items` that belong there, so a camel never 
 Two to five players share one ride. A ride leaves when five seats are taken, or after a minute with at least two players.
 A player who is alone after a minute waits another one.
 
+A private lobby has its own link, `/online/<code>`, and never mixes with public matches. The host starts it with two or more players, and five start it at once.
+Playing again brings everyone back to the same link.
+
 The queue is a few functions in Postgres (`supabase/migrations`), so there is no separate queue service.
 To turn it on:
 
-1. Run `supabase/migrations/20261231120000_online_play.sql` in the SQL editor of a Supabase project.
+1. Run the files in `supabase/migrations` in the SQL editor of a Supabase project, in the order of their names, once each.
 2. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` on the server, then deploy.
 
 Without these two, the online buttons stay hidden. Browsers never talk to Supabase: `src/app/api/online/route.ts` does, and it checks every answer and its time.

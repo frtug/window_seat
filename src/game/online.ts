@@ -8,6 +8,12 @@ export const ANSWER_SECONDS = 7;
 export const REVEAL_SECONDS = 3;
 export const QUESTIONS = 8;
 
+/** What a lobby code looks like. No letters or numbers that are easy to mix up. */
+const CODE_LETTERS = "23456789abcdefghjkmnpqrstuvwxyz";
+export const LOBBY_CODE = new RegExp(`^[${CODE_LETTERS}]{8}$`);
+export const lobbyCode = (random: (max: number) => number) =>
+  Array.from({ length: 8 }, () => CODE_LETTERS[random(CODE_LETTERS.length)]).join("");
+
 /** The same rides as the campaign, but with the same number of questions on every vehicle. */
 export function onlineLevel(vehicle: string): Level {
   const level = LEVELS.find((l) => l.vehicle === vehicle) ?? LEVELS[0];

@@ -16,7 +16,7 @@ const getBadge = async ({ params }: Props) => readBadge((await params).stars) ??
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const badge = await getBadge(props);
   const title = `${badge.title}: ${badge.total} of ${badge.stars.length * 3} stars`;
-  const description = "I cleared all six rides in Window seat. Can you beat that?";
+  const description = "I cleared every ride in Window seat. Can you beat that?";
   return {
     title,
     description,

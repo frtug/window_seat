@@ -12,6 +12,7 @@
   --color-rule: oklch(25% 0.03 266 / 0.16);
 
   --color-ground: oklch(72% 0.13 130);
+  --color-sea: oklch(56% 0.1 232);
 
   /* One for each seat in online play */
   --player-1: oklch(57% 0.21 27);
@@ -21,6 +22,7 @@
   --player-5: oklch(72% 0.17 50);
 
   /* Inside of each vehicle, seen around the glass */
+  --cabin-ship: oklch(47% 0.13 258);
   --cabin-bus: oklch(56% 0.19 28);
   --cabin-train: oklch(76% 0.157 79);
   --cabin-bullet: oklch(93% 0.012 240);

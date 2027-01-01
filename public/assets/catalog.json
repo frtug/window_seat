@@ -1855,6 +1855,146 @@
           "src": "sprites/cargo-ship-purple.svg"
         }
       ]
+    },
+    {
+      "id": "kayak",
+      "lane": "near",
+      "width": 208,
+      "height": 100,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red kayak",
+          "src": "sprites/kayak-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue kayak",
+          "src": "sprites/kayak-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow kayak",
+          "src": "sprites/kayak-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple kayak",
+          "src": "sprites/kayak-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "seal",
+      "lane": "near",
+      "width": 184,
+      "height": 106,
+      "baseline": 14,
+      "variants": [
+        {
+          "id": "brown",
+          "label": "Brown seal",
+          "src": "sprites/seal-brown.svg"
+        },
+        {
+          "id": "white",
+          "label": "White seal",
+          "src": "sprites/seal-white.svg"
+        },
+        {
+          "id": "black",
+          "label": "Black seal",
+          "src": "sprites/seal-black.svg"
+        }
+      ]
+    },
+    {
+      "id": "viking-ship",
+      "lane": "mid",
+      "width": 260,
+      "height": 186,
+      "baseline": 16,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Viking ship with a red sail",
+          "src": "sprites/viking-ship-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Viking ship with a blue sail",
+          "src": "sprites/viking-ship-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Viking ship with a yellow sail",
+          "src": "sprites/viking-ship-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Viking ship with a purple sail",
+          "src": "sprites/viking-ship-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "fishing-cabin",
+      "lane": "mid",
+      "width": 216,
+      "height": 146,
+      "baseline": 14,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Red fishing cabin",
+          "src": "sprites/fishing-cabin-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Blue fishing cabin",
+          "src": "sprites/fishing-cabin-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Yellow fishing cabin",
+          "src": "sprites/fishing-cabin-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Purple fishing cabin",
+          "src": "sprites/fishing-cabin-purple.svg"
+        }
+      ]
+    },
+    {
+      "id": "message-bottle",
+      "lane": "near",
+      "width": 140,
+      "height": 98,
+      "baseline": 14,
+      "variants": [
+        {
+          "id": "red",
+          "label": "Message in a red bottle",
+          "src": "sprites/message-bottle-red.svg"
+        },
+        {
+          "id": "blue",
+          "label": "Message in a blue bottle",
+          "src": "sprites/message-bottle-blue.svg"
+        },
+        {
+          "id": "yellow",
+          "label": "Message in a yellow bottle",
+          "src": "sprites/message-bottle-yellow.svg"
+        },
+        {
+          "id": "purple",
+          "label": "Message in a purple bottle",
+          "src": "sprites/message-bottle-purple.svg"
+        }
+      ]
     }
   ],
   "scenes": [
@@ -1982,6 +2122,74 @@
           "src": "scenes/pink-city/bunting.svg",
           "width": 1400,
           "speed": 1.4,
+          "front": true
+        }
+      ]
+    },
+    {
+      "id": "fjord",
+      "items": [
+        "viking-ship",
+        "fishing-cabin",
+        "seal",
+        "kayak",
+        "message-bottle",
+        "lighthouse",
+        "sailboat",
+        "trawler",
+        "cargo-ship",
+        "seagull",
+        "helicopter",
+        "balloon",
+        "kite",
+        "buoy",
+        "jet-ski",
+        "windsurfer",
+        "seaplane",
+        "submarine",
+        "canoe"
+      ],
+      "layers": [
+        {
+          "src": "scenes/fjord/sky.svg",
+          "width": 2800,
+          "speed": 0,
+          "front": false
+        },
+        {
+          "src": "scenes/fjord/clouds.svg",
+          "width": 1400,
+          "speed": 0.02,
+          "front": false
+        },
+        {
+          "src": "scenes/fjord/peaks.svg",
+          "width": 1400,
+          "speed": 0.05,
+          "front": false
+        },
+        {
+          "src": "scenes/fjord/forest.svg",
+          "width": 1400,
+          "speed": 0.14,
+          "front": false
+        },
+        {
+          "src": "scenes/fjord/sea.svg",
+          "width": 1400,
+          "speed": 0.3,
+          "front": false
+        },
+        {
+          "src": "scenes/fjord/swell.svg",
+          "width": 1400,
+          "speed": 0.8,
+          "front": false
+        },
+        {
+          "src": "scenes/fjord/rail.svg",
+          "width": 1400,
+          "speed": 0,
           "front": true
         }
       ]

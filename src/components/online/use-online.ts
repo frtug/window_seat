@@ -10,6 +10,12 @@ const LOBBY_POLL_MS = 1500;
 
 type Round = NonNullable<OnlineState["round"]>;
 
+class OnlineError extends Error {
+  constructor(readonly status: number) {
+    super(`Online play answered ${status}`);
+  }
+}
+
 async function ask<T>(body: Record<string, unknown>): Promise<T> {
   const response = await fetch("/api/online", {
     method: "POST",
@@ -17,7 +23,7 @@ async function ask<T>(body: Record<string, unknown>): Promise<T> {
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(9000),
   });
-  if (!response.ok) throw new Error(`Online play answered ${response.status}`);
+  if (!response.ok) throw new OnlineError(response.status);
   return (await response.json()) as T;
 }
 
@@ -65,11 +71,11 @@ export function useOnline() {
 
   /** Asks the server for something and takes over the state it sends back. */
   const sync = useCallback(
-    async (action: "join" | "state", withRound: boolean) => {
+    async (request: { action: "join" | "start" } | { action: "lobby"; code?: string } | { action: "state"; round: boolean }) => {
       const id = player.current;
       if (!id) return;
       const sent = Date.now();
-      const next = await ask<OnlineState | null>({ action, player: id, ...(action === "state" && { round: withRound }) });
+      const next = await ask<OnlineState | null>({ ...request, player: id });
       if (player.current !== id) return; // left in the meantime
       if (!next) {
         forget();
@@ -87,7 +93,7 @@ export function useOnline() {
     [forget, serverNow],
   );
 
-  const join = useCallback(async () => {
+  const enter = useCallback(async (request: { action: "join" } | { action: "lobby"; code?: string }) => {
     setJoining(true);
     setError(undefined);
     setState(null);
@@ -95,13 +101,25 @@ export function useOnline() {
     player.current = crypto.randomUUID();
     remember(player.current);
     try {
-      await sync("join", true);
-    } catch {
+      await sync(request);
+    } catch (error) {
       forget();
-      setError("Could not reach the other players. Check your connection and try again.");
+      setError(
+        error instanceof OnlineError && error.status === 501
+          ? "Private lobbies aren't open yet. Public matches are."
+          : "Could not reach the other players. Check your connection and try again.",
+      );
     }
     setJoining(false);
   }, [forget, sync]);
+
+  const join = useCallback(() => enter({ action: "join" }), [enter]);
+  /** Opens a new private lobby, or joins the one with this code. */
+  const joinLobby = useCallback((code?: string) => enter({ action: "lobby", code }), [enter]);
+  const start = useCallback(
+    () => sync({ action: "start" }).catch(() => setError("The ride did not start. Try again.")),
+    [sync],
+  );
 
   const isWaiting = state !== null && state.startsAt === null;
 
@@ -115,7 +133,7 @@ export function useOnline() {
   // Come back to a running match after a reload.
   useEffect(() => {
     player.current = remembered();
-    if (player.current) sync("state", true).catch(() => forget());
+    if (player.current) sync({ action: "state", round: true }).catch(() => forget());
   }, [sync, forget]);
 
   // Closing the page or going to another one gives up the place in the queue.
@@ -151,7 +169,7 @@ export function useOnline() {
   useEffect(() => {
     if (!needsRound) return;
     const timer = setInterval(() => {
-      sync("state", true).catch(() => setError("The connection is slow. Still trying."));
+      sync({ action: "state", round: true }).catch(() => setError("The connection is slow. Still trying."));
     }, LOBBY_POLL_MS);
     return () => clearInterval(timer);
   }, [needsRound, sync]);
@@ -160,7 +178,7 @@ export function useOnline() {
   const known = state?.truths.length ?? 0;
   useEffect(() => {
     if (closed <= known) return;
-    const ask = () => sync("state", false).catch(() => setError("The connection is slow. Still trying."));
+    const ask = () => sync({ action: "state", round: false }).catch(() => setError("The connection is slow. Still trying."));
     const first = setTimeout(ask, 250);
     const again = setInterval(ask, 1000);
     return () => {
@@ -172,7 +190,7 @@ export function useOnline() {
   useEffect(() => {
     if (phase?.name !== "over") return;
     remember(null);
-    const timer = setTimeout(() => sync("state", false).catch(() => {}), 300);
+    const timer = setTimeout(() => sync({ action: "state", round: false }).catch(() => {}), 300);
     return () => clearTimeout(timer);
   }, [phase?.name, sync]);
 
@@ -182,5 +200,5 @@ export function useOnline() {
   );
 
   const match: Match | undefined = state ? { state, round, level, phase } : undefined;
-  return { match, now, serverNow, joining, error, join, leave, answer };
+  return { match, now, serverNow, joining, error, join, joinLobby, start, leave, answer };
 }

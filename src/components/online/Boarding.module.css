@@ -8,6 +8,8 @@
 .scene { container: scene / size; position: relative; align-self: center; width: 100%; height: 100%; max-height: max(260px, 105vw); overflow: hidden; border: 6px solid var(--color-ink); border-radius: 28px; background: linear-gradient(var(--color-sky) 0 62%, var(--color-ground) 62%); }
 .scene[data-shared="false"] { background: linear-gradient(var(--color-sky) 0 40%, var(--color-ground) 40%); }
 .road { position: absolute; inset: auto 0 0; height: 14%; background: repeating-linear-gradient(90deg, var(--color-paper) 0 40px, transparent 40px 90px) 0 45% / 100% 5px repeat-x, var(--color-ink); }
+.scene[data-vehicle="ship"] { background: linear-gradient(var(--color-sky) 0 62%, var(--color-sea) 62%); }
+.scene[data-vehicle="ship"] .road { background: var(--color-sea); }
 .group { position: absolute; z-index: 1; left: 50%; bottom: 9%; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; justify-content: center; gap: 9cqh 1.5cqw; width: 96cqw; margin-left: -48cqw; animation: depart 1.2s cubic-bezier(0.6, 0, 0.9, 0.4) 7.6s forwards; }
 .vehicle { position: relative; }
 .scene[data-shared="true"] .vehicle { width: min(82cqw, 118cqh); }

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { passMark, starsFor } from "@/game/engine";
-import { type Badge, readBadge } from "@/game/badge";
+import { type Badge, badgesFor } from "@/game/badge";
 import { LEVELS } from "@/game/levels";
 import type { Level, Score, Vehicle } from "@/game/types";
 
@@ -73,16 +73,21 @@ export function saveScore(level: Level, score: Score): boolean {
   return isBest;
 }
 
-/** The first level is open. Every other one opens when the level before it is passed. */
+/**
+ * The first level is open. Every other one opens when the level before it is passed.
+ * A level also stays open for everyone who played it, or a later one, before a new level was put in front of it.
+ */
 export function isOpen(level: Level, saved: Progress): boolean {
   const before = levelBefore(level);
-  return UNLOCK_ALL || !before || (saved[before.vehicle]?.correct ?? 0) >= passMark(before);
+  const playedOn = LEVELS.some((l) => l.id >= level.id && saved[l.vehicle]);
+  return UNLOCK_ALL || !before || playedOn || (saved[before.vehicle]?.correct ?? 0) >= passMark(before);
 }
 
 export const starsOf = (level: Level, saved: Progress) => starsFor(level, saved[level.vehicle]?.correct ?? 0);
 
-/** The player's badge, once every stage is cleared. */
-export const badgeOf = (saved: Progress): Badge | undefined => readBadge(LEVELS.map((level) => starsOf(level, saved)).join(""));
+/** Every badge the player has, the best one first. */
+export const badgesOf = (saved: Progress): Badge[] => badgesFor((level) => starsOf(level, saved));
+export const badgeOf = (saved: Progress): Badge | undefined => badgesOf(saved)[0];
 
 /** Where the player should go next: the first open stage they have not cleared, else the last one. */
 export const currentLevel = (saved: Progress) =>

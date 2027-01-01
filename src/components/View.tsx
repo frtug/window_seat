@@ -16,6 +16,7 @@ const LANES: Record<Lane, { ground: number; spread: number; scale: number }> = {
 const SHAKE: Record<Vehicle, [size: number, speed: number]> = {
   bicycle: [2.5, 1.6],
   scooter: [1.6, 4],
+  ship: [4, 0.3],
   bus: [2.2, 2.6],
   train: [1.4, 2],
   "bullet-train": [0.5, 3],

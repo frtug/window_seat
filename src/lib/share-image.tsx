@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LEVELS } from "@/game/levels";
+import type { Level } from "@/game/types";
 import { VEHICLE_ART } from "./vehicle-art";
 
 const size = { width: 1200, height: 630 };
@@ -18,11 +19,13 @@ const font = (weight: 700 | 900) =>
   readFile(join(process.cwd(), `art/fonts/overpass-${weight}.ttf`));
 
 /** The picture shown when a link to the game is shared in a chat or on social media. */
-export async function shareImage(title: string, line: string, stars?: number[]) {
+export async function shareImage(title: string, line: string, { levels, stars }: { levels: Level[]; stars?: number[] } = { levels: LEVELS }) {
+  // One ride fills the picture, seven share a row.
+  const [box, drawing] = levels.length === 1 ? [{ width: 380, height: 200 }, { width: 320, height: 160 }] : [{ width: 136, height: 116 }, { width: 112, height: 84 }];
   const [bold, black, ...art] = await Promise.all([
     font(700),
     font(900),
-    ...LEVELS.map((level) => readFile(join(process.cwd(), "public", VEHICLE_ART[level.vehicle]), "base64")),
+    ...levels.map((level) => readFile(join(process.cwd(), "public", VEHICLE_ART[level.vehicle]), "base64")),
   ]);
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", padding: 28, background: YELLOW, fontFamily: "Overpass" }}>
@@ -32,10 +35,10 @@ export async function shareImage(title: string, line: string, stars?: number[]) 
           <div style={{ marginTop: 16, fontSize: 36, fontWeight: 700 }}>{line}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
-          {LEVELS.map((level, n) => (
+          {levels.map((level, n) => (
             <div key={level.id} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <div style={{ width: 158, height: 128, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 20, background: PICTURE }}>
-                <img src={`data:image/svg+xml;base64,${art[n]}`} width={126} height={92} style={{ objectFit: "contain" }} alt="" />
+              <div style={{ ...box, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 20, background: PICTURE }}>
+                <img src={`data:image/svg+xml;base64,${art[n]}`} {...drawing} style={{ objectFit: "contain" }} alt="" />
               </div>
               {stars && (
                 <div style={{ display: "flex", marginTop: 14 }}>
