@@ -40,8 +40,6 @@ export type Vehicle = "bicycle" | "scooter" | "ship" | "bus" | "train" | "bullet
 export interface Level {
   id: number;
   vehicle: Vehicle; // also the address: /ride/bicycle
-  name: string;
-  place: string;
   kmh: number;
   scene: string;
   rideSeconds: number;

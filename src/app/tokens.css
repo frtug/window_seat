@@ -41,8 +41,10 @@
   --cabin-plane: oklch(86% 0.012 80);
   --brass: oklch(74% 0.1 82);
 
-  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif;
-  --font-body: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  /* For letters the first font does not have: Russian, Arabic, Hindi */
+  --font-other: "Noto Sans Variable", "Noto Sans Arabic Variable", "Noto Sans Devanagari Variable";
+  --font-display: "Bricolage Grotesque Variable", var(--font-other), "Arial Narrow", sans-serif;
+  --font-body: "Instrument Sans Variable", var(--font-other), "Helvetica Neue", Arial, sans-serif;
 
   --space-2xs: 4px;
   --space-xs: 8px;

@@ -6,7 +6,6 @@ import { useSyncExternalStore } from "react";
 const KEY = "window-seat:muted";
 const TUNES = {
   tick: [[440, 0]],
-  go: [[880, 0]],
   right: [[660, 0], [990, 0.08]],
   wrong: [[220, 0], [165, 0.1]],
   clear: [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.36]],
@@ -17,7 +16,7 @@ let context: AudioContext | undefined;
 let muted: boolean | undefined;
 const listeners = new Set<() => void>();
 
-function isMuted() {
+export function isMuted() {
   if (muted === undefined) {
     try {
       muted = localStorage.getItem(KEY) === "1";
@@ -28,11 +27,22 @@ function isMuted() {
   return muted;
 }
 
+/** The one sound output of the page. Browsers keep it silent until the player has clicked something. */
+export function audio() {
+  context ??= new AudioContext();
+  void context.resume();
+  return context;
+}
+
+export function onMuteChange(listener: () => void) {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
+
 export function play(name: keyof typeof TUNES) {
   if (isMuted()) return;
   try {
-    context ??= new AudioContext();
-    void context.resume();
+    const context = audio();
     for (const [hertz, at] of TUNES[name]) {
       const start = context.currentTime + at;
       const tone = context.createOscillator();
@@ -61,11 +71,4 @@ export function setMuted(value: boolean) {
 }
 
 export const useMuted = () =>
-  useSyncExternalStore(
-    (listener) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    isMuted,
-    () => false,
-  );
+  useSyncExternalStore(onMuteChange, isMuted, () => false);

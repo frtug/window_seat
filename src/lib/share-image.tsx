@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LEVELS } from "@/game/levels";
 import type { Level } from "@/game/types";
+import { isLang } from "@/i18n/languages";
+import { textIn } from "@/i18n/text";
 import { VEHICLE_ART } from "./vehicle-art";
 
 const size = { width: 1200, height: 630 };
@@ -16,14 +18,22 @@ const AMBER = "#ffb13d";
 const BRASS = "#c9a35c";
 const STAR = "M12 2.500l2.900 6.200 6.700.8-5 4.600 1.400 6.700L12 17.400l-6 3.400 1.400-6.700-5-4.600 6.700-.8Z";
 
+/** The text for a picture. The image renderer cannot shape Arabic and Hindi letters, so those pages share the English one. */
+export const imageText = (lang: string) => textIn(isLang(lang) && lang !== "ar" && lang !== "hi" ? lang : "en");
+
 /** The picture shown when a link to the game is shared in a chat or on social media. */
-export async function shareImage(title: string, line: string, { levels, stars }: { levels: Level[]; stars?: number[] } = { levels: LEVELS }) {
+export async function shareImage(lang: string, title: string, line: string, { levels, stars }: { levels: Level[]; stars?: number[] } = { levels: LEVELS }) {
   // One ride stands large at the side, seven share a row.
   const single = levels.length === 1;
   const drawing = single ? { width: 320, height: 160 } : { width: 104, height: 64 };
-  const [display, body, dusk, ...vehicles] = await Promise.all([
+  const gameLine = imageText(lang).pages.imageLine;
+  // Chinese, Japanese and Korean letters are about twice as wide.
+  const width = [...title].reduce((sum, letter) => sum + (letter > "\u2e80" ? 1.9 : 1), 0);
+  const [display, body, cyrillic, more, dusk, ...vehicles] = await Promise.all([
     readFile(join(process.cwd(), "art/fonts/bricolage-grotesque-800.ttf")),
     readFile(join(process.cwd(), "art/fonts/instrument-sans-600.ttf")),
+    readFile(join(process.cwd(), "art/fonts/noto-sans-cyrillic-800.woff")),
+    readFile(join(process.cwd(), "art/fonts/instrument-sans-ext-600.woff")),
     readFile(join(process.cwd(), "art/dusk.svg")),
     ...levels.map((level) => readFile(join(process.cwd(), "public", VEHICLE_ART[level.vehicle]))),
   ]);
@@ -34,7 +44,7 @@ export async function shareImage(title: string, line: string, { levels, stars }:
         <img src={src(dusk)} width={1154} height={606} style={{ position: "absolute", top: -8, left: 0, width: 1154, height: 606 }} alt="" />
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "46px 56px 38px" }}>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontFamily: "Bricolage Grotesque", fontSize: title.length > 18 ? 92 : 124, lineHeight: 0.95, letterSpacing: -4 }}>{title}</div>
+            <div style={{ fontFamily: "Bricolage Grotesque", fontSize: Math.min(124, Math.round(1900 / width)), lineHeight: 0.95, letterSpacing: -4 }}>{title}</div>
             <div style={{ marginTop: 18, fontSize: 36 }}>{line}</div>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -49,7 +59,7 @@ export async function shareImage(title: string, line: string, { levels, stars }:
             {single && (
               <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                 {stars && <Stars count={stars[0] ?? 0} size={72} />}
-                <div style={{ marginTop: 14, fontSize: 32 }}>Window Seat, a memory game</div>
+                <div style={{ marginTop: 14, fontSize: 32 }}>{gameLine}</div>
               </div>
             )}
           </div>
@@ -61,6 +71,9 @@ export async function shareImage(title: string, line: string, { levels, stars }:
       fonts: [
         { name: "Instrument Sans", data: Uint8Array.from(body).buffer, weight: 600, style: "normal" },
         { name: "Bricolage Grotesque", data: Uint8Array.from(display).buffer, weight: 800, style: "normal" },
+        // Letters in none of these, such as Chinese, are fetched by the renderer.
+        { name: "More Latin", data: Uint8Array.from(more).buffer, weight: 600, style: "normal" },
+        { name: "Cyrillic", data: Uint8Array.from(cyrillic).buffer, weight: 800, style: "normal" },
       ],
     },
   );

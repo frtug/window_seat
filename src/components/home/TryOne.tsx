@@ -3,6 +3,8 @@
 import { Button } from "@astryxdesign/core/Button";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Sighting } from "@/game/types";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import type { Preview } from "@/lib/previews";
 import { View } from "../View";
 import styles from "./TryOne.module.css";
@@ -12,7 +14,8 @@ const STARTS = [0.3, 1.7, 3.1];
 const SECONDS = 6;
 
 /** The whole game in six seconds: three things pass, then one question. */
-export function TryOne({ preview: { scene, sightings } }: { preview: Preview }) {
+export function TryOne({ preview: { level, scene, sightings } }: { preview: Preview }) {
+  const { t, view, thing } = useText();
   const [phase, setPhase] = useState<"ready" | "ride" | "ask" | "right" | "wrong">("ready");
   const [tries, setTries] = useState(0);
   const question = useRef<HTMLParagraphElement>(null);
@@ -46,26 +49,26 @@ export function TryOne({ preview: { scene, sightings } }: { preview: Preview }) 
         crossSeconds={CROSS_SECONDS}
         running={phase === "ride"}
         onFrame={(seconds) => seconds >= SECONDS && setPhase("ask")}
-        label="The view from the train: farm country"
+        label={view(level)}
       >
-        {phase === "ready" && <Button size="lg" variant="primary" label="Start the six-second ride" onClick={start} />}
+        {phase === "ready" && <Button size="lg" variant="primary" label={t.startSix} onClick={start} />}
         {(phase === "ask" || done) && (
           <div className={styles.card}>
             <img src={done ? passed.src : asked.src} alt="" />
             <p ref={question} tabIndex={-1} className={styles.ask} aria-live="polite">
-              {phase === "ask" ? `${asked.label}. Did it pass?` : phase === "right" ? "You were watching." : "It fooled you."}
+              {phase === "ask" ? fill(t.tryQuestion, { thing: asked.label }) : phase === "right" ? t.youWatched : t.fooledYou}
             </p>
-            {done && <p>It was a {passed.label.toLowerCase()}. Right thing, wrong colour: that&apos;s the game.</p>}
+            {done && <p>{fill(t.tryAnswer, { thing: thing(passed) })}</p>}
             <div className={styles.buttons}>
               {done ? (
                 <>
-                  <Button size="lg" variant="primary" label="Play stage 1" href="/ride/bicycle" />
-                  <Button size="lg" variant="secondary" label="Look again" onClick={start} />
+                  <Button size="lg" variant="primary" label={t.playStage1} href="/ride/bicycle" />
+                  <Button size="lg" variant="secondary" label={t.lookAgain} onClick={start} />
                 </>
               ) : (
                 <>
-                  <Button size="lg" variant="secondary" label="No" onClick={() => answer(false)} />
-                  <Button size="lg" variant="primary" label="Yes" onClick={() => answer(true)} />
+                  <Button size="lg" variant="secondary" label={t.no} onClick={() => answer(false)} />
+                  <Button size="lg" variant="primary" label={t.yes} onClick={() => answer(true)} />
                 </>
               )}
             </div>

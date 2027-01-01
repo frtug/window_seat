@@ -1,0 +1,5 @@
+.icon { display: none; }
+@media (max-width: 599px) {
+  .words { display: none; }
+  .icon { display: block; }
+}

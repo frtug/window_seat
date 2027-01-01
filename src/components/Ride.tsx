@@ -3,12 +3,18 @@
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Item, Lane, Level, Scene, Sighting } from "@/game/types";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { formatTime } from "@/lib/format-time";
+import { soundHorn, useRideSound } from "@/lib/ride-sound";
 import { play } from "@/lib/sound";
+import { HornButton } from "./HornButton";
 import styles from "./Ride.module.css";
 import { View } from "./View";
 
 const COUNTDOWN_STEP_MS = 700;
+/** The horn when the ride leaves is softer than one the player asks for. */
+export const LEAVING_VOLUME = 0.55;
 
 /** What stands outside before the ride starts: one item from each lane, part of the way across. */
 function standingView(items: Item[], crossSeconds: number): Sighting[] {
@@ -30,6 +36,7 @@ interface Props {
 }
 
 export function Ride({ level, scene, items, sightings, onArrive, children }: Props) {
+  const { t, ride, view } = useText();
   const [count, setCount] = useState(3);
   const [seconds, setSeconds] = useState(0);
   const arrived = useRef(false);
@@ -38,13 +45,18 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
   const leaving = sightings !== undefined;
   const moving = leaving && count === 0;
 
+  useRideSound(level.vehicle, leaving);
+
   useEffect(() => {
     if (!leaving) return;
-    play(count === 0 ? "go" : "tick");
-    if (count === 0) return;
+    if (count === 0) {
+      void soundHorn(level.vehicle, LEAVING_VOLUME);
+      return;
+    }
+    play("tick");
     const timer = setTimeout(() => setCount(count - 1), COUNTDOWN_STEP_MS);
     return () => clearTimeout(timer);
-  }, [leaving, count]);
+  }, [leaving, count, level.vehicle]);
 
   function onFrame(time: number) {
     setSeconds(Math.min(level.rideSeconds, Math.floor(time)));
@@ -54,7 +66,7 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
   }
 
   return (
-    <section className={styles.ride} aria-label={`${level.name} ride`}>
+    <section className={styles.ride} aria-label={fill(t.rideLabel, { ride: ride(level) })}>
       <div className={styles.frame}>
         <View
           vehicle={level.vehicle}
@@ -63,7 +75,7 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
           crossSeconds={level.crossSeconds}
           running={moving}
           onFrame={onFrame}
-          label={`The view from the ${level.name.toLowerCase()}: ${level.place}`}
+          label={view(level)}
         >
           {children}
           {leaving && count > 0 && (
@@ -74,9 +86,10 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
         </View>
       </div>
       <div className={styles.line}>
-        <span>{!leaving ? "Waiting to leave" : moving ? "On the way" : "Get ready"}</span>
-        <ProgressBar label="Ride progress" isLabelHidden value={seconds} max={level.rideSeconds} />
+        <span>{!leaving ? t.waitingToLeave : moving ? t.onTheWay : t.getReady}</span>
+        <ProgressBar label={t.rideProgress} isLabelHidden value={seconds} max={level.rideSeconds} />
         <span className={styles.clock}>{formatTime(level.rideSeconds - seconds)}</span>
+        <HornButton vehicle={level.vehicle} />
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { onlineLevel, type Phase, phaseAt } from "@/game/online";
 import type { Level } from "@/game/types";
+import { useText } from "@/i18n/TextProvider";
 import type { OnlineState } from "@/lib/online-server";
 
 const PLAYER_KEY = "window-seat:online-player";
@@ -52,6 +53,7 @@ export interface Match {
 }
 
 export function useOnline() {
+  const { t, lang } = useText();
   const player = useRef<string | null>(null);
   const offset = useRef<number | undefined>(undefined); // server clock minus this device's clock
   const [state, setState] = useState<OnlineState | null>(null);
@@ -75,11 +77,11 @@ export function useOnline() {
       const id = player.current;
       if (!id) return;
       const sent = Date.now();
-      const next = await ask<OnlineState | null>({ ...request, player: id });
+      const next = await ask<OnlineState | null>({ ...request, player: id, lang });
       if (player.current !== id) return; // left in the meantime
       if (!next) {
         forget();
-        setError("You lost your place. Join again to get a new one.");
+        setError(t.lostPlace);
         return;
       }
       const received = Date.now();
@@ -90,7 +92,7 @@ export function useOnline() {
       if (next.round) setRound(next.round);
       setError(undefined);
     },
-    [forget, serverNow],
+    [forget, serverNow, t, lang],
   );
 
   const enter = useCallback(async (request: { action: "join" } | { action: "lobby"; code?: string }) => {
@@ -106,19 +108,19 @@ export function useOnline() {
       forget();
       setError(
         error instanceof OnlineError && error.status === 501
-          ? "Private lobbies aren't open yet. Public matches are."
-          : "Could not reach the other players. Check your connection and try again.",
+          ? t.lobbiesClosed
+          : t.cannotReach,
       );
     }
     setJoining(false);
-  }, [forget, sync]);
+  }, [forget, sync, t]);
 
   const join = useCallback(() => enter({ action: "join" }), [enter]);
   /** Opens a new private lobby, or joins the one with this code. */
   const joinLobby = useCallback((code?: string) => enter({ action: "lobby", code }), [enter]);
   const start = useCallback(
-    () => sync({ action: "start" }).catch(() => setError("The ride did not start. Try again.")),
-    [sync],
+    () => sync({ action: "start" }).catch(() => setError(t.didNotStart)),
+    [sync, t],
   );
 
   const isWaiting = state !== null && state.startsAt === null;
@@ -169,23 +171,23 @@ export function useOnline() {
   useEffect(() => {
     if (!needsRound) return;
     const timer = setInterval(() => {
-      sync({ action: "state", round: true }).catch(() => setError("The connection is slow. Still trying."));
+      sync({ action: "state", round: true }).catch(() => setError(t.slow));
     }, LOBBY_POLL_MS);
     return () => clearInterval(timer);
-  }, [needsRound, sync]);
+  }, [needsRound, sync, t]);
 
   const closed = phase?.name === "over" ? level!.questionCount : phase?.name === "reveal" ? phase.index + 1 : phase?.name === "question" ? phase.index : 0;
   const known = state?.truths.length ?? 0;
   useEffect(() => {
     if (closed <= known) return;
-    const ask = () => sync({ action: "state", round: false }).catch(() => setError("The connection is slow. Still trying."));
+    const ask = () => sync({ action: "state", round: false }).catch(() => setError(t.slow));
     const first = setTimeout(ask, 250);
     const again = setInterval(ask, 1000);
     return () => {
       clearTimeout(first);
       clearInterval(again);
     };
-  }, [closed, known, sync]);
+  }, [closed, known, sync, t]);
   // Late answers of others can still arrive just after the last question closes.
   useEffect(() => {
     if (phase?.name !== "over") return;

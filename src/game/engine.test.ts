@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { badgeLine, badgesFor, readBadge } from "./badge.ts";
-import { BINGOS, bingoFor } from "./bingo.ts";
+import { talk } from "../i18n/talk.ts";
+import { TEXT } from "../i18n/text.ts";
+import { badgesFor, readBadge } from "./badge.ts";
+import { CALLS, callFor } from "./bingo.ts";
 import { createRound, passMark, placeFor, scoreRound, starsFor } from "./engine.ts";
 import { LEVELS } from "./levels.ts";
 import type { Catalog } from "./types.ts";
@@ -49,10 +51,11 @@ test("stars", () => {
 });
 
 test("a badge needs every stage cleared, and badges from before the ship still work", () => {
-  assert.equal(readBadge("3333333")?.title, "Perfect memory");
+  const english = talk("en", TEXT.en.ui);
+  assert.equal(english.badgeTitle(readBadge("3333333")!), "Perfect memory");
   assert.equal(readBadge("1111111")?.total, 7);
   const old = readBadge("333232")!;
-  assert.equal(badgeLine(old), "All six stages cleared, 16 of 18 stars");
+  assert.equal(english.badgeLine(old), "All 6 stages cleared, 16 of 18 stars");
   assert.deepEqual(old.levels.map((l) => l.vehicle), ["bicycle", "scooter", "bus", "train", "bullet-train", "airplane"]);
   for (const code of ["", "33333", "33333333", "0333333", "3333334", "abcdefg", "333333\n"]) assert.equal(readBadge(code), undefined);
   assert.deepEqual(badgesFor(() => 2).map((b) => b.code), ["2222222", "222222"]);
@@ -60,10 +63,10 @@ test("a badge needs every stage cleared, and badges from before the ship still w
   assert.deepEqual(badgesFor((l) => (l.vehicle === "bus" ? 0 : 3)), []);
 });
 
-test("every ride has its own bingo calls, and the next win gets another one", () => {
-  for (const { vehicle } of LEVELS) {
-    assert.ok(new Set(BINGOS[vehicle]).size === BINGOS[vehicle].length && BINGOS[vehicle].length >= 4);
-    for (let turn = 0; turn < 9; turn++) assert.notEqual(bingoFor(vehicle, turn), bingoFor(vehicle, turn + 1));
+test("the next win gets another bingo call", () => {
+  for (let turn = 0; turn < 9; turn++) {
+    assert.notEqual(callFor(turn), callFor(turn + 1));
+    assert.ok(callFor(turn) < CALLS);
   }
 });
 

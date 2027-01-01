@@ -1,23 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Vehicle } from "@/game/types";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import type { Preview } from "@/lib/previews";
 import { View } from "../View";
 import styles from "./Rides.module.css";
 
-const LINES: Record<Vehicle, string> = {
-  bicycle: "Palms, still water, and all the time in the world. Almost.",
-  scooter: "Pink walls on one side. On the other, traffic that won't wait for you.",
-  ship: "Long stretches of nothing. That's when things slip past.",
-  bus: "The sea, the skyline, and a lamp post in front of the best part.",
-  train: "Farms turn to ribbons. Pick something and hold on to it.",
-  "bullet-train": "Mount Fuji stands still. Nothing else does.",
-  airplane: "Two seconds each, from one wing to the other. Good luck.",
-};
-
 /** One window that changes its vehicle, its light and its speed as you scroll. */
 export function Rides({ previews, playing }: { previews: Preview[]; playing: boolean }) {
+  const { t, ride: rideName, place, line, view, decimal } = useText();
   const [active, setActive] = useState(0);
   const [near, setNear] = useState(false);
   const section = useRef<HTMLElement>(null);
@@ -50,7 +42,7 @@ export function Rides({ previews, playing }: { previews: Preview[]; playing: boo
   return (
     <section ref={section} id="rides" className={styles.rides} data-vehicle={level.vehicle}>
       <div className={styles.inner}>
-        <h2>Seven seats. Each one is faster.</h2>
+        <h2>{t.sevenSeats}</h2>
         <div className={styles.window}>
           <View
             key={level.vehicle}
@@ -60,20 +52,20 @@ export function Rides({ previews, playing }: { previews: Preview[]; playing: boo
             crossSeconds={level.crossSeconds}
             loopSeconds={level.rideSeconds}
             running={playing && near}
-            label={`The view from the ${level.name.toLowerCase()}: ${level.place}`}
+            label={view(level)}
           />
         </div>
         <ol ref={list} className={styles.list}>
           {previews.map(({ level: ride }, n) => (
             <li key={ride.id} data-ride={n} data-active={n === active}>
-              <h3>{ride.name}</h3>
-              <p className={styles.place}>{ride.place}</p>
+              <h3>{rideName(ride)}</h3>
+              <p className={styles.place}>{place(ride)}</p>
               <p className={styles.speed}>
-                {ride.kmh} <span>km/h</span>
+                {ride.kmh} <span>{t.kmh}</span>
               </p>
-              <p>{LINES[ride.vehicle]}</p>
+              <p>{line(ride)}</p>
               <p className={styles.facts}>
-                {ride.itemCount} things pass, {ride.crossSeconds} seconds each
+                {fill(t.rideFacts, { items: ride.itemCount, seconds: decimal(ride.crossSeconds, 0) })}
               </p>
             </li>
           ))}

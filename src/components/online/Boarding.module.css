@@ -5,7 +5,7 @@
 @keyframes call { from { transform: translateY(-120%); } }
 .leaving { text-align: center; font-weight: 600; font-size: 20px; font-variant-numeric: tabular-nums; }
 
-.scene { container: scene / size; position: relative; align-self: center; width: 100%; height: 100%; max-height: max(260px, 105vw); overflow: hidden; border-radius: clamp(24px, 3vw, 44px); background: linear-gradient(#2b5a78 0, #c99a86 46%, #fbd09a 62%, var(--color-ground) 62%, oklch(42% 0.08 140)); }
+.scene { direction: ltr; container: scene / size; position: relative; align-self: center; width: 100%; height: 100%; max-height: max(260px, 105vw); overflow: hidden; border-radius: clamp(24px, 3vw, 44px); background: linear-gradient(#2b5a78 0, #c99a86 46%, #fbd09a 62%, var(--color-ground) 62%, oklch(42% 0.08 140)); }
 .scene[data-shared="false"] { background: linear-gradient(#2b5a78 0, #c99a86 30%, #fbd09a 40%, var(--color-ground) 40%, oklch(42% 0.08 140)); }
 .road { position: absolute; inset: auto 0 0; height: 14%; background: repeating-linear-gradient(90deg, var(--color-ivory-soft) 0 40px, transparent 40px 90px) 0 45% / 100% 4px repeat-x, oklch(30% 0.015 250); }
 .scene[data-vehicle="ship"] { background: linear-gradient(#2b5a78 0, #c99a86 46%, #fbd09a 62%, var(--color-sea) 62%, oklch(34% 0.07 240)); }

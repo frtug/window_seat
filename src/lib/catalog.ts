@@ -3,6 +3,9 @@ import { z } from "zod";
 import localCatalog from "../../public/assets/catalog.json";
 import { createRound } from "@/game/engine";
 import { LEVELS } from "@/game/levels";
+import { type Lang, LANGUAGES } from "@/i18n/languages";
+import { TEXT } from "@/i18n/text";
+import { renameThings } from "@/i18n/things";
 import type { Catalog } from "@/game/types";
 
 /** How long a catalog from S3 or an API is reused before it is fetched again. */
@@ -70,8 +73,14 @@ async function fetchCatalog(url: string): Promise<Catalog> {
   return withBase(catalog, process.env.ASSET_BASE_URL || new URL(".", url).href);
 }
 
-/** The only place that knows where pictures come from: S3 or an API if set, else public/assets. */
-export async function getCatalog(): Promise<Catalog> {
+/** The only place that knows where pictures come from: S3 or an API if set, else public/assets. Their names are in this language. */
+export async function getCatalog(lang: Lang): Promise<Catalog> {
+  const catalog = await loadCatalog();
+  const { things } = TEXT[lang];
+  return things ? renameThings(catalog, things, LANGUAGES[lang].tag) : catalog;
+}
+
+async function loadCatalog(): Promise<Catalog> {
   const url = process.env.CATALOG_URL;
   if (url) {
     try {

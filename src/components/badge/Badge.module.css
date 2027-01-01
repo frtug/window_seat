@@ -14,7 +14,8 @@
 .stub i { width: clamp(110px, 30%, 190px); height: 38px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 6px, transparent 6px 8px, currentColor 8px 12px, transparent 12px 14px); }
 
 .page { min-height: 100svh; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg); }
-.home { align-self: flex-start; color: inherit; font: 750 26px/1 var(--font-display); font-stretch: 78%; letter-spacing: -0.02em; text-decoration: none; }
+.header { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.home { color: inherit; font: 750 26px/1 var(--font-display); font-stretch: 78%; letter-spacing: -0.02em; text-decoration: none; }
 .home:active { color: var(--color-amber); }
 .main { flex: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
 .text { display: grid; gap: var(--space-md); justify-items: start; }

@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 import { passMark, starsFor } from "@/game/engine";
 import type { Level, Question, Score } from "@/game/types";
 import type { Win } from "@/game/win";
-import { explain } from "@/lib/explain";
+import { pathIn } from "@/i18n/languages";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { badgeOf, levelAfter, useProgress } from "@/lib/progress";
 import { SITE_URL } from "@/lib/site";
 import { useShare } from "@/lib/use-share";
@@ -27,6 +29,7 @@ interface Props {
 }
 
 export function Results({ level, questions, result, onReplay }: Props) {
+  const { t, lang, inside, stageRide, bingo, explain, signed, decimal } = useText();
   const title = useRef<HTMLHeadingElement>(null);
   const next = levelAfter(level);
   const stars = starsFor(level, result.correct);
@@ -34,8 +37,8 @@ export function Results({ level, questions, result, onReplay }: Props) {
   const badge = badgeOf(useProgress());
 
   const share = useShare(
-    `${SITE_URL}${result.win?.path ?? ""}`,
-    `${result.win?.bingo ?? ""} I got ${result.correct} of ${questions.length} right on the ${level.name.toLowerCase()} in Window Seat. Can you beat that?`,
+    `${SITE_URL}${pathIn(lang, result.win?.path ?? "/")}`,
+    fill(t.shareWinText, { bingo: result.win ? bingo(result.win) : "", n: result.correct, max: questions.length, ride: inside(level) }),
   );
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
@@ -45,22 +48,21 @@ export function Results({ level, questions, result, onReplay }: Props) {
       <div className={styles.summary}>
         <Stars count={stars} size={72} landing />
         <h2 ref={title} tabIndex={-1}>
-          {result.win?.bingo ?? "Not cleared yet"}
+          {result.win ? bingo(result.win) : t.notCleared}
         </h2>
-        {cleared && <p className={styles.cleared}>{next ? `Stage ${level.id} cleared` : "You cleared the last stage"}</p>}
-        <p className={styles.points}>{String(result.points).replace("-", "\u2212")} points</p>
+        {cleared && <p className={styles.cleared}>{next ? fill(t.stageCleared, { n: level.id }) : t.lastCleared}</p>}
+        <p className={styles.points}>{fill(t.nPoints, { n: signed(result.points) })}</p>
         <p>
-          {result.correct} of {questions.length} right in {result.seconds.toFixed(1)} seconds
-          {result.isBest && ", your best so far"}.
-          {!cleared && ` Get ${passMark(level)} to clear it.`}
-          {cleared && stars < 3 && " Every answer right earns three stars."}
+          {fill(result.isBest ? t.resultBest : t.resultLine, { n: result.correct, max: questions.length, seconds: decimal(result.seconds) })}
+          {!cleared && ` ${fill(t.needToClear, { n: passMark(level) })}`}
+          {cleared && stars < 3 && ` ${t.threeStars}`}
         </p>
         <div className={styles.actions}>
-          {cleared && next && <Button size="lg" variant="primary" label={`Stage ${next.id}: ${next.name}`} href={`/ride/${next.vehicle}`} />}
-          {cleared && badge && <Button size="lg" variant={next ? "secondary" : "primary"} label="Get my badge" href={`/badge/${badge.code}`} />}
-          {result.win && <Button size="lg" variant="secondary" label="Share my win" onClick={share.share} />}
-          <Button size="lg" variant={cleared && (next || badge) ? "secondary" : "primary"} label="Ride again" onClick={onReplay} />
-          <Button size="lg" variant="secondary" label="All stages" href="/campaign" />
+          {cleared && next && <Button size="lg" variant="primary" label={stageRide(next)} href={`/ride/${next.vehicle}`} />}
+          {cleared && badge && <Button size="lg" variant={next ? "secondary" : "primary"} label={t.getBadge} href={`/badge/${badge.code}`} />}
+          {result.win && <Button size="lg" variant="secondary" label={t.shareWin} onClick={share.share} />}
+          <Button size="lg" variant={cleared && (next || badge) ? "secondary" : "primary"} label={t.rideAgain} onClick={onReplay} />
+          <Button size="lg" variant="secondary" label={t.allStages} href="/campaign" />
         </div>
         <p role="status">{share.status}</p>
       </div>
@@ -73,9 +75,9 @@ export function Results({ level, questions, result, onReplay }: Props) {
               <img src={question.variant.src} alt="" />
               <div>
                 <b>{question.variant.label}</b>
-                <small>{right ? "Right" : "Wrong"}. {explain(question)}</small>
+                <small>{fill(t.verdict, { verdict: right ? t.right : t.wrong, fact: explain(question) })}</small>
               </div>
-              <span className={styles.said}>You said {result.answers[n] ? "yes" : "no"}</span>
+              <span className={styles.said}>{result.answers[n] ? t.youSaidYes : t.youSaidNo}</span>
             </li>
           );
         })}

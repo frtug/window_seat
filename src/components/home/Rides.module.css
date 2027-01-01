@@ -16,7 +16,7 @@
 .list h3 { font-size: clamp(30px, 3vw, 46px); }
 .place { margin-top: var(--space-2xs); color: var(--color-ivory-soft); }
 .speed { margin: var(--space-md) 0; font: 750 clamp(110px, 14vw, 240px) / 0.82 var(--font-display); font-stretch: 75%; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.speed span { font-size: 0.16em; letter-spacing: 0; margin-left: -0.1em; }
+.speed span { font-size: 0.16em; letter-spacing: 0; margin-inline-start: -0.1em; }
 .list p:not(.speed, .place) { font-size: 19px; max-width: 32ch; }
 .list .facts { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--color-line); color: var(--color-amber); font-weight: 600; }
 

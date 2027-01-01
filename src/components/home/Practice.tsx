@@ -2,6 +2,8 @@
 
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { useMemo, useState } from "react";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import type { Preview } from "@/lib/previews";
 import type { Sighting } from "@/game/types";
 import { View } from "../View";
@@ -10,6 +12,7 @@ import styles from "./Practice.module.css";
 /** One question of each kind, with the answer still in the window. */
 export function Practice({ preview }: { preview: Preview }) {
   const { level, scene, sightings } = preview;
+  const { t, thing } = useText();
   const [answers, setAnswers] = useState<Record<number, string>>({});
 
   // Three things standing still, so there is nothing to miss.
@@ -20,20 +23,20 @@ export function Practice({ preview }: { preview: Preview }) {
     return {
       still: [a, b].map((s, n) => ({ ...s, startsAt: -[0.68, 0.32][n]! * level.crossSeconds })),
       questions: [
-        { variant: a.variant, passed: true, why: "It's right there." },
-        { variant: other, passed: other === b.variant, why: `Right thing, wrong colour. It was ${b.variant.id}.` },
-        { variant: never.variant, passed: false, why: "It was never there." },
+        { variant: a.variant, passed: true, why: t.rightThere },
+        { variant: other, passed: other === b.variant, why: fill(t.wrongColour, { color: b.variant.id, thing: thing(b.variant) }) },
+        { variant: never.variant, passed: false, why: t.neverThere },
       ],
     };
-  }, [sightings, level]);
+  }, [sightings, level, t, thing]);
 
   return (
     <div className={styles.practice}>
       <div>
-        <h2>Some of our questions lie</h2>
-        <p>Try three while the view stands still. Did it pass?</p>
+        <h2>{t.questionsLie}</h2>
+        <p>{t.questionsLieLine}</p>
         <div className={styles.window}>
-          <View vehicle="train" scene={scene} sightings={still} crossSeconds={level.crossSeconds} running={false} label={still.map((s) => s.variant.label).join(" and ")} />
+          <View vehicle="train" scene={scene} sightings={still} crossSeconds={level.crossSeconds} running={false} label={still.map((s) => s.variant.label).join(", ")} />
         </div>
       </div>
       <ul className={styles.questions}>
@@ -46,12 +49,12 @@ export function Practice({ preview }: { preview: Preview }) {
               <div>
                 <h3>{variant.label}</h3>
                 <p aria-live="polite" className={answer ? (right ? styles.right : styles.wrong) : undefined}>
-                  {answer ? `${right ? "Right" : "Wrong"}. ${why}` : "Yes or no?"}
+                  {answer ? fill(t.verdict, { verdict: right ? t.right : t.wrong, fact: why }) : t.yesOrNo}
                 </p>
               </div>
               <SegmentedControl label={variant.label} value={answer ?? ""} onChange={(value) => setAnswers({ ...answers, [n]: value })}>
-                <SegmentedControlItem value="yes" label="Yes" />
-                <SegmentedControlItem value="no" label="No" />
+                <SegmentedControlItem value="yes" label={t.yes} />
+                <SegmentedControlItem value="no" label={t.no} />
               </SegmentedControl>
             </li>
           );

@@ -42,3 +42,8 @@
   .section { padding-block: var(--space-xl) 96px; }
   .paper > .section { padding-block: var(--space-2xl); }
 }
+
+.tools { display: flex; align-items: center; gap: var(--space-xs); }
+.footer .languages { gap: 0 var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--color-line); font-size: 15px; }
+.footer .languages a { color: var(--color-ivory-soft); font-weight: 450; }
+.footer .languages a:hover, .footer .languages a[aria-current] { color: var(--color-amber); }

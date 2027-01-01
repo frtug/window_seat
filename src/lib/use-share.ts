@@ -1,9 +1,12 @@
 "use client";
 
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { useEffect, useState } from "react";
 
 /** Opens the phone's share sheet where there is one, and copies the link everywhere else. */
 export function useShare(url: string, text: string) {
+  const { t } = useText();
   const [canShare, setCanShare] = useState(false);
   const [status, setStatus] = useState("");
   useEffect(() => setCanShare(typeof navigator.share === "function"), []);
@@ -11,9 +14,9 @@ export function useShare(url: string, text: string) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      setStatus("Link copied.");
+      setStatus(t.linkCopied);
     } catch {
-      setStatus(`Could not copy it. The link is ${url}`);
+      setStatus(fill(t.copyFailed, { url }));
     }
   }
 

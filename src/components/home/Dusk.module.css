@@ -1,5 +1,5 @@
 /* One tile is 2400 by 900, and always as tall as the window. */
-.dusk {
+.dusk { direction: ltr;
   --tile: calc(100cqh * 2400 / 900);
   container-type: size;
   position: absolute;
