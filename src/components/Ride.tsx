@@ -3,6 +3,8 @@
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import type { Item, Lane, Level, Scene, Sighting } from "@/game/types";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { formatTime } from "@/lib/format-time";
 import { play } from "@/lib/sound";
 import styles from "./Ride.module.css";
@@ -30,6 +32,7 @@ interface Props {
 }
 
 export function Ride({ level, scene, items, sightings, onArrive, children }: Props) {
+  const { t, ride, view } = useText();
   const [count, setCount] = useState(3);
   const [seconds, setSeconds] = useState(0);
   const arrived = useRef(false);
@@ -54,7 +57,7 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
   }
 
   return (
-    <section className={styles.ride} aria-label={`${level.name} ride`}>
+    <section className={styles.ride} aria-label={fill(t.rideLabel, { ride: ride(level) })}>
       <div className={styles.frame}>
         <View
           vehicle={level.vehicle}
@@ -63,7 +66,7 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
           crossSeconds={level.crossSeconds}
           running={moving}
           onFrame={onFrame}
-          label={`The view from the ${level.name.toLowerCase()}: ${level.place}`}
+          label={view(level)}
         >
           {children}
           {leaving && count > 0 && (
@@ -74,8 +77,8 @@ export function Ride({ level, scene, items, sightings, onArrive, children }: Pro
         </View>
       </div>
       <div className={styles.line}>
-        <span>{!leaving ? "Waiting to leave" : moving ? "On the way" : "Get ready"}</span>
-        <ProgressBar label="Ride progress" isLabelHidden value={seconds} max={level.rideSeconds} />
+        <span>{!leaving ? t.waitingToLeave : moving ? t.onTheWay : t.getReady}</span>
+        <ProgressBar label={t.rideProgress} isLabelHidden value={seconds} max={level.rideSeconds} />
         <span className={styles.clock}>{formatTime(level.rideSeconds - seconds)}</span>
       </div>
     </section>

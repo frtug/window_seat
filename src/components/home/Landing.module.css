@@ -93,3 +93,5 @@
   .pause { bottom: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .mode { transition: none; } .mode:hover { transform: none; } }
+/* The smallest phones have no room for both the link and an invitation to another language */
+@media (max-width: 380px) { .bar:has([data-inviting="true"]) nav { display: none; } }

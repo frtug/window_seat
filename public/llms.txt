@@ -6,6 +6,7 @@
 - Price: free
 - Platform: any modern web browser on phone, tablet or computer
 - Players: 1, or 2 to 5 online
+- Languages: English, Spanish, Portuguese, French, German, Italian, Russian, Turkish, Arabic, Hindi, Indonesian, Chinese (simplified and traditional), Japanese, Korean
 - Made by: Cabon (https://cabon.in)
 
 ## How it works
@@ -30,3 +31,22 @@
 - [Campaign](https://memory.cabon.in/campaign): seven stages with stars and a badge
 - [Play online](https://memory.cabon.in/online): 2 to 5 players share one ride, in a public match or a private lobby by link
 - [How to play and practice](https://memory.cabon.in/how-to-play): the rules, the points and three practice questions
+
+## Other languages
+
+Every page also exists in the other languages, under a prefix. The campaign in Spanish is https://memory.cabon.in/es/campaign.
+
+- Spanish: https://memory.cabon.in/es
+- Portuguese: https://memory.cabon.in/pt
+- French: https://memory.cabon.in/fr
+- German: https://memory.cabon.in/de
+- Italian: https://memory.cabon.in/it
+- Russian: https://memory.cabon.in/ru
+- Turkish: https://memory.cabon.in/tr
+- Arabic: https://memory.cabon.in/ar
+- Hindi: https://memory.cabon.in/hi
+- Indonesian: https://memory.cabon.in/id
+- Chinese, simplified: https://memory.cabon.in/zh
+- Chinese, traditional: https://memory.cabon.in/zh-hant
+- Japanese: https://memory.cabon.in/ja
+- Korean: https://memory.cabon.in/ko

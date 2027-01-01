@@ -7,3 +7,5 @@
 @keyframes up { from { transform: translateY(24px); opacity: 0; } }
 @media (max-height: 520px) and (orientation: landscape) { .try { height: 88svh; } .card { padding: var(--space-sm); } .card img { height: 70px; } }
 @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+/* Some languages need two lines on the smallest phones */
+@media (max-width: 380px) { .try button { max-width: 76vw; height: auto; min-height: 48px; } .try button span { white-space: normal; } }

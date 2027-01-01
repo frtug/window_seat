@@ -1,10 +1,12 @@
 "use client";
 
 import { Button } from "@astryxdesign/core/Button";
-import Link from "next/link";
+import { Link } from "@/components/Link";
 import { useEffect, useState } from "react";
 import { passMark } from "@/game/engine";
 import type { Vehicle } from "@/game/types";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import type { Preview } from "@/lib/previews";
 import { badgeOf, currentLevel, isOpen, levelBefore, starsOf, useProgress } from "@/lib/progress";
 import { VEHICLE_ART } from "@/lib/vehicle-art";
@@ -15,6 +17,7 @@ import styles from "./Dashboard.module.css";
 
 /** The campaign: pick a stage, see your stars, play. */
 export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnline: boolean }) {
+  const { t, inside, place, stageRide, ride, view, badgeTitle, signed } = useText();
   const progress = useProgress();
   const [chosen, setChosen] = useState<Vehicle>();
   const [playing, setPlaying] = useState(false);
@@ -35,11 +38,11 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
       <header className={styles.header}>
         <h1><Link href="/">Window Seat</Link></h1>
         <dl className={styles.totals}>
-          <div><dt>Stars</dt><dd>{stars}/{previews.length * 3}</dd></div>
-          <div><dt>Points</dt><dd>{points}</dd></div>
+          <div><dt>{t.stars}</dt><dd>{stars}/{previews.length * 3}</dd></div>
+          <div><dt>{t.points}</dt><dd>{signed(points)}</dd></div>
         </dl>
-        <nav className={styles.links} aria-label="Game">
-          {hasOnline ? <Link href="/online">Play online</Link> : <Link href="/how-to-play">How to play</Link>}
+        <nav className={styles.links} aria-label={t.game}>
+          {hasOnline ? <Link href="/online">{t.playOnline}</Link> : <Link href="/how-to-play">{t.howToPlay}</Link>}
           <SoundButton />
         </nav>
       </header>
@@ -49,13 +52,13 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
           <p className={styles.badge}>
             <span>
               {badge.levels.length === previews.length
-                ? `You cleared every stage. Your badge: ${badge.title}.`
-                : `Your badge: ${badge.title}. Stage ${current.id}, the ${current.name.toLowerCase()}, is new. Clear it for the full one.`}
+                ? fill(t.badgeFull, { title: badgeTitle(badge) })
+                : fill(t.badgeOld, { title: badgeTitle(badge), n: current.id, ride: inside(current) })}
             </span>
-            <Button variant="primary" label="Share my badge" href={`/badge/${badge.code}`} />
+            <Button variant="primary" label={t.shareBadge} href={`/badge/${badge.code}`} />
           </p>
         )}
-        <section className={styles.stage} aria-label="Chosen stage">
+        <section className={styles.stage} aria-label={t.chosenStage}>
           <div className={styles.window}>
             <View
               key={level.vehicle}
@@ -65,37 +68,37 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
               crossSeconds={level.crossSeconds}
               loopSeconds={level.rideSeconds}
               running={playing}
-              label={`The view from the ${level.name.toLowerCase()}: ${level.place}`}
+              label={view(level)}
             />
           </div>
           <div className={styles.panel}>
             <div>
-              <h2>Stage {level.id}: {level.name}</h2>
-              <p>{level.place}</p>
+              <h2>{stageRide(level)}</h2>
+              <p>{place(level)}</p>
             </div>
             <Stars count={starsOf(level, progress)} size={44} />
             <dl className={styles.facts}>
-              <div><dt>Speed</dt><dd>{level.kmh} km/h</dd></div>
-              <div><dt>To spot</dt><dd>{level.itemCount}</dd></div>
-              <div><dt>Best score</dt><dd>{best?.points ?? "None"}</dd></div>
+              <div><dt>{t.speed}</dt><dd>{level.kmh} {t.kmh}</dd></div>
+              <div><dt>{t.toSpot}</dt><dd>{level.itemCount}</dd></div>
+              <div><dt>{t.bestScore}</dt><dd>{best ? signed(best.points) : t.none}</dd></div>
             </dl>
             <p>
               {open || !before
-                ? `Watch for ${level.rideSeconds} seconds, then say what passed. ${passMark(level)} of ${level.questionCount} right clears it.`
-                : `Locked. Clear stage ${before.id} to open it.`}
+                ? fill(t.stageRules, { seconds: level.rideSeconds, pass: passMark(level), max: level.questionCount })
+                : fill(t.stageIsLocked, { n: before.id })}
             </p>
             <div className={styles.actions}>
               {open ? (
-                <Button size="lg" variant="primary" label={best ? "Play again" : "Play"} href={`/ride/${level.vehicle}`} />
+                <Button size="lg" variant="primary" label={best ? t.playAgain : t.play} href={`/ride/${level.vehicle}`} />
               ) : (
-                <Button size="lg" variant="primary" label={`Go to stage ${current.id}`} onClick={() => setChosen(undefined)} />
+                <Button size="lg" variant="primary" label={fill(t.goToStage, { n: current.id })} onClick={() => setChosen(undefined)} />
               )}
-              <Button size="lg" variant="secondary" label={playing ? "Pause view" : "Play view"} onClick={() => setPlaying(!playing)} />
+              <Button size="lg" variant="secondary" label={playing ? t.pauseView : t.playView} onClick={() => setPlaying(!playing)} />
             </div>
           </div>
         </section>
 
-        <ol className={styles.route} aria-label="Stages">
+        <ol className={styles.route} aria-label={t.stages}>
           {previews.map((p) => {
             const unlocked = isOpen(p.level, progress);
             return (
@@ -107,7 +110,7 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
                   onClick={() => setChosen(p.level.vehicle)}
                 >
                   <img src={VEHICLE_ART[p.level.vehicle]} alt="" />
-                  <span className={styles.name}>{p.level.id}. {p.level.name}</span>
+                  <span className={styles.name}>{p.level.id}. {ride(p.level)}</span>
                   {unlocked ? (
                     <Stars count={starsOf(p.level, progress)} size={20} />
                   ) : (
@@ -116,7 +119,7 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
                         <path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" strokeWidth="2.500" />
                         <rect x="3.500" y="9" width="13" height="9" rx="2" fill="currentColor" />
                       </svg>
-                      Locked
+                      {t.locked}
                     </span>
                   )}
                 </button>

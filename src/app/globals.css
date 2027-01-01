@@ -20,6 +20,14 @@ button:focus:not(:focus-visible) { outline: 0; }
 :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
 ::selection { background: var(--color-amber); color: var(--color-board); }
 
+/* Accents and taller letters need more room between lines than English headings do */
+html:not(:lang(en)) body :is(h1, h2) { line-height: 1.02; }
+html:lang(zh) body :is(h1, h2, h3, b), html:lang(ja) body :is(h1, h2, h3, b), html:lang(ko) body :is(h1, h2, h3, b) { line-height: 1.15; letter-spacing: 0; }
+html:lang(hi) body :is(h1, h2, h3, b), html:lang(ar) body :is(h1, h2, h3, b) { line-height: 1.3; letter-spacing: 0; }
+html:lang(ko) { word-break: keep-all; }
+html:lang(ja) :is(h1, h2, h3, b) { word-break: auto-phrase; }
+html[dir="rtl"] { --dir: rtl; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }

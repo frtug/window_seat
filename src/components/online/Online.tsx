@@ -2,13 +2,16 @@
 
 import { Button } from "@astryxdesign/core/Button";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
-import Link from "next/link";
+import { Link } from "@/components/Link";
 import { useEffect } from "react";
 import { BOARDING_SECONDS } from "@/game/online";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { formatTime } from "@/lib/format-time";
 import { useOnlineRecord } from "@/lib/online-record";
 import { preload } from "@/lib/preload";
 import ride from "../Ride.module.css";
+import { LanguagePicker } from "../LanguagePicker";
 import { SoundButton } from "../SoundButton";
 import { View } from "../View";
 import { Boarding } from "./Boarding";
@@ -20,6 +23,7 @@ import { Podium } from "./Podium";
 import { useOnline } from "./use-online";
 
 export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
+  const { t, ride: rideName, view } = useText();
   const { match, now, serverNow, joining, error, join, joinLobby, start, leave, answer } = useOnline();
   const record = useOnlineRecord();
   const { state, round, level, phase } = match ?? {};
@@ -40,7 +44,10 @@ export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
     <main className={styles.main}>
       <header className={styles.header}>
         <Link href="/" className={styles.home}>Window Seat</Link>
-        <SoundButton />
+        <div className={styles.tools}>
+          {!state && <LanguagePicker path={lobby ? `/online/${lobby}` : "/online"} />}
+          <SoundButton />
+        </div>
       </header>
 
       {!state ? (
@@ -48,44 +55,42 @@ export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
           <div className={styles.crowd} aria-hidden="true">
             {[0, 1, 2, 3, 4].map((seat) => <Passenger key={seat} seat={seat} className={styles.idle} />)}
           </div>
-          <h1>{lobby ? "You're invited to a ride" : "Ride with others"}</h1>
-          <p>Two to five players watch the same view. Then everyone gets the same questions at once. Right and fast wins.</p>
+          <h1>{lobby ? t.invited : t.rideWithOthers}</h1>
+          <p>{t.onlineRules}</p>
           {record.played > 0 && (
-            <p className={styles.record}>
-              {record.wins} {record.wins === 1 ? "win" : "wins"} in {record.played} {record.played === 1 ? "ride" : "rides"}, {record.points} points
-            </p>
+            <p className={styles.record}>{fill(t.record, { ...record })}</p>
           )}
           {isOpen && lobby ? (
             <>
-              <Button size="lg" variant="primary" label={joining ? "Joining" : "Join the lobby"} isDisabled={joining} onClick={() => joinLobby(lobby)} />
-              <Link href="/online" className={styles.other}>Play a public match instead</Link>
+              <Button size="lg" variant="primary" label={joining ? t.joining : t.joinLobby} isDisabled={joining} onClick={() => joinLobby(lobby)} />
+              <Link href="/online" className={styles.other}>{t.publicInstead}</Link>
             </>
           ) : isOpen ? (
             <div className={styles.ways}>
               <section>
-                <h2>Public match</h2>
-                <p>Ride with whoever is waiting. Leaves within a minute or so.</p>
-                <Button size="lg" variant="primary" label="Join the queue" isDisabled={joining} onClick={join} />
+                <h2>{t.publicMatch}</h2>
+                <p>{t.publicLine}</p>
+                <Button size="lg" variant="primary" label={t.joinQueue} isDisabled={joining} onClick={join} />
               </section>
               <section>
-                <h2>Private lobby</h2>
-                <p>Only people with your link can join. You say when to go.</p>
-                <Button size="lg" variant="secondary" label="Create a lobby" isDisabled={joining} onClick={() => joinLobby()} />
+                <h2>{t.privateLobby}</h2>
+                <p>{t.privateLine}</p>
+                <Button size="lg" variant="secondary" label={t.createLobby} isDisabled={joining} onClick={() => joinLobby()} />
               </section>
             </div>
           ) : (
             <>
-              <p><b>Online play isn&apos;t open yet.</b> The campaign is.</p>
-              <Button size="lg" variant="primary" label="Go to the campaign" href="/campaign" />
+              <p><b>{t.notOpen}</b> {t.notOpenLine}</p>
+              <Button size="lg" variant="primary" label={t.goToCampaign} href="/campaign" />
             </>
           )}
         </section>
       ) : !phase || !round || !level ? (
-        state.startsAt ? <p className={styles.counting} role="status">Getting on board</p> : <Lobby state={state} now={now} onStart={start} onLeave={leave} />
+        state.startsAt ? <p className={styles.counting} role="status">{t.gettingOn}</p> : <Lobby state={state} now={now} onStart={start} onLeave={leave} />
       ) : phase.name === "boarding" ? (
         <Boarding level={level} players={state.players} left={phase.left} />
       ) : phase.name === "ride" ? (
-        <section className={ride.ride} aria-label={`${level.name} ride`}>
+        <section className={ride.ride} aria-label={fill(t.rideLabel, { ride: rideName(level) })}>
           <div className={ride.frame}>
             <View
               vehicle={level.vehicle}
@@ -94,17 +99,17 @@ export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
               crossSeconds={level.crossSeconds}
               running
               clock={() => (serverNow() - (state.startsAt ?? 0)) / 1000 - BOARDING_SECONDS}
-              label={`The view from the ${level.name.toLowerCase()}: ${level.place}`}
+              label={view(level)}
             />
           </div>
           <div className={ride.line}>
-            <span>{level.name}</span>
-            <ProgressBar label="Ride progress" isLabelHidden value={Math.floor(phase.time)} max={level.rideSeconds} />
+            <span>{rideName(level)}</span>
+            <ProgressBar label={t.rideProgress} isLabelHidden value={Math.floor(phase.time)} max={level.rideSeconds} />
             <span className={ride.clock}>{formatTime(phase.left)}</span>
           </div>
         </section>
       ) : phase.name === "over" ? (
-        <Podium state={state} vehicle={level.vehicle} isFinal={state.truths.length >= round.questions.length} onAgain={() => (state.code ? joinLobby(state.code) : join())} />
+        <Podium state={state} level={level} isFinal={state.truths.length >= round.questions.length} onAgain={() => (state.code ? joinLobby(state.code) : join())} />
       ) : (
         <OnlineQuiz phase={phase} questions={round.questions} state={state} onAnswer={answer} />
       )}

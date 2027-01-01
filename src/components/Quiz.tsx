@@ -4,7 +4,9 @@ import { Button } from "@astryxdesign/core/Button";
 import { ProgressBar } from "@astryxdesign/core/ProgressBar";
 import { useEffect, useRef, useState } from "react";
 import type { Level, Question } from "@/game/types";
-import { explain } from "@/lib/explain";
+import { isRtl } from "@/i18n/languages";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { play } from "@/lib/sound";
 import styles from "./Quiz.module.css";
 
@@ -19,6 +21,7 @@ interface Props {
 
 /** One question at a time, checked straight away. Arrow keys work too. */
 export function Quiz({ level, questions, onDone }: Props) {
+  const { t, lang, explain, signed } = useText();
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [showing, setShowing] = useState(false); // the answer to the last question is on screen
   const askedAt = useRef(0);
@@ -63,7 +66,8 @@ export function Quiz({ level, questions, onDone }: Props) {
     const onKey = (event: KeyboardEvent) => {
       if (event.repeat || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
       event.preventDefault();
-      answer(event.key === "ArrowRight");
+      // The arrow points at its button, and in Arabic they stand the other way round.
+      answer((event.key === "ArrowRight") !== isRtl(lang));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -75,27 +79,27 @@ export function Quiz({ level, questions, onDone }: Props) {
   return (
     <section className={styles.quiz}>
       <div className={styles.top}>
-        <span>{index + 1} of {questions.length}</span>
-        <ProgressBar label="Questions answered" isLabelHidden value={answers.length} max={questions.length} />
-        <span className={styles.points}>{String(points).replace("-", "\u2212")}</span>
+        <span>{fill(t.nOfMax, { n: index + 1, max: questions.length })}</span>
+        <ProgressBar label={t.answered} isLabelHidden value={answers.length} max={questions.length} />
+        <span className={styles.points}>{signed(points)}</span>
       </div>
 
-      <h2 ref={title} tabIndex={-1}>Did it pass?</h2>
+      <h2 ref={title} tabIndex={-1}>{t.didItPass}</h2>
       <div key={index} className={`${styles.card} ${showing ? (correct ? styles.right : styles.wrong) : ""}`}>
         <img src={question.variant.src} alt="" />
         <p className={styles.name}>{question.variant.label}</p>
       </div>
       <p className={styles.feedback} aria-live="polite">
         {showing
-          ? `${correct ? "Right" : "Wrong"}. ${explain(question)}.${correct && streak > 2 ? ` ${streak} in a row!` : ""}`
-          : "Same thing, same colour?"}
+          ? `${fill(t.verdict, { verdict: correct ? t.right : t.wrong, fact: explain(question) })}${correct && streak > 2 ? ` ${fill(t.inARow, { n: streak })}` : ""}`
+          : t.sameThing}
       </p>
 
       <div className={styles.buttons}>
-        <Button size="lg" variant="secondary" label="No" onClick={() => answer(false)} />
-        <Button size="lg" variant="primary" label="Yes" onClick={() => answer(true)} />
+        <Button size="lg" variant="secondary" label={t.no} onClick={() => answer(false)} />
+        <Button size="lg" variant="primary" label={t.yes} onClick={() => answer(true)} />
       </div>
-      <p className={styles.keys}>Or press the left arrow for no, the right arrow for yes.</p>
+      <p className={styles.keys}>{t.keys}</p>
     </section>
   );
 }

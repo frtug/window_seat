@@ -1,11 +1,13 @@
 "use client";
 
 import { Button } from "@astryxdesign/core/Button";
-import Link from "next/link";
+import { Link } from "@/components/Link";
 import { useState } from "react";
 import { createRound, newSeed, passMark, placeFor, scoreRound } from "@/game/engine";
 import type { Catalog, Level, Round } from "@/game/types";
 import { makeWin } from "@/game/win";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { nextBingoTurn } from "@/lib/bingo-turn";
 import { preload } from "@/lib/preload";
 import { isOpen, levelBefore, saveScore, starsOf, useProgress } from "@/lib/progress";
@@ -25,6 +27,7 @@ type Phase =
   | { name: "results"; round: Round; result: Result };
 
 export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
+  const { t, stageRide, place, signed } = useText();
   const [phase, setPhase] = useState<Phase>({ name: "ready" });
   const progress = useProgress();
   const best = progress[level.vehicle];
@@ -44,7 +47,7 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
       setPhase({ name: "ride", round });
     } catch (error) {
       console.error(error);
-      setPhase({ name: "ready", error: "Some pictures did not load. Check your connection and try again." });
+      setPhase({ name: "ready", error: t.picturesFailed });
     }
   }
 
@@ -60,15 +63,15 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <Link href="/campaign" className={styles.home}>All stages</Link>
+        <Link href="/campaign" className={styles.home}>{t.allStages}</Link>
         <div>
-          <h1>Stage {level.id}: {level.name}</h1>
-          <p>{level.place}</p>
+          <h1>{stageRide(level)}</h1>
+          <p>{place(level)}</p>
         </div>
         <div className={styles.status}>
           <span className={styles.best}>
             <Stars count={starsOf(level, progress)} size={20} />
-            {best ? `Best ${best.points}` : "No score yet"}
+            {best ? fill(t.best, { n: signed(best.points) }) : t.noScore}
           </span>
           <SoundButton />
         </div>
@@ -98,19 +101,14 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
           {phase.name !== "ride" &&
             (before && !isOpen(level, progress) ? (
               <div className={styles.card}>
-                <h2>This stage is locked</h2>
-                <p>
-                  Get {passMark(before)} of {before.questionCount} right in stage {before.id} first.
-                </p>
-                <Button variant="primary" size="lg" label={`Go to stage ${before.id}`} href={`/ride/${before.vehicle}`} />
+                <h2>{t.stageLocked}</h2>
+                <p>{fill(t.unlockBy, { pass: passMark(before), max: before.questionCount, n: before.id })}</p>
+                <Button variant="primary" size="lg" label={fill(t.goToStage, { n: before.id })} href={`/ride/${before.vehicle}`} />
               </div>
             ) : (
               <div className={styles.card}>
-                <h2>Watch for {level.rideSeconds} seconds</h2>
-                <p>
-                  {level.itemCount} things will pass. Remember what they are and what colour they are. The scenery
-                  itself doesn&apos;t count. Get {passMark(level)} of {level.questionCount} right to clear the stage.
-                </p>
+                <h2>{fill(t.watchFor, { n: level.rideSeconds })}</h2>
+                <p>{fill(t.rideRules, { items: level.itemCount, pass: passMark(level), max: level.questionCount })}</p>
                 {phase.name === "ready" && phase.error && (
                   <p role="alert" className={styles.error}>{phase.error}</p>
                 )}
@@ -119,7 +117,7 @@ export function Game({ catalog, level }: { catalog: Catalog; level: Level }) {
                   size="lg"
                   onClick={start}
                   isDisabled={phase.name === "loading"}
-                  label={phase.name === "loading" ? `Loading ${phase.percent}%` : phase.error ? "Try again" : "Start the ride"}
+                  label={phase.name === "loading" ? fill(t.loading, { n: phase.percent }) : phase.error ? t.tryAgain : t.startRide}
                 />
               </div>
             ))}

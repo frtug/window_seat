@@ -3,6 +3,8 @@
 import { type CSSProperties, useEffect } from "react";
 import type { OnlinePlayer } from "@/game/online";
 import type { Level, Vehicle } from "@/game/types";
+import { fill } from "@/i18n/talk";
+import { useText } from "@/i18n/TextProvider";
 import { play } from "@/lib/sound";
 import { VEHICLE_ART } from "@/lib/vehicle-art";
 import styles from "./Boarding.module.css";
@@ -23,6 +25,7 @@ const SEATS: Record<Vehicle, { width: number; spots: [x: number, y: number][] }>
 const isShared = (vehicle: Vehicle) => vehicle !== "bicycle" && vehicle !== "scooter";
 
 export function Boarding({ level, players, left }: { level: Level; players: OnlinePlayer[]; left: number }) {
+  const { t, inside, place } = useText();
   const { width, spots } = SEATS[level.vehicle];
   const shared = isShared(level.vehicle);
   const vehicles = shared ? [players] : players.map((player) => [player]);
@@ -32,8 +35,8 @@ export function Boarding({ level, players, left }: { level: Level; players: Onli
   return (
     <section className={styles.boarding}>
       <div className={styles.call} role="status">
-        <h1>Let&apos;s go to the window seat!</h1>
-        <p>You got the {level.name.toLowerCase()}. The view: {level.place}.</p>
+        <h1>{t.letsGo}</h1>
+        <p>{fill(t.youGot, { ride: inside(level), place: place(level) })}</p>
       </div>
       <div className={styles.scene} data-shared={shared} data-vehicle={level.vehicle}>
         <div className={styles.group}>
@@ -60,7 +63,7 @@ export function Boarding({ level, players, left }: { level: Level; players: Onli
         </div>
         <div className={styles.road} />
       </div>
-      <p className={styles.leaving}>Leaving in {Math.ceil(left)}. Watch what passes!</p>
+      <p className={styles.leaving}>{fill(t.leavingIn, { n: Math.ceil(left) })}</p>
     </section>
   );
 }

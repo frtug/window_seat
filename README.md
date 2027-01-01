@@ -14,7 +14,7 @@ npm run dev        # http://localhost:3000
 | Command | What it does |
 |---|---|
 | `npm run build` then `npm start` | Production build |
-| `npm test` | Tests the game rules on 2,000 random rides |
+| `npm test` | Tests the game rules on 2,000 random rides, and that every language is complete |
 | `npm run typecheck` | Checks types |
 | `npm run assets` | Rebuilds `public/assets` from the drawings in `art/`, `scripts/build-scenes.mjs` and `scripts/build-dusk.mjs` |
 | `npm run theme` | Rebuilds the Astryx theme after a change to `src/theme/window-seat.ts` |
@@ -31,15 +31,16 @@ npm run dev        # http://localhost:3000
 | `src/components/badge/` | The badge for clearing every level, and its share buttons |
 | `src/game/badge.ts` | Reads a badge from its link, such as `/badge/332123` |
 | `src/lib/share-image.tsx` | The picture shown when a link is shared |
-| `src/game/bingo.ts` | What the game shouts when somebody wins, for each vehicle |
 | `src/game/win.ts` | Reads a shared win from its link, such as `/win/ship/8-1` |
 | `src/components/Quiz.tsx` | The questions, one at a time |
 | `src/lib/sound.ts` | Sound effects, made in the browser |
 | `src/components/home/` | The landing page and the how to play page |
-| `src/app/ride/[vehicle]/` | The page of each level |
+| `src/app/[lang]/` | Every page. `[lang]` is the language |
+| `src/app/[lang]/ride/[vehicle]/` | The page of each level |
+| `src/i18n/` | Every text, one file per language |
 | `src/lib/catalog.ts` | The only file that knows where pictures come from |
 | `src/lib/progress.ts` | Best scores and open levels, saved in the browser for now |
-| `src/lib/faq.ts`, `src/lib/json-ld.ts`, `public/llms.txt` | What search engines and AI assistants read. Keep them true when the rules change |
+| `pages` in `src/i18n/`, `src/lib/json-ld.ts`, `public/llms.txt` | What search engines and AI assistants read. Keep them true when the rules change |
 | `src/app/tokens.css` | Every color, font and space |
 | `art/` | Source drawings, colors, and the list of items |
 | `public/assets/` | Built-in pictures and `catalog.json` |
@@ -71,6 +72,21 @@ Merging runs the Preprod or Prod workflow. These only check the code until a dep
 70% right clears a level, earns a star and opens the next one. 85% earns two stars, and every answer right earns three. Set `NEXT_PUBLIC_UNLOCK_ALL=1` to open them all while testing.
 The ship came later than the rest. Stages that were already open stay open, and six-star badge links still work.
 Each scene in the catalog lists the `items` that belong there, so a camel never turns up in Japan.
+
+## Languages
+
+The game speaks 15 languages. English has no prefix (`/campaign`), the others do (`/es/campaign`).
+`next.config.ts` sends addresses without a prefix to English, so old links keep working.
+
+To change a text, edit it in `src/i18n/en.ts` and in every other file there. Words in braces, such as `{n}`, are filled in by the game.
+To add a language:
+
+1. Copy `src/i18n/es.ts` to a new file and translate it. `colors` holds each form a color can take, and `names` says which form a thing needs.
+2. Add it to `LANGUAGES` in `src/i18n/languages.ts` and to `TEXT` in `src/i18n/text.ts`.
+3. Run `npm run typecheck` and `npm test`. They fail if a text, a value or the name of a picture is missing.
+
+A new picture shows its English name until each language file names it, and `npm test` tells you which.
+The share pictures for Arabic and Hindi are in English, because the image renderer cannot shape those letters. Nicknames in online play are English everywhere.
 
 ## Online play
 
