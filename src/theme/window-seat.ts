@@ -1,36 +1,37 @@
 // The Astryx theme. After a change, run: npm run theme
 import { defineTheme } from "@astryxdesign/core/theme";
 
-const font = { family: "Overpass Variable", fallbacks: '"Trebuchet MS", sans-serif' };
+const body = { family: "Instrument Sans Variable", fallbacks: '"Helvetica Neue", Arial, sans-serif' };
+const heading = { family: "Bricolage Grotesque Variable", fallbacks: '"Arial Narrow", sans-serif' };
 
 export const colorModes = ["light"];
 
 export const windowSeatTheme = defineTheme({
   name: "window-seat",
-  typography: { scale: { base: 17, ratio: 1.2 }, body: font, heading: font },
+  typography: { scale: { base: 17, ratio: 1.2 }, body, heading },
   tokens: {
-    "--color-accent": "#c9241c",
-    "--color-on-accent": "#fffdf7",
-    "--color-text-primary": "#1b2130",
-    "--color-text-secondary": "#4b5263",
-    "--color-background-surface": "#fffdf7",
-    "--color-border-control": "#1b2130",
-    "--radius-element": "10px",
+    "--color-accent": "#ffb13d",
+    "--color-on-accent": "#0c1a16",
+    "--color-text-primary": "#f6efdf",
+    "--color-text-secondary": "#c3c6b4",
+    "--color-background-surface": "#1d302a",
+    "--color-border-control": "#f6efdf",
+    "--radius-element": "999px",
     "--size-element-md": "44px",
-    "--size-element-lg": "56px",
+    "--size-element-lg": "54px",
   },
   components: {
     button: {
-      base: { fontWeight: "800" },
-      "size:lg": { fontSize: "19px", paddingInline: "24px" },
-      "variant:secondary": { backgroundColor: "transparent", border: "3px solid var(--color-ink)", color: "var(--color-ink)" },
+      base: { fontWeight: "650" },
+      "size:lg": { fontSize: "18px", paddingInline: "26px" },
+      "variant:secondary": { backgroundColor: "transparent", border: "1px solid currentColor", color: "inherit" },
     },
-    "progress-bar-track": { base: { height: "12px", backgroundColor: "var(--color-rule)" } },
-    "progress-bar-fill": { base: { height: "12px" } },
-    "segmented-control": { base: { backgroundColor: "var(--color-ink)", borderRadius: "12px" } },
+    "progress-bar-track": { base: { height: "4px", backgroundColor: "var(--color-well)" } },
+    "progress-bar-fill": { base: { height: "4px" } },
+    "segmented-control": { base: { backgroundColor: "var(--color-board)", borderRadius: "999px" } },
     "segmented-control-item": {
-      base: { color: "var(--color-paper)", fontWeight: "700", borderRadius: "9px" },
-      selected: { color: "var(--color-ink)", backgroundColor: "var(--color-paper)" },
+      base: { color: "var(--color-ivory)", fontWeight: "600", borderRadius: "999px" },
+      selected: { color: "var(--color-board)", backgroundColor: "var(--color-ivory)" },
     },
   },
 });

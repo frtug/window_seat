@@ -1,16 +1,20 @@
+import type { Metadata } from "next";
 import { Footer } from "@/components/home/Footer";
 import { Landing } from "@/components/home/Landing";
+import { JsonLd } from "@/components/JsonLd";
 import { getCatalog } from "@/lib/catalog";
+import { homeJsonLd } from "@/lib/json-ld";
 import { ONLINE } from "@/lib/online-server";
 import { previewsOf } from "@/lib/previews";
 
 export const revalidate = 300;
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
-  const previews = previewsOf(await getCatalog());
-  return (
+    return (
     <>
-      <Landing hasOnline={ONLINE} preview={previews.find((p) => p.level.vehicle === "bullet-train") ?? previews[0]!} />
+      <JsonLd data={homeJsonLd(ONLINE)} />
+      <Landing hasOnline={ONLINE} previews={previewsOf(await getCatalog())} />
       <Footer />
     </>
   );

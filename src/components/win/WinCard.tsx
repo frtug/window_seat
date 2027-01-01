@@ -7,13 +7,17 @@ import styles from "./WinCard.module.css";
 export function WinCard({ win: { level, bingo, correct, points, stars } }: { win: Win }) {
   return (
     <figure className={badge.badge}>
+      <div className={badge.top}>
+        <span>Window Seat</span>
+        <span>Stage {level.id}</span>
+      </div>
       <figcaption>
         <b>{bingo}</b>
-        <span>Stage {level.id}: {level.name}, {level.place}</span>
+        <span>{level.name}, {level.place}</span>
       </figcaption>
       <img className={styles.ride} src={VEHICLE_ART[level.vehicle]} alt={level.name} />
-      <div className={styles.score}>
-        <Stars count={stars} size={44} />
+      <div className={`${badge.stub} ${styles.score}`}>
+        <Stars count={stars} size={34} />
         <span>{correct} of {level.questionCount} right, {points} points</span>
       </div>
     </figure>

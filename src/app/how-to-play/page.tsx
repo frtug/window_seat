@@ -5,12 +5,18 @@ import Link from "next/link";
 import styles from "@/components/home/Home.module.css";
 import { Footer } from "@/components/home/Footer";
 import { Practice } from "@/components/home/Practice";
+import { JsonLd } from "@/components/JsonLd";
 import { LEVELS } from "@/game/levels";
 import { getCatalog } from "@/lib/catalog";
+import { howToJsonLd } from "@/lib/json-ld";
 import { previewsOf } from "@/lib/previews";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "How to play" };
+export const metadata: Metadata = {
+  title: "How to play: rules, points and practice",
+  description: "Watch the view for 30 seconds, then say what really passed. The rules of Window Seat, how points and stars work, and three practice questions to try right away.",
+  alternates: { canonical: "/how-to-play" },
+};
 
 export default async function HowToPlay() {
   const previews = previewsOf(await getCatalog());
@@ -18,8 +24,9 @@ export default async function HowToPlay() {
 
   return (
     <>
+      <JsonLd data={howToJsonLd()} />
       <header className={styles.nav}>
-        <Link href="/" className={styles.wordmark}>Window seat</Link>
+        <Link href="/" className={styles.wordmark}>Window Seat</Link>
         <Button variant="primary" label="Campaign" href="/campaign" />
       </header>
       <main>

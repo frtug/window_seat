@@ -20,12 +20,12 @@ async function getWin({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { level, correct, bingo, path } = await getWin(props);
   const title = `${bingo} ${correct} of ${level.questionCount} right`;
-  const description = `I cleared the ${level.name.toLowerCase()} in Window seat. Can you beat that?`;
+  const description = `I cleared the ${level.name.toLowerCase()} in Window Seat. Can you beat that?`;
   return {
     title,
     description,
     robots: { index: false },
-    openGraph: { title, description, type: "website", siteName: "Window seat", url: path },
+    openGraph: { title, description, type: "website", siteName: "Window Seat", url: path },
   };
 }
 
@@ -33,14 +33,14 @@ export default async function WinPage(props: Props) {
   const win = await getWin(props);
   return (
     <div className={styles.page}>
-      <Link href="/" className={styles.home}>Window seat</Link>
+      <Link href="/" className={styles.home}>Window Seat</Link>
       <main className={styles.main}>
         <WinCard win={win} />
         <div className={styles.text}>
           <h1>Can you beat this?</h1>
           <p>Watch the view for {win.level.rideSeconds} seconds, then say what really passed.</p>
           <div className={styles.actions}>
-            <Button size="lg" variant="primary" label="Play Window seat" href="/campaign" />
+            <Button size="lg" variant="primary" label="Play Window Seat" href="/campaign" />
             {ONLINE && <Button size="lg" variant="secondary" label="Play together" href="/online" />}
           </div>
         </div>

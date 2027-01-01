@@ -35,7 +35,7 @@ export function Results({ level, questions, result, onReplay }: Props) {
 
   const share = useShare(
     `${SITE_URL}${result.win?.path ?? ""}`,
-    `${result.win?.bingo ?? ""} I got ${result.correct} of ${questions.length} right on the ${level.name.toLowerCase()} in Window seat. Can you beat that?`,
+    `${result.win?.bingo ?? ""} I got ${result.correct} of ${questions.length} right on the ${level.name.toLowerCase()} in Window Seat. Can you beat that?`,
   );
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);

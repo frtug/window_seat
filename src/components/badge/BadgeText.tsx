@@ -13,7 +13,7 @@ export function BadgeText({ badge }: { badge: Badge }) {
   const url = `${SITE_URL}/badge/${badge.code}`;
   const { canShare, share, copy, status } = useShare(
     url,
-    `I cleared every ride in Window seat with ${badge.total} of ${badge.stars.length * 3} stars. Can you beat that?`,
+    `I cleared every ride in Window Seat with ${badge.total} of ${badge.stars.length * 3} stars. Can you beat that?`,
   );
 
   if (!mine) {
@@ -21,7 +21,7 @@ export function BadgeText({ badge }: { badge: Badge }) {
       <div className={styles.text}>
         <h1>Can you beat this?</h1>
         <p>Watch the view for 30 seconds, then say what really passed. Seven rides, each faster than the last.</p>
-        <Button size="lg" variant="primary" label="Play Window seat" href="/" />
+        <Button size="lg" variant="primary" label="Play Window Seat" href="/" />
       </div>
     );
   }

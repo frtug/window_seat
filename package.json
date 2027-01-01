@@ -10,14 +10,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "assets": "node scripts/build-assets.mjs",
+    "assets": "node scripts/build-assets.mjs && node scripts/build-dusk.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "theme": "npx -y @astryxdesign/cli@0.7.36 theme build src/theme/window-seat.ts --out src/theme/built/window-seat.css"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.36",
-    "@fontsource-variable/overpass": "^6.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
     "@lucasmarkes/hairline": "^0.5.1",
     "@stylexjs/stylex": "^0.19.2",
     "@vercel/analytics": "^2.0.1",

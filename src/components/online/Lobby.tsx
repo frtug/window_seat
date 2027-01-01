@@ -13,7 +13,7 @@ import { Passenger } from "./Passenger";
 /** Shows the link to send. It starts with the current address, so it also works on a preview site. */
 function PrivateSign({ code, players }: { code: string; players: number }) {
   const url = `${window.location.origin}/online/${code}`;
-  const { canShare, share, copy, status } = useShare(url, "Ride with me in Window seat. Same view, same questions, best memory wins.");
+  const { canShare, share, copy, status } = useShare(url, "Ride with me in Window Seat. Same view, same questions, best memory wins.");
   return (
     <div className={styles.sign}>
       <h1>{players < 2 ? "Your private lobby" : `${players} players are here`}</h1>

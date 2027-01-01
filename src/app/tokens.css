@@ -1,34 +1,48 @@
 /* Every colour, font and space in the game comes from here. */
 :root {
-  --color-wall: oklch(83.5% 0.168 85);
-  --color-wall-deep: oklch(76% 0.157 79);
-  --color-paper: oklch(99.3% 0.006 90);
-  --color-ink: oklch(25% 0.03 266);
-  --color-ink-soft: oklch(41% 0.03 266);
-  --color-red: oklch(52.5% 0.196 28);
-  --color-green: oklch(45% 0.1 158);
-  --color-picture: oklch(92% 0.032 215);
-  --color-sky: oklch(81% 0.08 220);
-  --color-rule: oklch(25% 0.03 266 / 0.16);
+  /* A carriage in the evening: bottle-green walls, ivory print, one amber signal */
+  --color-cabin: oklch(21.5% 0.03 172);
+  --color-panel: oklch(27% 0.034 172);
+  --color-raised: oklch(33% 0.038 172);
+  --color-board: oklch(15.5% 0.02 172);
+  --color-well: oklch(38% 0.035 172);
+  --color-line: oklch(93% 0.03 90 / 0.16);
+  --color-ivory: oklch(95% 0.022 88);
+  --color-ivory-soft: oklch(80% 0.025 110);
+  --color-amber: oklch(81% 0.155 74);
+  --color-amber-deep: oklch(56% 0.13 62);
+  --color-red: oklch(72% 0.16 30);
+  --color-green: oklch(79% 0.13 155);
+  --color-picture: oklch(91% 0.03 200);
 
-  --color-ground: oklch(72% 0.13 130);
-  --color-sea: oklch(56% 0.1 232);
+  /* Printed tickets: the boarding pass and win cards */
+  --color-ticket: oklch(94.5% 0.028 86);
+  --color-ticket-ink: oklch(25% 0.035 172);
+  --color-ticket-soft: oklch(45% 0.03 150);
+  --color-ticket-line: oklch(25% 0.035 172 / 0.22);
+
+  --color-sky: oklch(74% 0.07 225);
+  --color-ground: oklch(58% 0.09 130);
+  --color-sea: oklch(48% 0.08 232);
 
   /* One for each seat in online play */
-  --player-1: oklch(57% 0.21 27);
-  --player-2: oklch(54% 0.18 258);
-  --player-3: oklch(52% 0.13 155);
-  --player-4: oklch(50% 0.2 305);
-  --player-5: oklch(72% 0.17 50);
+  --player-1: oklch(65% 0.19 28);
+  --player-2: oklch(65% 0.14 250);
+  --player-3: oklch(68% 0.13 160);
+  --player-4: oklch(65% 0.16 308);
+  --player-5: oklch(78% 0.15 66);
 
   /* Inside of each vehicle, seen around the glass */
-  --cabin-ship: oklch(47% 0.13 258);
-  --cabin-bus: oklch(56% 0.19 28);
-  --cabin-train: oklch(76% 0.157 79);
-  --cabin-bullet: oklch(93% 0.012 240);
-  --cabin-plane: oklch(89% 0.014 80);
+  --cabin-frame: oklch(17% 0.018 172);
+  --cabin-ship: oklch(33% 0.06 250);
+  --cabin-bus: oklch(42% 0.13 28);
+  --cabin-train: oklch(33% 0.045 168);
+  --cabin-bullet: oklch(88% 0.008 230);
+  --cabin-plane: oklch(86% 0.012 80);
+  --brass: oklch(74% 0.1 82);
 
-  --font-sign: "Overpass Variable", "Trebuchet MS", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif;
+  --font-body: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
 
   --space-2xs: 4px;
   --space-xs: 8px;
@@ -38,6 +52,8 @@
   --space-xl: 40px;
   --space-2xl: 64px;
   --space-3xl: 128px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Grows on monitors wider than a laptop */
   --page: max(1240px, min(82vw, 1840px));

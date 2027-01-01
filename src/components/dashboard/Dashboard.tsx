@@ -33,7 +33,7 @@ export function Dashboard({ previews, hasOnline }: { previews: Preview[]; hasOnl
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1><Link href="/">Window seat</Link></h1>
+        <h1><Link href="/">Window Seat</Link></h1>
         <dl className={styles.totals}>
           <div><dt>Stars</dt><dd>{stars}/{previews.length * 3}</dd></div>
           <div><dt>Points</dt><dd>{points}</dd></div>

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
-<rect y="460" width="1400" height="40" fill="#6d5d5a"/><rect y="460" width="1400" height="5" fill="#f3dcc0"/><rect x="40" y="484" width="130" height="7" fill="#f3dcc0"/>
-<rect x="320" y="484" width="130" height="7" fill="#f3dcc0"/>
-<rect x="600" y="484" width="130" height="7" fill="#f3dcc0"/>
-<rect x="880" y="484" width="130" height="7" fill="#f3dcc0"/>
-<rect x="1160" y="484" width="130" height="7" fill="#f3dcc0"/>
+<linearGradient id="s25" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="460" y2="500"><stop offset="0.00" stop-color="#62534f"/><stop offset="1.00" stop-color="#463b3a"/></linearGradient><rect y="460" width="1400" height="40" fill="url(#s25)"/><rect y="460" width="1400" height="4" fill="#f0d8ba"/><rect x="40" y="484" width="130" height="5" rx="2" fill="#e9d5bd"/>
+<rect x="320" y="484" width="130" height="5" rx="2" fill="#e9d5bd"/>
+<rect x="600" y="484" width="130" height="5" rx="2" fill="#e9d5bd"/>
+<rect x="880" y="484" width="130" height="5" rx="2" fill="#e9d5bd"/>
+<rect x="1160" y="484" width="130" height="5" rx="2" fill="#e9d5bd"/>
 </svg>

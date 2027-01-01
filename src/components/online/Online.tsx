@@ -39,7 +39,7 @@ export function Online({ isOpen, lobby }: { isOpen: boolean; lobby?: string }) {
   return (
     <main className={styles.main}>
       <header className={styles.header}>
-        <Link href="/" className={styles.home}>Window seat</Link>
+        <Link href="/" className={styles.home}>Window Seat</Link>
         <SoundButton />
       </header>
 

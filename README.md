@@ -1,4 +1,4 @@
-# Window seat
+# Window Seat
 
 A memory game in seven rides, from a bicycle to an airplane. Watch the view for 30 seconds, then say what really passed.
 
@@ -16,7 +16,7 @@ npm run dev        # http://localhost:3000
 | `npm run build` then `npm start` | Production build |
 | `npm test` | Tests the game rules on 2,000 random rides |
 | `npm run typecheck` | Checks types |
-| `npm run assets` | Rebuilds `public/assets` from the drawings in `art/` and `scripts/build-scenes.mjs` |
+| `npm run assets` | Rebuilds `public/assets` from the drawings in `art/`, `scripts/build-scenes.mjs` and `scripts/build-dusk.mjs` |
 | `npm run theme` | Rebuilds the Astryx theme after a change to `src/theme/window-seat.ts` |
 
 ## Where things are
@@ -39,6 +39,7 @@ npm run dev        # http://localhost:3000
 | `src/app/ride/[vehicle]/` | The page of each level |
 | `src/lib/catalog.ts` | The only file that knows where pictures come from |
 | `src/lib/progress.ts` | Best scores and open levels, saved in the browser for now |
+| `src/lib/faq.ts`, `src/lib/json-ld.ts`, `public/llms.txt` | What search engines and AI assistants read. Keep them true when the rules change |
 | `src/app/tokens.css` | Every color, font and space |
 | `art/` | Source drawings, colors, and the list of items |
 | `public/assets/` | Built-in pictures and `catalog.json` |
@@ -87,6 +88,12 @@ To turn it on:
 
 Without these two, the online buttons stay hidden. Browsers never talk to Supabase: `src/app/api/online/route.ts` does, and it checks every answer and its time.
 The timetable, points and names are in `src/game/online.ts`.
+
+## Search engines
+
+`/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` and `/llms.txt` are public. Shared badges, wins and lobbies ask not to be listed.
+To prove the site is yours, set `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` to the code they give you, and deploy.
+After a real change to the pages, update `SITE_UPDATED` in `src/lib/site.ts`.
 
 ## Design tools
 

@@ -1,6 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500">
-<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#3fbcc6"/><stop offset="1" stop-color="#1677a3"/></linearGradient></defs><rect y="282" width="1400" height="218" fill="url(#g)"/><path d="M60 306h90M210 322h60M100 338h70" stroke="#93e0de" stroke-width="4" stroke-linecap="round"/>
-<path d="M410 306h90M560 322h60M450 338h70" stroke="#93e0de" stroke-width="4" stroke-linecap="round"/>
-<path d="M760 306h90M910 322h60M800 338h70" stroke="#93e0de" stroke-width="4" stroke-linecap="round"/>
-<path d="M1110 306h90M1260 322h60M1150 338h70" stroke="#93e0de" stroke-width="4" stroke-linecap="round"/>
+<linearGradient id="s85" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="282" y2="500"><stop offset="0.00" stop-color="#8fd6d3"/><stop offset="0.50" stop-color="#2a9fb6"/><stop offset="1.00" stop-color="#125f8c"/></linearGradient><rect y="282" width="1400" height="218" fill="url(#s85)"/><path d="M60 298h90M210 314h60M100 330h70M270 304h34M410 298h90M560 314h60M450 330h70M620 304h34M760 298h90M910 314h60M800 330h70M970 304h34M1110 298h90M1260 314h60M1150 330h70M1320 304h34" stroke="#eafaf5" stroke-width="2.500" stroke-linecap="round" opacity="0.7"/><path d="M60 330h90M210 346h60M100 362h70M270 336h34M410 330h90M560 346h60M450 362h70M620 336h34M760 330h90M910 346h60M800 362h70M970 336h34M1110 330h90M1260 346h60M1150 362h70M1320 336h34" stroke="#8fdbe0" stroke-width="2.500" stroke-linecap="round" opacity="0.5"/>
 </svg>
